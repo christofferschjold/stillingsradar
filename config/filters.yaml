@@ -23,13 +23,12 @@
 # i «er en fordel» eller i selskapsbeskrivelser, hører hjemme i sjekk_krav.
 
 sted:
-  # Oslo og bydeler/områder i Oslo. Sjekkes før «usikker», så «Lysaker brygge» regnes som Oslo.
-  oslo: [oslo, skøyen, nydalen, bjørvika, "aker brygge", majorstuen, helsfyr, økern,
-         "lysaker brygge", vika, sentrum]
+  # Oslo og bydeler/områder i Oslo. Sjekkes før «usikker».
+  oslo: [oslo, skøyen, nydalen, bjørvika, "aker brygge", majorstuen, helsfyr, økern, vika]
   usikker: [norge, "hele norge", "flere byer", "flere steder", "multiple cities",
             "multiple locations", remote, hybrid,
             # Nær Oslo, men utenfor kommunen
-            fornebu, lysaker, bærum, sandvika, lillestrøm, asker]
+            fornebu, lysaker, "lysaker brygge", bærum, sandvika, lillestrøm, asker]
 
 utelukk_tittel:
   # Markedsføring (utelukket bransje)

@@ -36,6 +36,9 @@ class Annonse:
 
     # --- Interne felt: brukes underveis, men skrives ikke til jobs.json ---
     tekst: str = ""                  # hele annonseteksten, brukes til filtrering
+    # Usikkerhet som kilden selv har oppdaget (f.eks. at stedet er gjettet).
+    # filtrering.vurder() gjør dem om til «Sjekk krav»-grunner.
+    kildemerknader: list[str] = field(default_factory=list)
     # Hvorfor annonsen fikk «Sjekk krav» (til filterloggen).
     # default_factory gir hver annonse sin egen liste (ikke én felles).
     sjekk_krav_grunner: list[str] = field(default_factory=list)

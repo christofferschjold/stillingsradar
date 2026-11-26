@@ -62,6 +62,20 @@ def test_frist_i_tekst_lopende():
     assert finn_frist_i_tekst("Ansøgningsfrist: løbende") == Frist(None, lopende=True)
 
 
+def test_frist_i_tekst_uten_aarstall():
+    tekst = "Søk så snart som mulig og senest innen torsdag 29. oktober kl. 12.00."
+    assert finn_frist_i_tekst(tekst, referanse=date(2026, 10, 13)) == Frist("2026-10-29T12:00:00+01:00")
+
+
+def test_frist_i_tekst_uten_aarstall_neste_aar():
+    # Publisert i desember, frist i januar -> året etter.
+    assert finn_frist_i_tekst("Søknadsfrist: 5. januar", referanse=date(2026, 12, 1)) == Frist("2027-01-05")
+
+
+def test_frist_uten_aarstall_krever_referanse():
+    assert finn_frist_i_tekst("Søknadsfrist: 5. januar") == Frist(None)
+
+
 def test_frist_i_tekst_mangler():
     assert finn_frist_i_tekst("Ingen datoer her") == Frist(None)
 

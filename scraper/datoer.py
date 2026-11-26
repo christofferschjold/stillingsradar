@@ -26,7 +26,8 @@ MANEDER = {
     "november": 11, "nov": 11,
     "desember": 12, "december": 12, "des": 12, "dec": 12,
 }
-MANEDSNAVN = ["", "januar", "februar", "mars", "april", "mai", "juni", "juli",
+# Månedsnavn til visning: MANEDSNAVN[12] == "desember".
+MANEDSNAVN = ["","januar", "februar", "mars", "april", "mai", "juni", "juli",
               "august", "september", "oktober", "november", "desember"]
 
 # Lengste navn først, så «mars» prøves før «mar».
@@ -44,6 +45,11 @@ _DATO_TALL = re.compile(
 _DATO_ORD = re.compile(
     rf"(?<!\d)(?P<d>\d{{1,2}})\.?\s*(?P<mo>{_MANED})(?!\w)\.?,?\s+(?P<y>\d{{4}})(?!\d){_KLOKKE}"
 )
+# «29. oktober kl. 12.00» uten årstall (brukes bare når vi kjenner en referansedato).
+# (?!\.?,?\s+\d{4}) betyr «ikke fulgt av et årstall» – da tar _DATO_ORD den.
+_DATO_UTEN_AAR = re.compile(
+    rf"(?<!\d)(?P<d>\d{{1,2}})\.?\s*(?P<mo>{_MANED})(?!\w)(?!\.?,?\s+\d{{4}}){_KLOKKE}"
+)
 # 2026-12-21 (i løpende tekst)
 _DATO_ISO = re.compile(r"(?<!\d)(?P<y>\d{4})-(?P<mn>\d{2})-(?P<d>\d{2})(?!\d)")
 # «august 2027» uten dag (betyr her: siste dag i måneden)
@@ -51,7 +57,8 @@ _MANED_AAR = re.compile(rf"(?<!\w)(?P<mo>{_MANED})(?!\w)\.?\s+(?P<y>\d{{4}})(?!\
 
 _LOPENDE = re.compile(r"(?<!\w)(løpende|fortløpende|løbende|fortløbende|snarest|asap|rolling)(?!\w)")
 _FRIST_ORD = re.compile(
-    r"(?<!\w)(søknadsfrist|ansøgningsfrist|application deadline|deadline|frist|apply by|søk innen)(?!\w)"
+    r"(?<!\w)(søknadsfrist|ansøgningsfrist|application deadline|deadline|frist|apply by"
+    r"|søk innen|senest innen)(?!\w)"
 )
 
 
@@ -89,9 +96,20 @@ def _lag_klokke(m: re.Match) -> time | None:
         return None
 
 
-def _finn_dato_treff(tekst: str) -> list[_DatoTreff]:
-    """Alle hele datoer i en (normalisert) tekst, sortert etter plassering."""
+def _finn_dato_treff(tekst: str, referanse: date | None = None) -> list[_DatoTreff]:
+    """Alle hele datoer i en (normalisert) tekst, sortert etter plassering.
+
+    Med referanse (f.eks. publiseringsdatoen) tas også datoer uten årstall med:
+    året blir referanseåret, eller året etter hvis datoen da ville vært før referansen.
+    """
     treff = []
+    if referanse:
+        for m in _DATO_UTEN_AAR.finditer(tekst):
+            d = _lag_dato(str(referanse.year), MANEDER[m["mo"]], m["d"])
+            if d and d < referanse:
+                d = _lag_dato(str(referanse.year + 1), MANEDER[m["mo"]], m["d"])
+            if d:
+                treff.append(_DatoTreff(m.start(), m.end(), d, _lag_klokke(m)))
     for m in _DATO_TALL.finditer(tekst):
         if d := _lag_dato(m["y"], int(m["mn"]), m["d"]):
             treff.append(_DatoTreff(m.start(), m.end(), d, _lag_klokke(m)))
@@ -139,14 +157,17 @@ def parse_frist(raa: str | None) -> Frist:
     return Frist(_til_iso(treff[0].dato, treff[0].klokkeslett))
 
 
-def finn_frist_i_tekst(tekst: str | None) -> Frist:
-    """Leter etter «Søknadsfrist: …» o.l. i en annonsetekst og leser datoen etter."""
+def finn_frist_i_tekst(tekst: str | None, referanse: date | None = None) -> Frist:
+    """Leter etter «Søknadsfrist: …» o.l. i en annonsetekst og leser datoen etter.
+
+    referanse = publiseringsdatoen, brukes når fristen står uten årstall.
+    """
     t = normaliser(tekst)
     for m in _FRIST_ORD.finditer(t):
         vindu = t[m.end(): m.end() + 80]   # de neste 80 tegnene etter ordet
         if _LOPENDE.search(vindu[:30]):
             return Frist(None, lopende=True)
-        if treff := _finn_dato_treff(vindu):
+        if treff := _finn_dato_treff(vindu, referanse):
             return Frist(_til_iso(treff[0].dato, treff[0].klokkeslett))
     return Frist(None)
 

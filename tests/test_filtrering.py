@@ -79,19 +79,19 @@ def test_oslo_og_hybrid_er_oslo(regler):
 
 
 @pytest.mark.parametrize("sted", ["Skøyen", "Nydalen", "Bjørvika", "Aker Brygge",
-                                  "Majorstuen", "Helsfyr", "Økern", "Vika", "Sentrum"])
+                                  "Majorstuen", "Helsfyr", "Økern", "Vika", "Oslo - Sentrum"])
 def test_oslo_bydeler_er_oslo(regler, sted):
     # parametrize kjører den samme testen én gang per sted i lista.
     v = vurder(lag("Sommerjobb", sted=sted), regler)
     assert v.med and v.sjekk_krav_grunner == []
 
 
-def test_lysaker_brygge_er_oslo_men_lysaker_er_usikker(regler):
-    assert vurder(lag("Sommerjobb", sted="Lysaker Brygge"), regler).sjekk_krav_grunner == []
-    assert vurder(lag("Sommerjobb", sted="Lysaker"), regler).sjekk_krav_grunner == ["Usikkert sted: Lysaker"]
+def test_sentrum_alene_er_ikke_oslo(regler):
+    assert not vurder(lag("Sommerjobb", sted="Bergen sentrum"), regler).med
 
 
-@pytest.mark.parametrize("sted", ["Fornebu", "Bærum", "Sandvika", "Lillestrøm", "Asker"])
+@pytest.mark.parametrize("sted", ["Fornebu", "Lysaker", "Lysaker Brygge", "Bærum",
+                                  "Sandvika", "Lillestrøm", "Asker"])
 def test_naer_oslo_gir_sjekk_krav(regler, sted):
     v = vurder(lag("Sommerjobb", sted=sted), regler)
     assert v.med and v.sjekk_krav_grunner == [f"Usikkert sted: {sted}"]
@@ -201,6 +201,13 @@ def test_internship_biter_kan_endres_i_yaml(tmp_path):
     # Nå er «sommerjobb» en korttidstype, så en sommerjobb uten datoer får «Sjekk krav».
     v = vurder(lag("Sommerjobb"), r)
     assert "Arbeidsperiode ikke oppgitt" in v.sjekk_krav_grunner
+
+
+def test_kildemerknader_gir_sjekk_krav(regler):
+    a = lag("Sommerjobb", kildemerknader=["Sted gjettet fra byer i teksten"])
+    v = vurder(a, regler)
+    assert v.med and v.sjekk_krav_grunner == ["Sted gjettet fra byer i teksten"]
+    assert vurder(a, regler).sjekk_krav_grunner == v.sjekk_krav_grunner   # dobles ikke
 
 
 # --- anvend ---

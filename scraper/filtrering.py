@@ -100,7 +100,8 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     tekst = normaliser(a.tekst)
     sted = normaliser(a.sted)
     alt = f"{tittel} {typefelt} {tekst}"
-    sjekk: list[str] = []
+    # Start med det kilden selv har merket som usikkert (list() lager en kopi).
+    sjekk: list[str] = list(a.kildemerknader)
 
     # 1. Sted – bare stedsfeltet.
     if not sted:
