@@ -1,0 +1,70 @@
+{
+ "uuid": "2433e46f-bcf2-4492-848c-1799761e41c1",
+ "ad_content": {
+  "uuid": "2433e46f-bcf2-4492-848c-1799761e41c1",
+  "published": "2026-11-20T00:56:47+01:00",
+  "expires": "2026-12-20T00:00:00+01:00",
+  "updated": "2026-11-20T08:16:42.789425+01:00",
+  "workLocations": [
+   {
+    "country": "NORGE",
+    "address": "Waldemar Thranes gate 98",
+    "city": "OSLO",
+    "postalCode": "0175",
+    "county": "OSLO",
+    "municipal": "OSLO"
+   }
+  ],
+  "contactList": [],
+  "title": "Bilmekaniker for lette kjøretøy med fagbrev eller relevant erfaring",
+  "description": "<section id=\"arb-aapningstekst\">\n<p>Er du en dyktig og engasjert bilmekaniker som brenner for faget? Vi søker nå en bilmekaniker som ønsker å bli en del av vårt team. Hos oss får du varierte arbeidsoppgaver, gode utviklingsmuligheter og et godt arbeidsmiljø. Kanskje er det nettopp deg vi ser etter!</p>\n</section>\n<section id=\"arb-serEtter\">\n<h2>Hva vi ser etter</h2>\n<p>Vi ser etter en engasjert og praktisk anlagt bilmekaniker som har interesse for bil og teknisk arbeid. Du kan gjerne ha fagbrev, men relevant erfaring og riktig innstilling kan veie opp for manglende formell utdanning.</p>\n<p>Vi ønsker at du:</p>\n<ul><li>\n<p>Har fagbrev som bilmekaniker eller relevant erfaring fra bilbransjen.</p>\n</li><li>\n<p>Har førerkort klasse B</p>\n</li><li>\n<p>Er selvstendig, strukturert og løsningsorientert.</p>\n</li><li>\n<p>Har gode samarbeidsevner og positiv innstilling.</p>\n</li><li>\n<p>Trives med kundekontakt og håndterer kundeforespørsler på en profesjonell måte.</p>\n</li><li>\n<p>Er serviceinnstilt og kommuniserer godt med kunder og kollegaer.</p>\n</li><li>\n<p>Tar initiativ og viser ansvar for egne arbeidsoppgaver.</p>\n</li><li>\n<p>Har interesse for bilteknologi og ønsker å utvikle deg faglig.</p>\n</li></ul>\n<p>Vi legger stor vekt på personlig egnethet, arbeidsmoral og engasjement. Det viktigste er at du er motivert, har yrkesstolthet og ønsker å bidra positivt til teamet vårt.</p>\n</section>\n<section id=\"arb-arbeidsoppgaver\">\n<h2>Arbeidsoppgaver</h2>\n<p>Som bilmekaniker hos oss vil du få en variert arbeidshverdag med både praktiske verkstedoppgaver og kundekontakt.</p>\n<p>Dine viktigste arbeidsoppgaver vil være:</p>\n<ul><li>\n<p>Utføre service, vedlikehold og reparasjoner på personbiler og varebiler.</p>\n</li><li>\n<p>Feilsøking og diagnostisering av mekaniske og elektroniske systemer.</p>\n</li><li>\n<p>Håndtere kundehenvendelser og forespørsler på en profesjonell og serviceinnstilt måte.</p>\n</li><li>\n<p>Ha dialog med kunder om bilens tilstand, anbefalte reparasjoner og utført arbeid.</p>\n</li><li>\n<p>Bidra til planlegging og oppfølging av verkstedoppdrag.</p>\n</li><li>\n<p>Sikre god kvalitet, effektivitet og nøyaktighet i arbeidet.</p>\n</li><li>\n<p>Bidra til orden, struktur og et godt arbeidsmiljø på verkstedet.</p>\n</li></ul>\n<p>Vi forventer at du tar ansvar, jobber selvstendig og er løsningsorientert. Du må trives med kundekontakt, kunne kommunisere tydelig og skape tillit gjennom god service og faglig trygghet. Vi setter pris på initiativ, engasjement og en positiv innstilling til både kunder og kollegaer.</p>\n</section>\n<section id=\"arb-tilbyr\">\n<h2>Vi tilbyr</h2>\n<ul><li>\n<p>Konkurransedyktig lønn etter kvalifikasjoner og erfaring.</p>\n</li><li>\n<p>Gode pensjons- og forsikringsordninger.</p>\n</li><li>\n<p>Muligheter for kurs og faglig utvikling.</p>\n</li><li>\n<p>Et godt og inkluderende arbeidsmiljø.</p>\n</li><li>\n<p>Moderne utstyr og gode arbeidsverktøy.</p>\n</li><li>\n<p>Varierte arbeidsoppgaver og mulighet for selvstendig ansvar.</p>\n</li></ul>\n</section>\n",
+  "sourceurl": "",
+  "source": "Stillingsregistrering",
+  "applicationUrl": "",
+  "applicationDue": "Snarest",
+  "occupationCategories": [
+   {
+    "level1": "Håndverkere",
+    "level2": "Mekaniker"
+   }
+  ],
+  "categoryList": [
+   {
+    "categoryType": "ESCO",
+    "code": "http://data.europa.eu/esco/isco/C7231",
+    "name": "Bilmekaniker for lette kjøretøy",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "22688",
+    "name": "Bilmekaniker for lette kjøretøy",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "7231",
+    "name": "Bilmekanikere",
+    "description": "",
+    "score": 1.0
+   }
+  ],
+  "jobtitle": "Bilmekaniker for lette kjøretøy",
+  "link": "https://arbeidsplassen.nav.no/stillinger/stilling/2433e46f-bcf2-4492-848c-1799761e41c1",
+  "employer": {
+   "name": "Ringen Bilverksted As",
+   "orgnr": "813147882",
+   "description": "<p>Ringen Bilverksted AS er et bilverksted med fokus på kvalitet, god kundeservice og fornøyde kunder. Vi utfører service, EU-kontroll, feilsøking og reparasjoner på ulike bilmerker. Verkstedet har en sentral beliggenhet med gode kollektivforbindelser, noe som gjør det enkelt å komme seg til og fra jobb. Hos oss møter du et engasjert team med interesse for bil, godt samarbeid og et hyggelig arbeidsmiljø.</p>\n",
+   "homepage": ""
+  },
+  "engagementtype": "Fast",
+  "extent": "Heltid",
+  "starttime": "Etter avtale",
+  "positioncount": "2",
+  "sector": "Privat"
+ },
+ "sistEndret": "2026-11-20T08:16:42.789+01:00",
+ "status": "ACTIVE"
+}

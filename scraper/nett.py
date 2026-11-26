@@ -30,11 +30,14 @@ class Klient:
         if gatt < self.pause:
             time.sleep(self.pause - gatt)
 
-    def hent(self, url: str, params: dict | None = None) -> requests.Response:
-        """GET-forespørsel. Kaster en feil ved 4xx/5xx – ingen nye forsøk i løkke."""
+    def hent(self, url: str, params: dict | None = None, headers: dict | None = None) -> requests.Response:
+        """GET-forespørsel. Kaster en feil ved 4xx/5xx – ingen nye forsøk i løkke.
+
+        headers: ekstra HTTP-hoder for akkurat denne forespørselen (f.eks. innlogging).
+        """
         self._vent()
         try:
-            svar = self.session.get(url, params=params, timeout=self.timeout)
+            svar = self.session.get(url, params=params, headers=headers, timeout=self.timeout)
         finally:
             self._forrige = time.monotonic()
             self.antall += 1
@@ -44,8 +47,8 @@ class Klient:
             svar.encoding = svar.apparent_encoding
         return svar
 
-    def hent_json(self, url: str, params: dict | None = None):
-        return self.hent(url, params).json()
+    def hent_json(self, url: str, params: dict | None = None, headers: dict | None = None):
+        return self.hent(url, params, headers).json()
 
     def hent_html(self, url: str, params: dict | None = None) -> BeautifulSoup:
         return BeautifulSoup(self.hent(url, params).text, "lxml")

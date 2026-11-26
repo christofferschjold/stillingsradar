@@ -158,8 +158,11 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     if a.trinn and not (r.mine_trinn & set(a.trinn)):
         sjekk.append(f"Bare for trinn {trinn_tekst(a.trinn)}")
 
-    # 6. Arbeidsperiode.
-    if grunn := _sjekk_arbeidsperiode(a, f"{tittel} {typefelt}", alt, r):
+    # 6. Arbeidsperiode: for lang -> ut, ingen dato -> «Sjekk krav».
+    utfall, grunn = _sjekk_arbeidsperiode(a, f"{tittel} {typefelt}", alt, r)
+    if utfall == "ut":
+        return Vurdering(False, grunn)
+    if utfall == "sjekk":
         sjekk.append(grunn)
 
     # 7. Relevans og område.
@@ -167,22 +170,27 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     return Vurdering(True, None, sjekk, relevans, omrade)
 
 
-def _sjekk_arbeidsperiode(a: Annonse, tittel_og_type: str, alt: str, r: Regler) -> str | None:
-    """Vikariat/midlertidig (ikke internship): sluttdato etter grensen eller ingen dato -> grunn."""
+def _sjekk_arbeidsperiode(a: Annonse, tittel_og_type: str, alt: str,
+                          r: Regler) -> tuple[str, str | None]:
+    """Vikariat/midlertidig (ikke internship).
+
+    Returnerer ("ut", grunn) når sluttdatoen er etter grensen, ("sjekk", grunn)
+    når ingen dato er oppgitt, og ("ok", None) ellers.
+    """
     if r.internship_typer.forste_treff(tittel_og_type):
-        return None                      # sommer-/vinterinternship o.l.: regelen gjelder ikke
+        return "ok", None                # sommer-/vinterinternship o.l.: regelen gjelder ikke
     if not r.korttid_typer.forste_treff(alt):
-        return None
+        return "ok", None
     # Søknadsfristen er ikke en del av arbeidsperioden, så den holdes utenfor.
     frist = frist_tidspunkt(a.frist)
     frist_dato = frist.date() if frist else None
     datoer = [d for d in finn_datoer(f"{a.oppstart or ''} {a.tekst}") if d != frist_dato]
     if not datoer:
-        return "Arbeidsperiode ikke oppgitt"
+        return "sjekk", "Arbeidsperiode ikke oppgitt"
     siste = max(datoer)
     if siste > r.siste_sluttdato:
-        return f"Arbeidsperiode til {norsk_dato(siste)} (etter {norsk_dato(r.siste_sluttdato)})"
-    return None
+        return "ut", f"Arbeidsperiode til {norsk_dato(siste)} (etter {norsk_dato(r.siste_sluttdato)})"
+    return "ok", None
 
 
 def _regn_relevans(tekst: str, tittel_og_type: str, r: Regler) -> tuple[int, str | None]:

@@ -24,12 +24,13 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
 - Digital markedsføring og ren markedsføring, inkludert sosiale medier og innholdsproduksjon.
 - Stillinger jeg ikke er kvalifisert for, for eksempel stillinger som krever fullført master, ingeniør-, IT-utviklings-, helse- eller juridisk utdanning.
 - Faste stillinger og langvarige deltidsstillinger utover februar 2027.
+- Vikariater og midlertidige stillinger (ikke sommer- eller vinterinternship) der sluttdatoen er etter 28. februar 2027.
 
 **Usikre tilfeller:** Ta dem med, men gi dem merket «Sjekk krav». Eksempler:
 
 - Annonsen er bare åpen for studenter på et bestemt studieår.
 - Graduate-, nyutdannet- og traineestillinger (ofte med fast oppstart etter endt utdanning). De utelukkes ikke, men merkes, slik config/filters.yaml gjør.
-- Vikariater og midlertidige stillinger (ikke sommer- eller vinterinternship) der sluttdatoen er etter 28. februar 2027, eller der ingen dato er oppgitt.
+- Vikariater og midlertidige stillinger (ikke sommer- eller vinterinternship) der ingen dato for arbeidsperioden er oppgitt.
 - Stedet er usikkert eller mangler.
 
 ## Kilder
@@ -59,11 +60,17 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
 
 ## Sortering
 
-1. **Løpende frist:** Øverst, med merket «Søk snarest».
-2. **Fast frist:** Tidligste frist først (dato og klokkeslett; mangler klokkeslett, regnes det som kl. 23:59).
-3. **Lik frist:** Den mest relevante annonsen først.
+1. **Frist innen 7 dager:** Øverst, tidligste frist først.
+2. **Løpende frist:** Deretter, med merket «Søk snarest». Mest relevante først.
+3. **Øvrig fast frist:** Tidligste frist først.
 4. **Ingen frist oppgitt:** Nederst.
 5. **Utløpt frist:** Fjernes automatisk fra hovedlisten. Er annonsen huket av som søkt, vises den fortsatt under «Søkt».
+
+Felles regler:
+
+- Fristen regnes med dato og klokkeslett. Mangler klokkeslett, regnes det som kl. 23:59.
+- Ved lik frist kommer den mest relevante annonsen først.
+- «Innen 7 dager» regnes fra tidspunktet siden vises. Nettsiden sorterer derfor på nytt når den lastes, fordi jobs.json bare oppdateres to ganger i døgnet.
 
 ## Annonsekort
 

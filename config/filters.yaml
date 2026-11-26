@@ -10,8 +10,8 @@
 #                       (stillingstype_tittel: bare tittel og typefelt.)
 #   5. sjekk_krav:      treff -> med, men merket «Sjekk krav».
 #   5b. mine_trinn:     annonsen oppgir trinn, men ingen av mine -> «Sjekk krav».
-#   6. arbeidsperiode: vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship)
-#                       med sluttdato etter siste_sluttdato, eller uten dato -> «Sjekk krav».
+#   6. arbeidsperiode: vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship):
+#                       sluttdato etter siste_sluttdato -> ut. Ingen dato -> «Sjekk krav».
 #   7. relevans:        summen av vektene = relevansscore (brukes ved lik frist).
 #                       type_bonus sjekkes mot tittel og typefelt.
 #                       Gruppen med høyest vekt som gir treff, blir annonsens «Område».
@@ -219,15 +219,11 @@ sjekk_krav:
     - koding
     - programming
     - coding
-    # Praktiske krav
-    - førerkort
-    - "førerkort klasse b"
+    # Praktiske krav (førerkort klasse B, politiattest, skift- og helgearbeid er ikke med:
+    # dem oppfyller jeg)
     - "egen bil"
     - truckførerbevis
-    - politiattest
     - sikkerhetsklarering
-    - skiftarbeid
-    - helgearbeid
     - "driver's license"
     - "driving licence"
     - "own car"
@@ -262,7 +258,8 @@ mine_trinn:
   [3, 4]
 
 arbeidsperiode:
-  # Vikariater og midlertidige stillinger som varer lenger enn dette, får «Sjekk krav».
+  # Vikariater og midlertidige stillinger som varer lenger enn dette, utelukkes.
+  # Står det ingen dato i annonsen, får den «Sjekk krav».
   siste_sluttdato: 2027-02-28
   # Ord i stillingstype-lista som INNEHOLDER en av disse bitene, regnes som internship
   # eller sommer-/vinterstilling og slipper regelen over («intern» dekker f.eks.

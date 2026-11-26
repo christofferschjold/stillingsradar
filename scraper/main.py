@@ -25,10 +25,10 @@ from scraper.datoer import er_utlopt, naa_oslo, vis_frist
 from scraper.filtrering import anvend, forfilter, last_regler, vurder
 from scraper.modell import Annonse
 from scraper.nett import Klient
-from scraper.sources import internshipnorge, nhhs, nnucbs
+from scraper.sources import internshipnorge, nav, nhhs, nnucbs
 
 # Kildene som skal kjøres. Nye kilder legges til her.
-KILDER = [nnucbs, internshipnorge, nhhs]
+KILDER = [nnucbs, internshipnorge, nhhs, nav]
 
 
 def kjor(kilder=KILDER, naa: datetime | None = None,
@@ -56,7 +56,7 @@ def kjor(kilder=KILDER, naa: datetime | None = None,
         grunner = Counter()
         for a in annonser:
             grunn = _vurder_en(a, kilde, regler, klient, cache, naa)
-            grunner["Med" if grunn is None else grunn.split(":")[0]] += 1
+            grunner[_kategori(grunn)] += 1
             logg.append({
                 "kilde": navn, "tittel": a.tittel, "url": a.url, "frist": a.frist,
                 "status": "med" if grunn is None else "ut",
@@ -75,11 +75,20 @@ def kjor(kilder=KILDER, naa: datetime | None = None,
         print("Ingen annonser hentet fra noen kilde. docs/jobs.json er IKKE endret.")
         return med
 
-    med = sorter(med)
+    med = sorter(med, naa)
     lagring.skriv_jobs(med, naa, jobs_sti)
     lagring.skriv_filterlogg(logg, naa, logg_sti)
     print(f"Lagret {len(med)} annonser i {jobs_sti}")
     return med
+
+
+def _kategori(grunn: str | None) -> str:
+    """Grov kategori til rapporten: «Tittel: «senior»» -> «Tittel» osv."""
+    if grunn is None:
+        return "Med"
+    if grunn.startswith("Arbeidsperiode til"):
+        return "Arbeidsperiode etter februar 2027"
+    return grunn.split(":")[0]
 
 
 def _vurder_en(a: Annonse, kilde, regler, klient: Klient, cache: lagring.Detaljcache,
@@ -93,11 +102,13 @@ def _vurder_en(a: Annonse, kilde, regler, klient: Klient, cache: lagring.Detaljc
 
     # 2. Annonsesiden, hvis kilden trenger den.
     if hasattr(kilde, "hent_detaljer"):
-        detaljer = cache.hent(a.url, kilde.DETALJ_VERSJON)
+        # Cachenøkkelen tar med kildens versjon, så en endret annonse hentes på nytt.
+        nokkel = f"{a.url}#{a.versjon}" if a.versjon else a.url
+        detaljer = cache.hent(nokkel, kilde.DETALJ_VERSJON)
         if detaljer is None:
             try:
                 detaljer = kilde.hent_detaljer(a.url, klient)
-                cache.lagre(a.url, kilde.DETALJ_VERSJON, detaljer)
+                cache.lagre(nokkel, kilde.DETALJ_VERSJON, detaljer)
             except Exception as feil:
                 print(f"  Kunne ikke hente {a.url}: {feil}")
                 a.kildemerknader.append("Annonsesiden kunne ikke leses")

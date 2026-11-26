@@ -1,0 +1,612 @@
+{
+ "version": "1.0",
+ "title": "Stillingsfeeden fra arbeidsplassen.no",
+ "home_page_url": "https://arbeidsplassen.nav.no",
+ "feed_url": "/api/v1/feed/3d0877a4-5f18-4bd7-9fbf-e23b7f57070e",
+ "description": "Feed med stillinger fra arbeidsplassen.no - En av Norges største oversikter over utlyste stillinger",
+ "next_url": "/api/v1/feed/e9faafea-3926-4d87-92d1-26f1506b4425",
+ "id": "3d0877a4-5f18-4bd7-9fbf-e23b7f57070e",
+ "next_id": "e9faafea-3926-4d87-92d1-26f1506b4425",
+ "items": [
+  {
+   "id": "6b17a07b-ad20-4722-8fbf-cfd7b4a85aae",
+   "url": "/api/v1/feedentry/6b17a07b-ad20-4722-8fbf-cfd7b4a85aae",
+   "title": "Direktør Politiets fellestjenester",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.176204+01:00",
+   "_feed_entry": {
+    "uuid": "6b17a07b-ad20-4722-8fbf-cfd7b4a85aae",
+    "status": "INACTIVE",
+    "title": "Direktør Politiets fellestjenester",
+    "businessName": "Politiets Fellestjenester",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.176204+01:00"
+   }
+  },
+  {
+   "id": "43c7c7b0-3bf5-4468-a67b-f58f06a4a297",
+   "url": "/api/v1/feedentry/43c7c7b0-3bf5-4468-a67b-f58f06a4a297",
+   "title": "🌈 Barnehagelærer i Trondheim?",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.176204+01:00",
+   "_feed_entry": {
+    "uuid": "43c7c7b0-3bf5-4468-a67b-f58f06a4a297",
+    "status": "INACTIVE",
+    "title": "🌈 Barnehagelærer i Trondheim?",
+    "businessName": "Personalhuset",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.176204+01:00"
+   }
+  },
+  {
+   "id": "d94baa3c-001d-4818-8232-c0ddaa7eff39",
+   "url": "/api/v1/feedentry/d94baa3c-001d-4818-8232-c0ddaa7eff39",
+   "title": "Lagermedarbeider",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.176204+01:00",
+   "_feed_entry": {
+    "uuid": "d94baa3c-001d-4818-8232-c0ddaa7eff39",
+    "status": "INACTIVE",
+    "title": "Lagermedarbeider",
+    "businessName": "Ventistål AS",
+    "municipal": "SANDNES",
+    "sistEndret": "2026-11-20T00:00:19.176204+01:00"
+   }
+  },
+  {
+   "id": "3eefc7d2-184a-4c60-97e1-0c654e6c8122",
+   "url": "/api/v1/feedentry/3eefc7d2-184a-4c60-97e1-0c654e6c8122",
+   "title": "Vil du lykkes innen B2B-salg og møtebooking? Vi søker salgskonsulenter i Drammen!",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.176204+01:00",
+   "_feed_entry": {
+    "uuid": "3eefc7d2-184a-4c60-97e1-0c654e6c8122",
+    "status": "INACTIVE",
+    "title": "Vil du lykkes innen B2B-salg og møtebooking? Vi søker salgskonsulenter i Drammen!",
+    "businessName": "Dreamwork Innovation AS",
+    "municipal": "DRAMMEN",
+    "sistEndret": "2026-11-20T00:00:19.176204+01:00"
+   }
+  },
+  {
+   "id": "bb141501-9987-4aab-af76-8a1b973df86a",
+   "url": "/api/v1/feedentry/bb141501-9987-4aab-af76-8a1b973df86a",
+   "title": "Er du sulten og lærevillig og på utkikk etter en fleksibel jobb der du kan tjene gode penger?",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.176204+01:00",
+   "_feed_entry": {
+    "uuid": "bb141501-9987-4aab-af76-8a1b973df86a",
+    "status": "INACTIVE",
+    "title": "Er du sulten og lærevillig og på utkikk etter en fleksibel jobb der du kan tjene gode penger?",
+    "businessName": "Tryg Salgssenter - Nedre Glommen Assuranse AS",
+    "municipal": "SARPSBORG",
+    "sistEndret": "2026-11-20T00:00:19.176204+01:00"
+   }
+  },
+  {
+   "id": "84a5b1da-d738-4716-bc31-4f1f28b9bf2b",
+   "url": "/api/v1/feedentry/84a5b1da-d738-4716-bc31-4f1f28b9bf2b",
+   "title": "Bli en del av vårt sykepleierteam på Fagerborghjemmet!",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.176204+01:00",
+   "_feed_entry": {
+    "uuid": "84a5b1da-d738-4716-bc31-4f1f28b9bf2b",
+    "status": "INACTIVE",
+    "title": "Bli en del av vårt sykepleierteam på Fagerborghjemmet!",
+    "businessName": "Lovisenberg Omsorg AS",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.176204+01:00"
+   }
+  },
+  {
+   "id": "8a68ede7-11a1-4b99-a4ff-4e15e67b198b",
+   "url": "/api/v1/feedentry/8a68ede7-11a1-4b99-a4ff-4e15e67b198b",
+   "title": "Sykepleierstudent",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.223823+01:00",
+   "_feed_entry": {
+    "uuid": "8a68ede7-11a1-4b99-a4ff-4e15e67b198b",
+    "status": "INACTIVE",
+    "title": "Sykepleierstudent",
+    "businessName": "Sengepost D3, Klinikk for kirurgi, Sykehuset Namsos ",
+    "municipal": "NAMSOS",
+    "sistEndret": "2026-11-20T00:00:19.223823+01:00"
+   }
+  },
+  {
+   "id": "9025e09b-d47a-46d9-a7d0-32981e369aa7",
+   "url": "/api/v1/feedentry/9025e09b-d47a-46d9-a7d0-32981e369aa7",
+   "title": "Europris Gulskogen søker ringehjelp",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.223823+01:00",
+   "_feed_entry": {
+    "uuid": "9025e09b-d47a-46d9-a7d0-32981e369aa7",
+    "status": "INACTIVE",
+    "title": "Europris Gulskogen søker ringehjelp",
+    "businessName": "Europris Gulskogen",
+    "municipal": "DRAMMEN",
+    "sistEndret": "2026-11-20T00:00:19.223823+01:00"
+   }
+  },
+  {
+   "id": "4c8cfcfc-a361-4737-ae02-5fe64c1d1c56",
+   "url": "/api/v1/feedentry/4c8cfcfc-a361-4737-ae02-5fe64c1d1c56",
+   "title": "Ferievikarer 2027 Student innen sykepleie/medisin",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.223823+01:00",
+   "_feed_entry": {
+    "uuid": "4c8cfcfc-a361-4737-ae02-5fe64c1d1c56",
+    "status": "INACTIVE",
+    "title": "Ferievikarer 2027 Student innen sykepleie/medisin",
+    "businessName": "MEDISINSK KLINIKK, St. Olavs hospital",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.223823+01:00"
+   }
+  },
+  {
+   "id": "fd5c1c02-ccfb-4399-b88d-2744ecc29874",
+   "url": "/api/v1/feedentry/fd5c1c02-ccfb-4399-b88d-2744ecc29874",
+   "title": "Avdelingsleder",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.223823+01:00",
+   "_feed_entry": {
+    "uuid": "fd5c1c02-ccfb-4399-b88d-2744ecc29874",
+    "status": "ACTIVE",
+    "title": "Avdelingsleder",
+    "businessName": "Øvre Sjetnan barnehager, Trondheim kommune",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.223823+01:00"
+   }
+  },
+  {
+   "id": "2d497836-83b9-405e-8c80-b5d9e8614c8a",
+   "url": "/api/v1/feedentry/2d497836-83b9-405e-8c80-b5d9e8614c8a",
+   "title": "Sjukepleier/vernepleier med videreutdanning innan psykiatri",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.244531+01:00",
+   "_feed_entry": {
+    "uuid": "2d497836-83b9-405e-8c80-b5d9e8614c8a",
+    "status": "INACTIVE",
+    "title": "Sjukepleier/vernepleier med videreutdanning innan psykiatri",
+    "businessName": "Eldremedisinsk poliklinikk alderspsykiatri Haugesund Sjukehus",
+    "municipal": "HAUGESUND",
+    "sistEndret": "2026-11-20T00:00:19.244531+01:00"
+   }
+  },
+  {
+   "id": "27ecd3ea-930b-42fd-b82d-877c718b0124",
+   "url": "/api/v1/feedentry/27ecd3ea-930b-42fd-b82d-877c718b0124",
+   "title": "Ressurslærer Stenbråten skole",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.244531+01:00",
+   "_feed_entry": {
+    "uuid": "27ecd3ea-930b-42fd-b82d-877c718b0124",
+    "status": "INACTIVE",
+    "title": "Ressurslærer Stenbråten skole",
+    "businessName": "Stenbråten skole, Oslo kommune, Utdanningsetaten",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.244531+01:00"
+   }
+  },
+  {
+   "id": "c284251d-ffce-4ecf-a534-41fe81ec86a6",
+   "url": "/api/v1/feedentry/c284251d-ffce-4ecf-a534-41fe81ec86a6",
+   "title": "Barnehagelærer",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.223823+01:00",
+   "_feed_entry": {
+    "uuid": "c284251d-ffce-4ecf-a534-41fe81ec86a6",
+    "status": "ACTIVE",
+    "title": "Barnehagelærer",
+    "businessName": "Øvre Sjetnan barnehager, Trondheim kommune",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.223823+01:00"
+   }
+  },
+  {
+   "id": "f9d99112-a948-47c2-bc93-5117983ae44e",
+   "url": "/api/v1/feedentry/f9d99112-a948-47c2-bc93-5117983ae44e",
+   "title": "Europris Skreppestad søker butikkselger deltid",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.244531+01:00",
+   "_feed_entry": {
+    "uuid": "f9d99112-a948-47c2-bc93-5117983ae44e",
+    "status": "INACTIVE",
+    "title": "Europris Skreppestad søker butikkselger deltid",
+    "businessName": "Europris Skreppestad",
+    "municipal": "LARVIK",
+    "sistEndret": "2026-11-20T00:00:19.244531+01:00"
+   }
+  },
+  {
+   "id": "82dff7ea-9ca3-4cd4-b210-4503f756d25e",
+   "url": "/api/v1/feedentry/82dff7ea-9ca3-4cd4-b210-4503f756d25e",
+   "title": "Dokumentarkonsulent",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.244531+01:00",
+   "_feed_entry": {
+    "uuid": "82dff7ea-9ca3-4cd4-b210-4503f756d25e",
+    "status": "INACTIVE",
+    "title": "Dokumentarkonsulent",
+    "businessName": "Filmkraft",
+    "municipal": "SANDNES",
+    "sistEndret": "2026-11-20T00:00:19.244531+01:00"
+   }
+  },
+  {
+   "id": "19989163-d516-43c3-86a6-fef3d69847e5",
+   "url": "/api/v1/feedentry/19989163-d516-43c3-86a6-fef3d69847e5",
+   "title": "Vikar ved Eventus barnehager hovedsakelig i Bergen langs bybane.",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.244531+01:00",
+   "_feed_entry": {
+    "uuid": "19989163-d516-43c3-86a6-fef3d69847e5",
+    "status": "INACTIVE",
+    "title": "Vikar ved Eventus barnehager hovedsakelig i Bergen langs bybane.",
+    "businessName": "Eventus Kvernslåtten Barnehage As Friluftsliv",
+    "municipal": "BERGEN",
+    "sistEndret": "2026-11-20T00:00:19.244531+01:00"
+   }
+  },
+  {
+   "id": "0e5db973-b16a-44b4-95ac-cee8fc68362c",
+   "url": "/api/v1/feedentry/0e5db973-b16a-44b4-95ac-cee8fc68362c",
+   "title": "Vi søker varmepumpemontører – Bli med å forme fremtidens energiløsninger!",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.244531+01:00",
+   "_feed_entry": {
+    "uuid": "0e5db973-b16a-44b4-95ac-cee8fc68362c",
+    "status": "INACTIVE",
+    "title": "Vi søker varmepumpemontører – Bli med å forme fremtidens energiløsninger!",
+    "businessName": "Enkon Varmepumper Og Ventilasjon As Oslo",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.244531+01:00"
+   }
+  },
+  {
+   "id": "a77343c0-6b6d-4225-8a20-0dccec0d6049",
+   "url": "/api/v1/feedentry/a77343c0-6b6d-4225-8a20-0dccec0d6049",
+   "title": "Tømrer søkes – firmabil, bonus og gode utviklingsmuligheter",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.244531+01:00",
+   "_feed_entry": {
+    "uuid": "a77343c0-6b6d-4225-8a20-0dccec0d6049",
+    "status": "INACTIVE",
+    "title": "Tømrer søkes – firmabil, bonus og gode utviklingsmuligheter",
+    "businessName": "People Haugesund",
+    "municipal": "HAUGESUND",
+    "sistEndret": "2026-11-20T00:00:19.244531+01:00"
+   }
+  },
+  {
+   "id": "5baa6aff-fbe7-4341-add5-cf137fc439e2",
+   "url": "/api/v1/feedentry/5baa6aff-fbe7-4341-add5-cf137fc439e2",
+   "title": "Avdelingsleder, Styrmannsvegen",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "5baa6aff-fbe7-4341-add5-cf137fc439e2",
+    "status": "INACTIVE",
+    "title": "Avdelingsleder, Styrmannsvegen",
+    "businessName": "Styrmannsvegen, Helse, omsorg og sosiale tjenester",
+    "municipal": "HAUGESUND",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "04e7647b-00bd-4de6-a709-936e09e03e65",
+   "url": "/api/v1/feedentry/04e7647b-00bd-4de6-a709-936e09e03e65",
+   "title": "Kontormedarbeider (med erfaring fra transportbransjen)",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "04e7647b-00bd-4de6-a709-936e09e03e65",
+    "status": "INACTIVE",
+    "title": "Kontormedarbeider (med erfaring fra transportbransjen)",
+    "businessName": "A L M Transport As",
+    "municipal": "HAMAR",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "999c2a90-6dea-46de-988d-1a03d2f868bf",
+   "url": "/api/v1/feedentry/999c2a90-6dea-46de-988d-1a03d2f868bf",
+   "title": "Tannlege 100% svangerskapsvikariat",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "999c2a90-6dea-46de-988d-1a03d2f868bf",
+    "status": "INACTIVE",
+    "title": "Tannlege 100% svangerskapsvikariat",
+    "businessName": "Huseby tannklinikk, Oslo kommune, Helseetaten",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "b3495126-a761-44c2-856b-2c4b8294bca4",
+   "url": "/api/v1/feedentry/b3495126-a761-44c2-856b-2c4b8294bca4",
+   "title": "PhD Candidate in Cybersecurity Challenges in Maritime AI",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "b3495126-a761-44c2-856b-2c4b8294bca4",
+    "status": "INACTIVE",
+    "title": "PhD Candidate in Cybersecurity Challenges in Maritime AI",
+    "businessName": "NTNU - Norwegian University of Science and Technology",
+    "municipal": "ÅLESUND",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "66a0339b-3502-4dba-af80-223862d9ca8a",
+   "url": "/api/v1/feedentry/66a0339b-3502-4dba-af80-223862d9ca8a",
+   "title": "Jurist – bidra til å utvikle framtidens arbeidsoppfølging i Nav  ",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "66a0339b-3502-4dba-af80-223862d9ca8a",
+    "status": "INACTIVE",
+    "title": "Jurist – bidra til å utvikle framtidens arbeidsoppfølging i Nav  ",
+    "businessName": "Kompetansemiljø arbeidsoppfølging, Nav",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "1a8d4e53-a526-4bda-b414-a93459f188b2",
+   "url": "/api/v1/feedentry/1a8d4e53-a526-4bda-b414-a93459f188b2",
+   "title": "Hatteland Technology søker EMC Ingeniør\n",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "1a8d4e53-a526-4bda-b414-a93459f188b2",
+    "status": "INACTIVE",
+    "title": "Hatteland Technology søker EMC Ingeniør\n",
+    "businessName": "Hatteland Technology",
+    "municipal": "TYSVÆR",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "9f7c782e-e518-4320-a6a4-c4044233efff",
+   "url": "/api/v1/feedentry/9f7c782e-e518-4320-a6a4-c4044233efff",
+   "title": "Sykepleiere",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "9f7c782e-e518-4320-a6a4-c4044233efff",
+    "status": "INACTIVE",
+    "title": "Sykepleiere",
+    "businessName": "Korttidsavdelingen, Vestvågøy kommune",
+    "municipal": "VESTVÅGØY",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "52dd8444-29e4-4125-b006-4e201087a122",
+   "url": "/api/v1/feedentry/52dd8444-29e4-4125-b006-4e201087a122",
+   "title": "MO-Ung: Miljøterapeut i døgnavdeling for unge med rusproblemer: hvilende natt - fast deltidsstilling/langvakter",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "52dd8444-29e4-4125-b006-4e201087a122",
+    "status": "INACTIVE",
+    "title": "MO-Ung: Miljøterapeut i døgnavdeling for unge med rusproblemer: hvilende natt - fast deltidsstilling/langvakter",
+    "businessName": "Mottak - og oppfølgingsenter for unge med rusproblemer,  Stavanger kommune",
+    "municipal": "STAVANGER",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "d4662846-7e9a-4776-9dd3-8efe10ca1fd2",
+   "url": "/api/v1/feedentry/d4662846-7e9a-4776-9dd3-8efe10ca1fd2",
+   "title": "Har du russisk språkkompetanse, teknisk innsikt og ønsker å bidra i et viktig samfunnsoppdrag?",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "d4662846-7e9a-4776-9dd3-8efe10ca1fd2",
+    "status": "INACTIVE",
+    "title": "Har du russisk språkkompetanse, teknisk innsikt og ønsker å bidra i et viktig samfunnsoppdrag?",
+    "businessName": "Etterretningstjenesten",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "ea703f38-4e74-47f5-a73b-a4b28df126b7",
+   "url": "/api/v1/feedentry/ea703f38-4e74-47f5-a73b-a4b28df126b7",
+   "title": "Miljøterapeut",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "ea703f38-4e74-47f5-a73b-a4b28df126b7",
+    "status": "ACTIVE",
+    "title": "Miljøterapeut",
+    "businessName": "Lerkendal bo- og aktivitetstilbud, Trondheim kommune",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "8596ddcc-b1c9-40a2-b691-335288fdc0d9",
+   "url": "/api/v1/feedentry/8596ddcc-b1c9-40a2-b691-335288fdc0d9",
+   "title": "JULEHJELP",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "8596ddcc-b1c9-40a2-b691-335288fdc0d9",
+    "status": "INACTIVE",
+    "title": "JULEHJELP",
+    "businessName": "Lager 157",
+    "municipal": "BERGEN",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "181f8e24-940f-4d1f-9b6c-2736faad7095",
+   "url": "/api/v1/feedentry/181f8e24-940f-4d1f-9b6c-2736faad7095",
+   "title": "Prosjektstilling som Miljøterapeut /  Familieveileder",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "181f8e24-940f-4d1f-9b6c-2736faad7095",
+    "status": "ACTIVE",
+    "title": "Prosjektstilling som Miljøterapeut /  Familieveileder",
+    "businessName": "Arendal kommune",
+    "municipal": "ARENDAL",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "c83deb22-9c2e-4bb1-8ba3-853eebb5f974",
+   "url": "/api/v1/feedentry/c83deb22-9c2e-4bb1-8ba3-853eebb5f974",
+   "title": "Ferievikarer 2027: sykepleiere, helsefagarbeidere og pleieassistenter Søk hos Kreftklinikken!",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "c83deb22-9c2e-4bb1-8ba3-853eebb5f974",
+    "status": "INACTIVE",
+    "title": "Ferievikarer 2027: sykepleiere, helsefagarbeidere og pleieassistenter Søk hos Kreftklinikken!",
+    "businessName": "KREFTKLINIKKEN, St. Olavs hospital",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "f3fd8f4c-3e4d-45c0-bf85-2a36996444b7",
+   "url": "/api/v1/feedentry/f3fd8f4c-3e4d-45c0-bf85-2a36996444b7",
+   "title": "Elite foto søker ekstrahjelp",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "f3fd8f4c-3e4d-45c0-bf85-2a36996444b7",
+    "status": "INACTIVE",
+    "title": "Elite foto søker ekstrahjelp",
+    "businessName": "Elite foto",
+    "municipal": "STAVANGER",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "f1f82526-9236-40c0-9d86-631aca55832e",
+   "url": "/api/v1/feedentry/f1f82526-9236-40c0-9d86-631aca55832e",
+   "title": "Ferievikarer 2027",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "f1f82526-9236-40c0-9d86-631aca55832e",
+    "status": "INACTIVE",
+    "title": "Ferievikarer 2027",
+    "businessName": "Orkdal, Klinikk Psykisk helsevern",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "93cb74c8-2f66-47e4-a724-069be4f43db6",
+   "url": "/api/v1/feedentry/93cb74c8-2f66-47e4-a724-069be4f43db6",
+   "title": "Liker du planter, brettspill og kreative aktiviteter? Jente på 25 år søker BPA-assistent!",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "93cb74c8-2f66-47e4-a724-069be4f43db6",
+    "status": "INACTIVE",
+    "title": "Liker du planter, brettspill og kreative aktiviteter? Jente på 25 år søker BPA-assistent!",
+    "businessName": "Mio BPA",
+    "municipal": "OSLO",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "df0b3b72-1657-4e2f-88f0-f75e6dac2f08",
+   "url": "/api/v1/feedentry/df0b3b72-1657-4e2f-88f0-f75e6dac2f08",
+   "title": "Vernepleier",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.276296+01:00",
+   "_feed_entry": {
+    "uuid": "df0b3b72-1657-4e2f-88f0-f75e6dac2f08",
+    "status": "INACTIVE",
+    "title": "Vernepleier",
+    "businessName": "Nordbø bofellesskap, Arendal kommune",
+    "municipal": "ARENDAL",
+    "sistEndret": "2026-11-20T00:00:19.276296+01:00"
+   }
+  },
+  {
+   "id": "1dc0c7a5-197f-434e-b4a8-733865684d70",
+   "url": "/api/v1/feedentry/1dc0c7a5-197f-434e-b4a8-733865684d70",
+   "title": "Rådgiver/seniorrådgiver personvern og informasjonssikkerhet",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "1dc0c7a5-197f-434e-b4a8-733865684d70",
+    "status": "ACTIVE",
+    "title": "Rådgiver/seniorrådgiver personvern og informasjonssikkerhet",
+    "businessName": "BEHO - Kommunaldirektøren, Bergen kommune",
+    "municipal": "BERGEN",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "14a542ec-3738-45fc-aa26-cf857fbc1e2c",
+   "url": "/api/v1/feedentry/14a542ec-3738-45fc-aa26-cf857fbc1e2c",
+   "title": "Utekontakt / Miljøterapeut ",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "14a542ec-3738-45fc-aa26-cf857fbc1e2c",
+    "status": "ACTIVE",
+    "title": "Utekontakt / Miljøterapeut ",
+    "businessName": "Barn, unge og familier, Arendal kommune",
+    "municipal": "ARENDAL",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "c5069aef-bbb4-4fb1-bd18-14d0658ccc91",
+   "url": "/api/v1/feedentry/c5069aef-bbb4-4fb1-bd18-14d0658ccc91",
+   "title": "Ferievikarer 2027",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "c5069aef-bbb4-4fb1-bd18-14d0658ccc91",
+    "status": "INACTIVE",
+    "title": "Ferievikarer 2027",
+    "businessName": "KLINIKK FOR LUNGE- OG ARBEIDSMEDISIN, Lungemedisinske sengeenheter og Medisin- og lungeovervåkning (MLO)",
+    "municipal": "TRONDHEIM",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "81b59dc2-c65e-4997-a1ed-1d4055b4e83f",
+   "url": "/api/v1/feedentry/81b59dc2-c65e-4997-a1ed-1d4055b4e83f",
+   "title": "Morsom jobb i butikk -  NILLE KOLBOTN TORG",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "81b59dc2-c65e-4997-a1ed-1d4055b4e83f",
+    "status": "INACTIVE",
+    "title": "Morsom jobb i butikk -  NILLE KOLBOTN TORG",
+    "businessName": "Nille Kolbotn Torg",
+    "municipal": "NORDRE FOLLO",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  },
+  {
+   "id": "2ca430aa-4df2-4c2e-8a81-9f9537dfbc7d",
+   "url": "/api/v1/feedentry/2ca430aa-4df2-4c2e-8a81-9f9537dfbc7d",
+   "title": "Rådgiver/seniorrådgiver innen prosjektøkonomi",
+   "content_text": "Stillingsannonse",
+   "date_modified": "2026-11-20T00:00:19.289374+01:00",
+   "_feed_entry": {
+    "uuid": "2ca430aa-4df2-4c2e-8a81-9f9537dfbc7d",
+    "status": "INACTIVE",
+    "title": "Rådgiver/seniorrådgiver innen prosjektøkonomi",
+    "businessName": "UiT Norges arktiske universitet",
+    "municipal": "TROMSØ",
+    "sistEndret": "2026-11-20T00:00:19.289374+01:00"
+   }
+  }
+ ]
+}

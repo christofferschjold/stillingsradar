@@ -54,8 +54,8 @@ def test_engasjement_folger_arbeidsperiode_regelen(regler):
     assert "engasjement" in {o for o, _ in regler.korttid_typer.monstre}
     v = vurder(lag("Engasjement som saksbehandler",
                    tekst="Engasjementet varer fra 4. januar til 30. april 2027."), regler)
-    assert v.med
-    assert "Arbeidsperiode til 30. april 2027 (etter 28. februar 2027)" in v.sjekk_krav_grunner
+    assert not v.med
+    assert v.grunn == "Arbeidsperiode til 30. april 2027 (etter 28. februar 2027)"
     kort = vurder(lag("Engasjementsstilling", tekst="Periode: 4. januar – 26. februar 2027."), regler)
     assert kort.med and kort.sjekk_krav_grunner == []
 
@@ -169,19 +169,26 @@ def test_trainee_og_graduate_gir_sjekk_krav(regler):
 
 
 def test_sjekk_krav_i_teksten(regler):
-    v = vurder(lag("Sommerjobb", tekst="Du må ha førerkort klasse B."), regler)
+    v = vurder(lag("Sommerjobb", tekst="Du må ha egen bil."), regler)
     assert v.med
-    assert "Tekst: «førerkort klasse b»" in v.sjekk_krav_grunner
+    assert v.sjekk_krav_grunner == ["Tekst: «egen bil»"]
+
+
+def test_krav_jeg_oppfyller_gir_ikke_sjekk_krav(regler):
+    tekst = ("Du må ha førerkort klasse B og levere politiattest. "
+             "Stillingen innebærer skiftarbeid og helgearbeid.")
+    v = vurder(lag("Sommerjobb", tekst=tekst), regler)
+    assert v.med and v.sjekk_krav_grunner == []
 
 
 # --- Arbeidsperiode ---
 
-def test_vikar_med_lang_periode(regler):
+def test_vikar_med_lang_periode_utelukkes(regler):
     a = lag("Vikar i kundeservice", frist="2026-12-10",
             tekst="Søknadsfrist 10.12.2026. Vikariatet varer fra 2. januar til 30. juni 2027.")
     v = vurder(a, regler)
-    assert v.med
-    assert "Arbeidsperiode til 30. juni 2027 (etter 28. februar 2027)" in v.sjekk_krav_grunner
+    assert not v.med
+    assert v.grunn == "Arbeidsperiode til 30. juni 2027 (etter 28. februar 2027)"
 
 
 def test_vikar_med_kort_periode(regler):
