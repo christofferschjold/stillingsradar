@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="IjBmOTk4Yzk0NzBmYmVhMmFmM2E5MDY5YmIwZTdhNWE4OTJiMzQ0NDIi.awhutg.ZLcug7VrCE-X11F2KhXWkcRN8tY">
+  <title>Jobs</title>
+  <link rel="stylesheet" href="/static/jobs_overview.css">
+  <script src="/static/filterDropdown.js"></script>
+
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Preconnect to CDN domains for faster resource loading -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://code.jquery.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.datatables.net" crossorigin>
+
+  <!-- CSS (non-blocking) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.5/css/dataTables.dataTables.min.css">
+  <link rel="stylesheet" href="/static/custom.css">
+  
+
+  <!-- Combined Google Fonts into a single request -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&family=Material+Symbols+Outlined:FILL@0..1&display=swap">
+
+  <!-- JS with defer to avoid blocking page rendering (defer preserves execution order) -->
+  <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+    integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+    crossorigin="anonymous" defer></script>
+  <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/2.0.5/js/dataTables.min.js" defer></script>
+  <script type="text/javascript" charset="utf8" src="/static/customScript.js" defer></script>
+  <script type="text/javascript" charset="utf8" src="/static/analytics.js" defer></script>
+</head>
+
+<body class="">
+
+  <div class="wrap">
+    <!-- Creating navbar and setting active page -->
+    <div class="main">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="/">
+          <img src="/static/images/nhhsLogos/nu_logo.png" alt="Logo" id="nav-logo">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto">
+            
+            <!-- All items except the last one will be aligned to the left -->
+            <li class="nav-item">
+              <a class="nav-link" href="/events">Events</a>
+            </li>
+            
+            <!-- All items except the last one will be aligned to the left -->
+            <li class="nav-item active">
+              <a class="nav-link" href="/jobs">Jobs</a>
+            </li>
+            
+            <!-- All items except the last one will be aligned to the left -->
+            <li class="nav-item">
+              <a class="nav-link" href="/companies">Companies</a>
+            </li>
+            
+            <!-- All items except the last one will be aligned to the left -->
+            <li class="nav-item">
+              <a class="nav-link" href="/career-events">Career Events</a>
+            </li>
+            
+            <!-- All items except the last one will be aligned to the left -->
+            <li class="nav-item">
+              <a class="nav-link" href="/faqs/user-guides">User Guides &amp; FAQ</a>
+            </li>
+            
+            <!-- All items except the last one will be aligned to the left -->
+            <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact</a>
+            </li>
+            
+            <!-- All items except the last one will be aligned to the left -->
+            <li class="nav-item">
+              <a class="nav-link" href="/about-us">About Us</a>
+            </li>
+            
+          </ul>
+
+          <!-- GOOGLE SIGN IN -->
+          <div class="navbar-nav" style="padding-right: 3%;">
+            
+            
+            <div class="d-flex justify-content-end align-items-center" style="width: 100%;">
+              <span class="navbar-text ml-3 text-black" id="userName" style="font-weight: 400; display: block;">
+                <a class="nav-link" href="/signin">Login</a>
+              </span>
+            </div>
+            <!-- Sign up-->
+            <div class="d-flex justify-content-end align-items-center" style="width: 100%;">
+              <span class="navbar-text ml-3 text-black" id="userName" style="font-weight: 400; display: inline;">
+                <a class="nav-link" href="/signup">Sign Up</a>
+              </span>
+            </div>
+            
+          </div>
+          <!-- End of signin -->
+        </div>
+      </nav>
+      <nav class="breadcrumb" style="">
+        <a href="/">Startpage</a>
+      </nav>
+      <!-- Flash messages -->
+      
+       <div class="container" style="padding-top: 1rem;">
+        <div id="flash-messages">
+          
+            
+          
+        </div>
+       </div>
+       <script>
+        // Remove flash messages after 5 seconds
+        setTimeout(() => {
+          const flashMessages = document.getElementById('flash-messages');
+          if (flashMessages) {
+            flashMessages.innerHTML = '';
+          }
+        }, 5000); // 5000 ms = 5 s
+       </script>
+      
+
+
+      <script>
+        const breadcrumbNav = document.querySelector('.breadcrumb');
+        const pathParts = window.location.pathname.split('/').filter(part => part);
+
+        // Dynamic labels for ID segments, e.g. /companies/24 => Deloitte
+        const dynamicLabels = {};
+        dynamicLabels["faqs/user-guides"] = "User Guides & FAQ";
+        
+        
+
+        const formatPart = (part) => part.replace(/-/g, ' ').replace(/^\w/, c => c.toUpperCase());
+        const isNumeric = (value) => /^\d+$/.test(value || '');
+        const shouldSkipPart = (part, index) => {
+          const prev = index > 0 ? pathParts[index - 1] : '';
+          const next = index < pathParts.length - 1 ? pathParts[index + 1] : '';
+          // Hide job id in /jobs/<id>/details so breadcrumb reads "... / Jobs / Details"
+          if (prev === 'jobs' && isNumeric(part) && next === 'details') return true;
+          // Hide event id in /events/<id>/details so breadcrumb reads "... / Events / Details"
+          if (prev === 'events' && isNumeric(part) && next === 'details') return true;
+          // Hide /faqs prefix in /faqs/user-guides so breadcrumb reads "... / User Guides & FAQ"
+          if (part === 'faqs' && next === 'user-guides') return true;
+          return false;
+        };
+        const labelFor = (part, index) => {
+          const key = pathParts.slice(0, index + 1).join('/');
+          if (dynamicLabels[key]) return dynamicLabels[key];
+          return formatPart(part);
+        };
+
+        if (pathParts.length === 0 || (pathParts.length === 1 && pathParts[0] === 'index.html')) {
+          breadcrumbNav.style.display = 'none';
+        } else {
+          pathParts.forEach((part, index) => {
+            if (shouldSkipPart(part, index)) return;
+            const separator = document.createElement('span');
+            separator.textContent = '/';
+            separator.classList.add('separator');
+            breadcrumbNav.appendChild(separator);
+
+            if (index < pathParts.length - 1) {
+              const link = document.createElement('a');
+              link.href = '/' + pathParts.slice(0, index + 1).join('/');
+              link.textContent = labelFor(part, index);
+              breadcrumbNav.appendChild(link);
+            } else {
+              const current = document.createElement('span');
+              current.textContent = labelFor(part, index);
+              current.classList.add('current');
+              breadcrumbNav.appendChild(current);
+            }
+          });
+        }
+
+      </script>
+
+      
+
+  <div class="jb-page">
+
+    <!-- ── Top Banner ─────────────────────────────────────────────────── -->
+    <div class="jb-banner">
+      <div class="jb-banner-inner">
+      <div class="jb-banner-card">
+        <img
+          src="/static/images/job_logo/deloitte_logo.jpeg"
+          class="jb-banner-logo">
+        <div class="jb-banner-info">
+          <span class="jb-banner-label">Our Main Partner</span>
+          <span class="jb-banner-name">Deloitte</span>
+          <a
+            href="/jobs/"
+            class="jb-banner-cta"
+            id="banner-partner-jobs-link"
+            data-company-name="Deloitte">
+            See all Deloitte jobs
+          </a>
+        </div>
+      </div>
+
+      <div class="jb-banner-card jb-banner-card--secondary">
+        <img
+          src="/static/images/careercouncilNHH.png"
+          alt="Career Council NHH"
+          class="jb-banner-logo">
+        <div class="jb-banner-info">
+          <span class="jb-banner-name">Career Guidance</span>
+          <a
+            href="https://www.nhh.no/en/for-students/career-centre/"
+            class="jb-banner-cta"
+            target="_blank"
+            rel="noopener noreferrer">
+            Book Career Guidance <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- ── Three-column body ──────────────────────────────────────────── -->
+    <div class="jb-body">
+    <div class="jb-body-inner">
+
+      <!-- ── LEFT: Filter Sidebar ──────────────────────────────────────── -->
+      <aside class="jb-sidebar-left">
+
+        <!-- Search -->
+        <div class="jb-search-box">
+          <i class="bi bi-search jb-search-icon"></i>
+          <input
+            type="search"
+            id="job-search"
+            class="jb-search-input"
+            placeholder="Job title or company"
+            aria-label="Search by title or company"
+            autocomplete="off" />
+        </div>
+
+        <!-- Mobile filter toggle -->
+        <button class="jb-filter-toggle-btn" type="button" id="jb-filter-toggle"
+          aria-expanded="false" aria-controls="jobs-filter-body">
+          <i class="bi bi-sliders"></i> Filters
+        </button>
+
+        <!-- Filter by: -->
+        <div class="jb-section-header">
+          <span class="jb-section-title">Filter by:</span>
+          <button class="jb-reset-btn" id="jobs-clear" title="Reset filters" type="button">
+            <i class="bi bi-arrow-clockwise"></i>
+          </button>
+        </div>
+
+        <div id="jobs-filter-body" class="jb-filter-list">
+
+          <!-- Company -->
+          <div class="jb-filter-group">
+            <div class="jb-filter-label" data-jb-toggle>
+              <span>Company</span>
+              <i class="bi bi-chevron-down jb-chevron"></i>
+            </div>
+            <div class="jb-filter-content">
+              <div id="jf-company" class="position-relative w-100"></div>
+            </div>
+          </div>
+
+          <!-- Job type -->
+          <div class="jb-filter-group">
+            <div class="jb-filter-label" data-jb-toggle>
+              <span>Job type</span>
+              <i class="bi bi-chevron-down jb-chevron"></i>
+            </div>
+            <div class="jb-filter-content">
+              <div id="jf-type" class="position-relative w-100"></div>
+            </div>
+          </div>
+
+          <!-- Industry -->
+          <div class="jb-filter-group">
+            <div class="jb-filter-label" data-jb-toggle>
+              <span>Industry</span>
+              <i class="bi bi-chevron-down jb-chevron"></i>
+            </div>
+            <div class="jb-filter-content">
+              <div id="jf-industry" class="position-relative w-100"></div>
+            </div>
+          </div>
+
+          <!-- Study year -->
+          <div class="jb-filter-group">
+            <div class="jb-filter-label" data-jb-toggle>
+              <span>Study year</span>
+              <i class="bi bi-chevron-down jb-chevron"></i>
+            </div>
+            <div class="jb-filter-content">
+              <div id="jf-year" class="position-relative w-100"></div>
+            </div>
+          </div>
+
+          <!-- Country (hidden from label but kept for JS wiring) -->
+          <div class="jb-filter-group">
+            <div class="jb-filter-label" data-jb-toggle>
+              <span>Country</span>
+              <i class="bi bi-chevron-down jb-chevron"></i>
+            </div>
+            <div class="jb-filter-content">
+              <div id="jf-country" class="position-relative w-100"></div>
+            </div>
+          </div>
+
+          <!-- Region -->
+          <div class="jb-filter-group">
+            <div class="jb-filter-label" data-jb-toggle>
+              <span>Region</span>
+              <i class="bi bi-chevron-down jb-chevron"></i>
+            </div>
+            <div class="jb-filter-content">
+              <div id="jf-region" class="position-relative w-100"></div>
+            </div>
+          </div>
+
+          <!-- City -->
+          <div class="jb-filter-group">
+            <div class="jb-filter-label" data-jb-toggle>
+              <span>City</span>
+              <i class="bi bi-chevron-down jb-chevron"></i>
+            </div>
+            <div class="jb-filter-content">
+              <div id="jf-city" class="position-relative w-100"></div>
+            </div>
+          </div>
+
+          <!-- Favourites -->
+          
+
+          <!-- Sort by: (kept inside #jobs-filter-body so the mobile Filters toggle collapses it too) -->
+          <div class="jb-sort-section">
+            <div class="jb-section-header" style="margin-bottom:0;">
+              <span class="jb-section-title">Sort by:</span>
+              <button class="jb-reset-btn" id="jb-sort-reset" title="Reset sort" type="button">
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
+
+            <!-- Hidden native select – keeps existing JS wiring intact -->
+            <select id="jf-sort" class="d-none">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="deadline_asc">Deadline ↑</option>
+              <option value="deadline_desc">Deadline ↓</option>
+            </select>
+
+            <div class="jb-sort-list">
+              <div class="jb-sort-item" data-sort-value="newest">
+                <span>Newest to oldest</span>
+                <i class="bi bi-check2 jb-sort-check"></i>
+              </div>
+              <div class="jb-sort-item" data-sort-value="oldest">
+                <span>Oldest to newest</span>
+                <i class="bi bi-check2 jb-sort-check"></i>
+              </div>
+              <div class="jb-sort-item" data-sort-value="deadline_desc">
+                <span>Application deadline – Descending</span>
+                <i class="bi bi-check2 jb-sort-check"></i>
+              </div>
+              <div class="jb-sort-item" data-sort-value="deadline_asc">
+                <span>Application deadline – Ascending</span>
+                <i class="bi bi-check2 jb-sort-check"></i>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /#jobs-filter-body -->
+
+      </aside><!-- /.jb-sidebar-left -->
+
+
+      <!-- ── CENTER: Job Listings ─────────────────────────────────────── -->
+      <section class="jb-main">
+
+        
+
+        <div class="jb-active-filters d-none" id="jobs-active-filters" aria-live="polite"></div>
+
+        <div class="jb-job-list" id="jobs-list">
+          
+          <a class="jb-job-row"
+            href="/jobs/2129/details"
+            data-job-id="2129"
+            data-company-id="112"
+            data-title="Nysgjerrig på revisjon? Bli summer intern hos BDO i Møre og Romsdal i 2027!"
+            data-company="BDO AS"
+            data-type="internship"
+            data-country="Norway"
+            data-region=""
+            data-city="Møre og Romsdal"
+            data-industry="Consulting"
+            data-minyear="3"
+            data-maxyear=""
+            data-deadline="2026-12-13"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261113_120559_c8e9c5e3_annonser.jpg"
+              alt="BDO AS"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">BDO AS</div>
+              <div class="jb-job-title">Nysgjerrig på revisjon? Bli summer intern hos BDO i Møre og Romsdal i 2027!</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 13.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/1999/details"
+            data-job-id="1999"
+            data-company-id="141"
+            data-title="Visiting Associate, Internship, Norway"
+            data-company="Boston Consulting Group"
+            data-type="internship"
+            data-country="Norway"
+            data-region=""
+            data-city="Oslo"
+            data-industry="Consulting"
+            data-minyear="2"
+            data-maxyear="4"
+            data-deadline="2026-12-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215220_94ff5240_company_141_logo.png"
+              alt="Boston Consulting Group"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Boston Consulting Group</div>
+              <div class="jb-job-title">Visiting Associate, Internship, Norway</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2000/details"
+            data-job-id="2000"
+            data-company-id="141"
+            data-title="Associate, Norway"
+            data-company="Boston Consulting Group"
+            data-type="full-time"
+            data-country="Norway"
+            data-region=""
+            data-city="Oslo"
+            data-industry="Consulting"
+            data-minyear="5"
+            data-maxyear="5"
+            data-deadline="2027-05-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215220_94ff5240_company_141_logo.png"
+              alt="Boston Consulting Group"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Boston Consulting Group</div>
+              <div class="jb-job-title">Associate, Norway</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.05.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2111/details"
+            data-job-id="2111"
+            data-company-id="307"
+            data-title="Traineeprogram 2027"
+            data-company="Exsitec"
+            data-type="full-time"
+            data-country=""
+            data-region="Oslo"
+            data-city="Oslo"
+            data-industry="Consulting"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-03-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_214947_6f3008e5_company_307_logo.png"
+              alt="Exsitec"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Exsitec</div>
+              <div class="jb-job-title">Traineeprogram 2027</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.03.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2112/details"
+            data-job-id="2112"
+            data-company-id="307"
+            data-title="Sales Talent Programme 2027"
+            data-company="Exsitec"
+            data-type="full-time"
+            data-country=""
+            data-region="Oslo"
+            data-city="Oslo"
+            data-industry="Consulting"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-03-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_214947_6f3008e5_company_307_logo.png"
+              alt="Exsitec"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Exsitec</div>
+              <div class="jb-job-title">Sales Talent Programme 2027</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.03.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2125/details"
+            data-job-id="2125"
+            data-company-id="503"
+            data-title="Bussines Consultant"
+            data-company="Management Solutions"
+            data-type="full-time"
+            data-country="Norway"
+            data-region=""
+            data-city="Bergen"
+            data-industry="Consulting"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-02-11"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215027_bbc22629_company_503_logo.jpg"
+              alt="Management Solutions"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Management Solutions</div>
+              <div class="jb-job-title">Bussines Consultant</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 11.02.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2126/details"
+            data-job-id="2126"
+            data-company-id="503"
+            data-title="Data Science Consultant"
+            data-company="Management Solutions"
+            data-type="full-time"
+            data-country="Norway"
+            data-region=""
+            data-city="Bergen"
+            data-industry="Consulting"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-02-11"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215027_bbc22629_company_503_logo.jpg"
+              alt="Management Solutions"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Management Solutions</div>
+              <div class="jb-job-title">Data Science Consultant</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 11.02.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2109/details"
+            data-job-id="2109"
+            data-company-id="515"
+            data-title="Women Leadership Program 2027"
+            data-company="McKinsey &amp; Company"
+            data-type="contract"
+            data-country="Norway"
+            data-region=""
+            data-city="Oslo"
+            data-industry="Consulting"
+            data-minyear="3"
+            data-maxyear="5"
+            data-deadline="2026-12-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215219_38ecc566_company_515_logo.png"
+              alt="McKinsey &amp; Company"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">McKinsey &amp; Company</div>
+              <div class="jb-job-title">Women Leadership Program 2027</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2124/details"
+            data-job-id="2124"
+            data-company-id="515"
+            data-title="Junior Associate"
+            data-company="McKinsey &amp; Company"
+            data-type="full-time"
+            data-country="Norway"
+            data-region=""
+            data-city="Oslo"
+            data-industry="Consulting"
+            data-minyear="3"
+            data-maxyear="5"
+            data-deadline="2027-01-03"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215219_38ecc566_company_515_logo.png"
+              alt="McKinsey &amp; Company"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">McKinsey &amp; Company</div>
+              <div class="jb-job-title">Junior Associate</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 03.01.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2095/details"
+            data-job-id="2095"
+            data-company-id="527"
+            data-title="Microsoft University 2027"
+            data-company="Microsoft University"
+            data-type="full-time"
+            data-country="Norway"
+            data-region=""
+            data-city="Oslo"
+            data-industry="IT"
+            data-minyear="3"
+            data-maxyear="5"
+            data-deadline="2027-05-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215225_843b2075_company_527_logo.png"
+              alt="Microsoft University"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Microsoft University</div>
+              <div class="jb-job-title">Microsoft University 2027</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.05.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/1925/details"
+            data-job-id="1925"
+            data-company-id="729"
+            data-title="Field Service Technician"
+            data-company="ROSEN Norway AS"
+            data-type="full-time"
+            data-country="Norway"
+            data-region=""
+            data-city="Bergen"
+            data-industry="Petroleum"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-12-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20260717_215205_0ff027f0_company_729_logo.jpg"
+              alt="ROSEN Norway AS"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">ROSEN Norway AS</div>
+              <div class="jb-job-title">Field Service Technician</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.12.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2104/details"
+            data-job-id="2104"
+            data-company-id="975"
+            data-title="Sales - French Retail Market"
+            data-company="Pareto Asset Management"
+            data-type="full-time"
+            data-country="France"
+            data-region="Oslo"
+            data-city="Paris"
+            data-industry="Finance"
+            data-minyear="4"
+            data-maxyear="5"
+            data-deadline="2027-02-28"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="/static/images/nhhsLogos/nhhsIcon.png"
+              alt="Pareto Asset Management"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Pareto Asset Management</div>
+              <div class="jb-job-title">Sales - French Retail Market</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 28.02.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2107/details"
+            data-job-id="2107"
+            data-company-id="979"
+            data-title="GTM - Internship hos Watchdog"
+            data-company="Watchdog Group AS"
+            data-type="internship"
+            data-country="Norway"
+            data-region="Oslo"
+            data-city="Oslo"
+            data-industry="Startup"
+            data-minyear="1"
+            data-maxyear="5"
+            data-deadline="2026-12-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261023_074828_b750addb_watchdog-300-bg-sml.png"
+              alt="Watchdog Group AS"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Watchdog Group AS</div>
+              <div class="jb-job-title">GTM - Internship hos Watchdog</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2115/details"
+            data-job-id="2115"
+            data-company-id="981"
+            data-title="Økonomi- og driftsmedarbeider"
+            data-company="EmmaSofia AS"
+            data-type="part-time"
+            data-country="Norway"
+            data-region="Oslo"
+            data-city="Oslo, Bergen og Fredrikstad"
+            data-industry="Consulting"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2026-12-31"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261102_154204_35780b5b_Logo_Cream_Tan_Grey_Circle_Transparent.png"
+              alt="EmmaSofia AS"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">EmmaSofia AS</div>
+              <div class="jb-job-title">Økonomi- og driftsmedarbeider</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 31.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2127/details"
+            data-job-id="2127"
+            data-company-id="988"
+            data-title="CONTENT CREATION - MASTERING TIKTOK &amp; INSTAGRAM"
+            data-company="Tryp.com"
+            data-type="internship"
+            data-country="Portugal"
+            data-region="Capital Region of Denmark"
+            data-city="Lisbon"
+            data-industry="Startup"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-02-01"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261111_143231_bfa48db2_logo.png"
+              alt="Tryp.com"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Tryp.com</div>
+              <div class="jb-job-title">CONTENT CREATION - MASTERING TIKTOK &amp; INSTAGRAM</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 01.02.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2128/details"
+            data-job-id="2128"
+            data-company-id="989"
+            data-title="Allianz Central Europe Graduate Programme 2027"
+            data-company="Careers International"
+            data-type="full-time"
+            data-country=""
+            data-region="Bruxelles-Capitale"
+            data-city="Bruxelles"
+            data-industry="Consulting"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-01-12"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261112_160506_e72f8bd5_Screenshot_2026-11-12_153719.png"
+              alt="Careers International"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Careers International</div>
+              <div class="jb-job-title">Allianz Central Europe Graduate Programme 2027</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 12.01.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2130/details"
+            data-job-id="2130"
+            data-company-id="990"
+            data-title="sales and digital marketing"
+            data-company="Tubielini AB"
+            data-type="internship"
+            data-country="Sweden"
+            data-region="Stockholm"
+            data-city="Stockholm"
+            data-industry="Startup"
+            data-minyear="3"
+            data-maxyear="5"
+            data-deadline="2027-03-13"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261113_134007_c80d632c_INTERSHIP_FLYER.jpeg"
+              alt="Tubielini AB"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Tubielini AB</div>
+              <div class="jb-job-title">sales and digital marketing</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 13.03.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2131/details"
+            data-job-id="2131"
+            data-company-id="991"
+            data-title="kreativ innholdsprodusent til sosiale medier - prosjektstilling 20-30 %"
+            data-company="Norgesmøllene"
+            data-type="part-time"
+            data-country="Norway"
+            data-region="Vestland"
+            data-city="Bergen"
+            data-industry="Industry"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2026-12-01"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261116_131032_528e7c2b_Logo.jpg"
+              alt="Norgesmøllene"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Norgesmøllene</div>
+              <div class="jb-job-title">kreativ innholdsprodusent til sosiale medier - prosjektstilling 20-30 %</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 01.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2132/details"
+            data-job-id="2132"
+            data-company-id="992"
+            data-title="Ersmus+ Internship WU International Office"
+            data-company="WU - Vienna University of Economics and Business"
+            data-type="internship"
+            data-country="Austria"
+            data-region="Vienna"
+            data-city="Vienna"
+            data-industry="Education"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2027-01-15"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261116_140231_267f2537_Logo_WU_Text.jpg"
+              alt="WU - Vienna University of Economics and Business"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">WU - Vienna University of Economics and Business</div>
+              <div class="jb-job-title">Ersmus+ Internship WU International Office</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 15.01.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2135/details"
+            data-job-id="2135"
+            data-company-id="994"
+            data-title="Associate"
+            data-company="Boyden AS"
+            data-type="full-time"
+            data-country="Norway"
+            data-region="Oslo"
+            data-city="Oslo"
+            data-industry="Consulting"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2026-12-06"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261117_092927_05d6d8c0_boyden-logo-vector.png"
+              alt="Boyden AS"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Boyden AS</div>
+              <div class="jb-job-title">Associate</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 06.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2136/details"
+            data-job-id="2136"
+            data-company-id="996"
+            data-title="Utleieansvarlig (Sommer/Sesong stilling)"
+            data-company="Stay Homes AS"
+            data-type="contract"
+            data-country="Norway"
+            data-region="Vestland"
+            data-city="Bergen"
+            data-industry="Logistics"
+            data-minyear=""
+            data-maxyear=""
+            data-deadline="2026-12-13"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261120_112402_e7fae41d_Skjermbilde_2026-11-20_122349.png"
+              alt="Stay Homes AS"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Stay Homes AS</div>
+              <div class="jb-job-title">Utleieansvarlig (Sommer/Sesong stilling)</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 13.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2137/details"
+            data-job-id="2137"
+            data-company-id="997"
+            data-title="Utvikler (intern/graduate)"
+            data-company="Done recruiting"
+            data-type="internship"
+            data-country="Norway"
+            data-region="Oslo"
+            data-city="Oslo"
+            data-industry="IT"
+            data-minyear="4"
+            data-maxyear="5"
+            data-deadline="2027-01-04"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261123_111705_46f0b626_done-recruiting-logo.png"
+              alt="Done recruiting"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Done recruiting</div>
+              <div class="jb-job-title">Utvikler (intern/graduate)</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 04.01.2027</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+          <a class="jb-job-row"
+            href="/jobs/2138/details"
+            data-job-id="2138"
+            data-company-id="998"
+            data-title="Business Development Intern – jan–apr 2027"
+            data-company="Livity AS"
+            data-type="internship"
+            data-country="Norway"
+            data-region="Oslo"
+            data-city="Oslo"
+            data-industry="Startup"
+            data-minyear="1"
+            data-maxyear="5"
+            data-deadline="2026-12-18"
+            data-fav="0"
+            >
+
+            
+
+            <img
+              src="https://stnunhhsno.blob.core.windows.net/images/20261123_141136_ae1d36de_livity_logo_1.png"
+              alt="Livity AS"
+              class="jb-job-logo">
+
+            <div class="jb-job-center job-center">
+              <div class="jb-job-company">Livity AS</div>
+              <div class="jb-job-title">Business Development Intern – jan–apr 2027</div>
+              <div class="jb-job-deadline">
+                <small>Application deadline: 18.12.2026</small>
+              </div>
+            </div>
+
+            
+          </a>
+          
+        </div>
+
+        <div
+          class="jb-empty-state d-none"
+          id="jobs-empty-state">
+          <i class="bi bi-briefcase"></i>
+          <p class="mb-0" id="jobs-empty-text">No jobs found.</p>
+        </div>
+
+        <div class="companies-pagination-bar">
+          <span id="jobs-pg-range-label" class="pg-range-label"></span>
+          <div id="jobs-pagination-bar" class="companies-pagination"></div>
+          <div class="pg-per-page">
+            <select id="jobs-pg-per-page-select" class="pg-per-page-select">
+              <option value="10">10 / page</option>
+              <option value="20" selected>20 / page</option>
+              <option value="50">50 / page</option>
+            </select>
+          </div>
+        </div>
+
+      </section><!-- /.jb-main -->
+
+
+      <!-- ── RIGHT: Promoted Jobs ─────────────────────────────────────── -->
+      <aside class="jb-sidebar-right">
+        <div class="jb-promoted-heading">
+          <i class="bi bi-star-fill"></i> Promoted Positions
+        </div>
+
+        
+        <div class="jb-promoted-empty">No promoted positions at the moment.</div>
+        
+
+      </aside><!-- /.jb-sidebar-right -->
+
+    </div><!-- /.jb-body-inner -->
+    </div><!-- /.jb-body -->
+  </div><!-- /.jb-page -->
+
+
+
+  <!-- ── Data for JS ──────────────────────────────────────────────────── -->
+  <script>
+    (function () {
+      var raw = [{"count": 0, "name": "Communications"}, {"count": 0, "name": "Construction"}, {"count": 12, "name": "Consulting"}, {"count": 1, "name": "Education"}, {"count": 0, "name": "Energy"}, {"count": 1, "name": "Finance"}, {"count": 1, "name": "Industry"}, {"count": 0, "name": "Insurance"}, {"count": 2, "name": "IT"}, {"count": 1, "name": "Logistics"}, {"count": 0, "name": "Media"}, {"count": 1, "name": "Petroleum"}, {"count": 0, "name": "Public Sector"}, {"count": 0, "name": "Research"}, {"count": 0, "name": "Retail"}, {"count": 0, "name": "Shipping"}, {"count": 4, "name": "Startup"}];
+      window.ALL_INDUSTRIES = Object.freeze(Array.isArray(raw) ? raw : []);
+      var rawCompanies = [{"count": 0, "name": "360X AG"}, {"count": 0, "name": "3AX Technologies"}, {"count": 0, "name": "\u00c5 Energi AS"}, {"count": 0, "name": "\u00c5 Invest"}, {"count": 0, "name": "A* Consulting"}, {"count": 0, "name": "Aars AS"}, {"count": 0, "name": "Abacus IT AS"}, {"count": 0, "name": "ABG Sundal Collier"}, {"count": 0, "name": "ABN AMRO Oslo Branch"}, {"count": 0, "name": "Accenture"}, {"count": 0, "name": "Acceptor Accounting AS"}, {"count": 0, "name": "Adecco Norge AS"}, {"count": 0, "name": "Admento"}, {"count": 0, "name": "Advokatfirmaet Wiersholm"}, {"count": 0, "name": "\u00c6RA Capital Group"}, {"count": 0, "name": "AF Gruppen"}, {"count": 0, "name": "AFRY Management Consulting"}, {"count": 0, "name": "Afry Management Consulting"}, {"count": 0, "name": "AFS Energy"}, {"count": 0, "name": "Agenda Risk AS"}, {"count": 0, "name": "Aider"}, {"count": 0, "name": "Aider Accounting As"}, {"count": 0, "name": "AIESEC"}, {"count": 0, "name": "Airthings ASA"}, {"count": 0, "name": "Aker  Scholarship"}, {"count": 0, "name": "Aker ASA"}, {"count": 0, "name": "Aker Biomarine"}, {"count": 0, "name": "Aker BP"}, {"count": 0, "name": "Aker BP ASA"}, {"count": 0, "name": "Aker Carbon Capture"}, {"count": 0, "name": "Aker Offshore Wind"}, {"count": 0, "name": "Aker Solutions"}, {"count": 0, "name": "Aker Solutions AS"}, {"count": 0, "name": "Aker Solutions Verdal"}, {"count": 0, "name": "Akse Consulting"}, {"count": 0, "name": "Allianz SE (Global HQ)"}, {"count": 0, "name": "Allshares"}, {"count": 0, "name": "Alpha Corporate Finance"}, {"count": 0, "name": "AlphaSights"}, {"count": 0, "name": "Alrekstad Eiendom"}, {"count": 0, "name": "Altor Equity Partners"}, {"count": 0, "name": "Altor Equity Partners AS"}, {"count": 0, "name": "Alvarez \u0026 Marsal"}, {"count": 0, "name": "Amby"}, {"count": 0, "name": "Amesto Firstpoint"}, {"count": 0, "name": "Amesto TechHouse AS"}, {"count": 0, "name": "Amplifon"}, {"count": 0, "name": "Analysys Mason"}, {"count": 0, "name": "Anker Innovations"}, {"count": 0, "name": "Anteo AS"}, {"count": 0, "name": "Antler AS"}, {"count": 0, "name": "Anyfin"}, {"count": 0, "name": "Apex Bergen"}, {"count": 0, "name": "Aprila Bank ASA"}, {"count": 0, "name": "Aquabyte"}, {"count": 0, "name": "ARC Arise Consulting"}, {"count": 0, "name": "Arctic Securities"}, {"count": 0, "name": "Ardoq"}, {"count": 0, "name": "Arendals Fossekompani ASA"}, {"count": 0, "name": "Arendals Fossekompani og Alytic"}, {"count": 0, "name": "Argentum Asset Management AS"}, {"count": 0, "name": "Aritma"}, {"count": 0, "name": "Aritma AS"}, {"count": 0, "name": "Arkivverket"}, {"count": 0, "name": "Arkwright Consulting"}, {"count": 0, "name": "Arla Foods"}, {"count": 0, "name": "Arma Partners"}, {"count": 0, "name": "Arne Blystad AS"}, {"count": 0, "name": "Arta+"}, {"count": 0, "name": "Arthur D. Little"}, {"count": 0, "name": "ARTI Consult AS"}, {"count": 0, "name": "Ascender"}, {"count": 0, "name": "Ascender AS"}, {"count": 0, "name": "Asenti"}, {"count": 0, "name": "Asgard Asset Management"}, {"count": 0, "name": "Asian Development Bank"}, {"count": 0, "name": "Askeladden \u0026 Co"}, {"count": 0, "name": "Askeladden \u0026 Co"}, {"count": 0, "name": "Askeladden\u0026Co"}, {"count": 0, "name": "Aspira Partners"}, {"count": 0, "name": "Assent"}, {"count": 0, "name": "Assignment Master UK"}, {"count": 0, "name": "Astrup Fearnley Group"}, {"count": 0, "name": "Atea AS"}, {"count": 0, "name": "Atea Finance"}, {"count": 0, "name": "Atea finance As"}, {"count": 0, "name": "Atheneum"}, {"count": 0, "name": "Ava of Norway"}, {"count": 0, "name": "Aviant"}, {"count": 0, "name": "Awilco AS"}, {"count": 0, "name": "Axaz AS"}, {"count": 0, "name": "AXIO AS"}, {"count": 0, "name": "Azets Consulting"}, {"count": 0, "name": "Azets Insight"}, {"count": 0, "name": "B2B Connect"}, {"count": 0, "name": "BackerSkeie Executive Search"}, {"count": 0, "name": "B\u00e6rekraftige liv L\u00f8vstakken"}, {"count": 0, "name": "Bain \u0026 Company"}, {"count": 0, "name": "Baker Brun"}, {"count": 0, "name": "BAMA"}, {"count": 0, "name": "Bama Gruppen AS"}, {"count": 0, "name": "bandit"}, {"count": 0, "name": "Bane NOR"}, {"count": 0, "name": "Bane NOR SF"}, {"count": 0, "name": "Bank of America"}, {"count": 0, "name": "Barnesakkyndig"}, {"count": 0, "name": "Bauda AS"}, {"count": 0, "name": "BDO"}, {"count": 1, "name": "BDO AS"}, {"count": 0, "name": "BearingPoint"}, {"count": 0, "name": "BearingPoint Capital"}, {"count": 0, "name": "beCuriou AS"}, {"count": 0, "name": "Beerenberg"}, {"count": 0, "name": "Beerenberg Services AS"}, {"count": 0, "name": "Bekk"}, {"count": 0, "name": "Benford"}, {"count": 0, "name": "Berg Watches AS"}, {"count": 0, "name": "Bergen Capital Management AS"}, {"count": 0, "name": "Bergen Live AS"}, {"count": 0, "name": "Bergen N\u00e6ringsr\u00e5d"}, {"count": 0, "name": "Bergen R\u00f8de Kors"}, {"count": 0, "name": "Bergen Synergy"}, {"count": 0, "name": "Bertel O. Steen"}, {"count": 0, "name": "Bertel O. Steen AS"}, {"count": 0, "name": "Beta Mobility"}, {"count": 0, "name": "Beyond Strategy Consulting"}, {"count": 0, "name": "BHL"}, {"count": 0, "name": "BI Pro AS"}, {"count": 0, "name": "Billo"}, {"count": 0, "name": "BIR AS"}, {"count": 0, "name": "Birdsview AS"}, {"count": 0, "name": "Bitrefill"}, {"count": 0, "name": "BKK AS"}, {"count": 0, "name": "Blinktroll Robotics ApS"}, {"count": 0, "name": "BNP Paribas"}, {"count": 0, "name": "BNP Paribas SA Norway branch (CIB)"}, {"count": 0, "name": "Borea Asset Management"}, {"count": 2, "name": "Boston Consulting Group"}, {"count": 0, "name": "Bouvet Norge AS"}, {"count": 1, "name": "Boyden AS"}, {"count": 0, "name": "Brady Technologies"}, {"count": 0, "name": "Brevik Risk Management AS"}, {"count": 0, "name": "Bridgepoint"}, {"count": 0, "name": "BrightAnalytics"}, {"count": 0, "name": "British American Tobacco AS"}, {"count": 0, "name": "Brobyggere Bemanningsbyr\u00e5"}, {"count": 0, "name": "Br\u00f8drene Dahl"}, {"count": 0, "name": "Bryan, Garnier \u0026 Co"}, {"count": 0, "name": "Bryggen Husflid"}, {"count": 0, "name": "bsport"}, {"count": 0, "name": "Bulk Infrastructure"}, {"count": 0, "name": "Bulk Infrastructure Group"}, {"count": 0, "name": "Bulk Infrastructures AS"}, {"count": 0, "name": "BW LNG"}, {"count": 0, "name": "BW LNG"}, {"count": 0, "name": "Cambi ASA"}, {"count": 0, "name": "CanEat"}, {"count": 0, "name": "Canon Norge AS"}, {"count": 0, "name": "Capassa AS"}, {"count": 0, "name": "Capassa AS"}, {"count": 0, "name": "CapeOmega"}, {"count": 0, "name": "Capgemini"}, {"count": 0, "name": "Capgemini Invent"}, {"count": 0, "name": "Capus"}, {"count": 0, "name": "Cardo Partners"}, {"count": 0, "name": "Cardo Partners"}, {"count": 1, "name": "Careers International"}, {"count": 0, "name": "Careers International"}, {"count": 0, "name": "Carnegie AS"}, {"count": 0, "name": "Carrot"}, {"count": 0, "name": "Castle Hills AS"}, {"count": 0, "name": "Catalysts"}, {"count": 0, "name": "Catchwise"}, {"count": 0, "name": "Catenda"}, {"count": 0, "name": "CBRE"}, {"count": 0, "name": "CD\u0026R"}, {"count": 0, "name": "Cedra"}, {"count": 0, "name": "Cegal"}, {"count": 0, "name": "Celsia"}, {"count": 0, "name": "Centific"}, {"count": 0, "name": "Cepheo"}, {"count": 0, "name": "Cepheo Norge"}, {"count": 0, "name": "Cermaq Norway"}, {"count": 0, "name": "Cermaq Norway AS"}, {"count": 0, "name": "Cervius Medical"}, {"count": 0, "name": "CESSDA ERIC"}, {"count": 0, "name": "Ceylon Capital"}, {"count": 0, "name": "CGI"}, {"count": 0, "name": "CGI Norge AS"}, {"count": 0, "name": "CL-Invest AS"}, {"count": 0, "name": "Clarksons Norway AS"}, {"count": 0, "name": "Clarksons Platou"}, {"count": 0, "name": "Clarksons Securities"}, {"count": 0, "name": "Cleanworld As"}, {"count": 0, "name": "Cleaves Securities"}, {"count": 0, "name": "Co-Own"}, {"count": 0, "name": "Coca-Cola European Partners Norway as"}, {"count": 0, "name": "Cognite AS"}, {"count": 0, "name": "Cognizant"}, {"count": 0, "name": "Cohabs"}, {"count": 0, "name": "Cohabs Services"}, {"count": 0, "name": "Colliers"}, {"count": 0, "name": "Coloplast Norge AS"}, {"count": 0, "name": "Columbus"}, {"count": 0, "name": "Compass Human Resources"}, {"count": 0, "name": "Compass Human Resources Group"}, {"count": 0, "name": "Compass Lexecon"}, {"count": 0, "name": "Compethic AS"}, {"count": 0, "name": "Compl\u00e9r accounting"}, {"count": 0, "name": "Compl\u00e9r Accounting AS"}, {"count": 0, "name": "Concreto AS"}, {"count": 0, "name": "Connect Vest"}, {"count": 0, "name": "Converto"}, {"count": 0, "name": "Converto AS"}, {"count": 0, "name": "Cool Company Management AS"}, {"count": 0, "name": "Coop Norge"}, {"count": 0, "name": "Coowner AS"}, {"count": 0, "name": "Coproduction Office"}, {"count": 0, "name": "Corinthian Venture Partners"}, {"count": 0, "name": "Corporate Communications"}, {"count": 0, "name": "Credit Agricole CIB, Denmark"}, {"count": 0, "name": "Crowe Partner Revisjon AS"}, {"count": 0, "name": "Cubera"}, {"count": 0, "name": "Cushman \u0026 Wakefield Realkapital"}, {"count": 0, "name": "CVC Capital Partners"}, {"count": 0, "name": "Cyrus Corporate Finance AS"}, {"count": 0, "name": "Dagens N\u00e6ringsliv"}, {"count": 0, "name": "Damhaug consulting"}, {"count": 0, "name": "Danske Bank"}, {"count": 0, "name": "Danske Bank Corporate Finance"}, {"count": 0, "name": "databricks"}, {"count": 0, "name": "Defendo AS"}, {"count": 0, "name": "Deloitte"}, {"count": 0, "name": "Delta"}, {"count": 0, "name": "Den norske ambassaden i Singapore"}, {"count": 0, "name": "Den norske ambassaden i Tallinn"}, {"count": 0, "name": "dentsu Strategy"}, {"count": 0, "name": "Departementene"}, {"count": 0, "name": "Det norske generalkonsulatet i Mumbai"}, {"count": 0, "name": "Det Norske Kaffehus AS"}, {"count": 0, "name": "Devold Consulting AS"}, {"count": 0, "name": "Devoteam"}, {"count": 0, "name": "Devoteam AS"}, {"count": 0, "name": "Devoteam."}, {"count": 0, "name": "DF\u00d8"}, {"count": 0, "name": "Differ Strategy Consulting"}, {"count": 0, "name": "Digihome AS"}, {"count": 0, "name": "Digilege / Evaksine"}, {"count": 0, "name": "Dinbnb"}, {"count": 0, "name": "Diplom-Is AS"}, {"count": 0, "name": "Direktoratet for forvaltning og \u00f8konomistyring"}, {"count": 0, "name": "DNB"}, {"count": 0, "name": "DNB Carnegie"}, {"count": 0, "name": "DNV"}, {"count": 0, "name": "DNV Group"}, {"count": 0, "name": "DNV MI"}, {"count": 0, "name": "DOF"}, {"count": 0, "name": "DOF AS"}, {"count": 1, "name": "Done recruiting"}, {"count": 0, "name": "Dr.Dropin AS"}, {"count": 0, "name": "Driv Kapital"}, {"count": 0, "name": "Driv Kapital"}, {"count": 0, "name": "Dusin AS"}, {"count": 0, "name": "E24 - Norges viktigste n\u00e6ringslivsavis AS"}, {"count": 0, "name": "EasyX AS"}, {"count": 0, "name": "ECIT"}, {"count": 0, "name": "Econ Nordic AS"}, {"count": 0, "name": "Econa"}, {"count": 0, "name": "EDHEC BUSINESS SCHOOL"}, {"count": 0, "name": "Edrupt AS"}, {"count": 0, "name": "Egga Utvikling"}, {"count": 0, "name": "Eiendomshuset Malling \u0026 Co"}, {"count": 0, "name": "EIendomshuset Malling \u0026 Co AS"}, {"count": 0, "name": "Eiendomstalenter AS"}, {"count": 0, "name": "EINR AS"}, {"count": 0, "name": "Eksportfinansiering Norge"}, {"count": 0, "name": "Eksportfinansiering Norge - Eksfin"}, {"count": 0, "name": "Element Logic"}, {"count": 0, "name": "Elfly AS"}, {"count": 0, "name": "Elis Norge"}, {"count": 0, "name": "Elkem"}, {"count": 0, "name": "Elkem ASA"}, {"count": 0, "name": "Elleve AS"}, {"count": 0, "name": "Elvia"}, {"count": 1, "name": "EmmaSofia AS"}, {"count": 0, "name": "Energidepartementet"}, {"count": 0, "name": "Engs Motorsportprodukter AS"}, {"count": 0, "name": "Enin"}, {"count": 0, "name": "Enkel L\u00e6ring"}, {"count": 0, "name": "Enora"}, {"count": 0, "name": "Entra ASA"}, {"count": 0, "name": "Equinor"}, {"count": 0, "name": "Equinor ASA"}, {"count": 0, "name": "Equip Capital"}, {"count": 0, "name": "Ericsson Strategic Program Practice"}, {"count": 0, "name": "ERPkonsult AS"}, {"count": 0, "name": "European Space Agency"}, {"count": 0, "name": "Evercore"}, {"count": 0, "name": "Evercorp AS"}, {"count": 0, "name": "Eviny"}, {"count": 0, "name": "Eviny Fornybar"}, {"count": 0, "name": "Eviny Ventures"}, {"count": 0, "name": "Evoy AS"}, {"count": 0, "name": "Explore Equity"}, {"count": 0, "name": "Expo Nova Bergen"}, {"count": 2, "name": "Exsitec"}, {"count": 0, "name": "Exsitec AS"}, {"count": 0, "name": "EY"}, {"count": 0, "name": "F3nice"}, {"count": 0, "name": "Fairtrade Norge"}, {"count": 0, "name": "Fakta Revisjon"}, {"count": 0, "name": "Fana Sparebank"}, {"count": 0, "name": "Farmasiet AS"}, {"count": 0, "name": "Farmforce AS"}, {"count": 0, "name": "Fasett AS"}, {"count": 0, "name": "Fearnley Securities AS"}, {"count": 0, "name": "Femea"}, {"count": 0, "name": "Fennecs Media LLC"}, {"count": 0, "name": "Ferd AS"}, {"count": 0, "name": "FerroMac Group"}, {"count": 0, "name": "Fiken AS"}, {"count": 0, "name": "Finago"}, {"count": 0, "name": "FinancePeople"}, {"count": 0, "name": "Financial Mechanism Office"}, {"count": 0, "name": "Finansdepartementet"}, {"count": 0, "name": "Finansforbundet"}, {"count": 0, "name": "Finanstilsynet"}, {"count": 0, "name": "Findable"}, {"count": 0, "name": "Fintech Norway"}, {"count": 0, "name": "First Engineers"}, {"count": 0, "name": "Fjellspire"}, {"count": 0, "name": "Fleischer Couture"}, {"count": 0, "name": "Fl\u00f8ibanen AS"}, {"count": 0, "name": "Folden Advisory"}, {"count": 0, "name": "Folkeinvest"}, {"count": 0, "name": "Folkeinvest AS"}, {"count": 0, "name": "Folkekraft AS"}, {"count": 0, "name": "Folketrygdfondet"}, {"count": 0, "name": "Fondsforvaltning AS"}, {"count": 0, "name": "Fonn AS"}, {"count": 0, "name": "Formue"}, {"count": 0, "name": "Forsvarets forskningsinstitutt (FFI)"}, {"count": 0, "name": "Framdrift"}, {"count": 0, "name": "Framsikt"}, {"count": 0, "name": "Framtidsfylket Vestland"}, {"count": 0, "name": "Fred. Olsen \u0026 Co. AS"}, {"count": 0, "name": "Fredensborg"}, {"count": 0, "name": "Fremtind forsikring"}, {"count": 0, "name": "Frend Digital"}, {"count": 0, "name": "Frend Digital AS"}, {"count": 0, "name": "FSN Capital Partners"}, {"count": 0, "name": "FundingPartner"}, {"count": 0, "name": "G2 Ocean"}, {"count": 0, "name": "Gabler"}, {"count": 0, "name": "Gabler Accounting AS"}, {"count": 0, "name": "Gambit H+K"}, {"count": 0, "name": "Gard AS"}, {"count": 0, "name": "Gartner"}, {"count": 0, "name": "GCAS"}, {"count": 0, "name": "Gearbulk Norway As"}, {"count": 0, "name": "Geelmuyden Kiese"}, {"count": 0, "name": "Give Opportunity Global"}, {"count": 0, "name": "Gjensidige"}, {"count": 0, "name": "Glamox"}, {"count": 0, "name": "Glede"}, {"count": 0, "name": "Golar LNG"}, {"count": 0, "name": "Golden Ocean Group"}, {"count": 0, "name": "Goldenrun AS"}, {"count": 0, "name": "Goldman Sachs"}, {"count": 0, "name": "Goodtech AS"}, {"count": 0, "name": "Google"}, {"count": 0, "name": "Grant Thornton"}, {"count": 0, "name": "Greenhill \u0026 Co."}, {"count": 0, "name": "Grieg Group"}, {"count": 0, "name": "Grieg Seafood ASA"}, {"count": 0, "name": "Grunderdagen"}, {"count": 0, "name": "Gr\u00fcnderskolen"}, {"count": 0, "name": "Hadean Ventures"}, {"count": 0, "name": "Hafslund"}, {"count": 0, "name": "Hafslund Eco"}, {"count": 0, "name": "Hafslund Oslo Celsio"}, {"count": 0, "name": "Handelsbanken"}, {"count": 0, "name": "Harm Reduction Group"}, {"count": 0, "name": "Havfram"}, {"count": 0, "name": "Healthy EATS"}, {"count": 0, "name": "Heidenreich AS"}, {"count": 0, "name": "HELINOR Energy AS"}, {"count": 0, "name": "Hewlett Packard Enterprise"}, {"count": 0, "name": "Highsoft"}, {"count": 0, "name": "Hill+Knowlton"}, {"count": 0, "name": "Himmel Media AS"}, {"count": 0, "name": "Hjemmelegene AS"}, {"count": 0, "name": "HKA"}, {"count": 0, "name": "H\u00f6egh Autoliners"}, {"count": 0, "name": "Hoegh Capital Partners"}, {"count": 0, "name": "Homely AS"}, {"count": 0, "name": "Horde"}, {"count": 0, "name": "Horisont Consulting Group"}, {"count": 0, "name": "Houlihan Lokey"}, {"count": 0, "name": "House of Math"}, {"count": 0, "name": "https://spesialistipsykiatri.no/"}, {"count": 0, "name": "Hydro"}, {"count": 0, "name": "Hyre AS"}, {"count": 0, "name": "Hystar"}, {"count": 0, "name": "ICAP Energy AS"}, {"count": 0, "name": "If Insurance"}, {"count": 0, "name": "If Skadeforsikring"}, {"count": 0, "name": "Ignite"}, {"count": 0, "name": "imove"}, {"count": 0, "name": "Impello"}, {"count": 0, "name": "Implement Consulting Group"}, {"count": 0, "name": "Indie Campers"}, {"count": 0, "name": "Infima"}, {"count": 0, "name": "Innovasjon Norge"}, {"count": 0, "name": "Innovation norway"}, {"count": 0, "name": "Innowin AS"}, {"count": 0, "name": "Insj Bergen"}, {"count": 0, "name": "International Association of Science Parks and Areas of Innovation"}, {"count": 0, "name": "International Labour Organization"}, {"count": 0, "name": "International School of Bergen"}, {"count": 0, "name": "Intility"}, {"count": 0, "name": "Inventura"}, {"count": 0, "name": "Investinor"}, {"count": 0, "name": "Investinor"}, {"count": 0, "name": "Investornytt AS"}, {"count": 0, "name": "inzpire.me"}, {"count": 0, "name": "Ipsos"}, {"count": 0, "name": "Ipsos AS"}, {"count": 0, "name": "Iron and Steel Products LLC"}, {"count": 0, "name": "ISS Norway"}, {"count": 0, "name": "iteam AS"}, {"count": 0, "name": "Itera"}, {"count": 0, "name": "Jacobs Douwe Egberts"}, {"count": 0, "name": "JDE Peet\u00b4s"}, {"count": 0, "name": "Jefferies"}, {"count": 0, "name": "Jefferson Wells"}, {"count": 0, "name": "Jobbsys.no AS"}, {"count": 0, "name": "Jord Festival"}, {"count": 0, "name": "Jotun A/S"}, {"count": 0, "name": "Just Eat Takeaway.com"}, {"count": 0, "name": "K33"}, {"count": 0, "name": "KapitalKontroll AS"}, {"count": 0, "name": "KARTVERKET"}, {"count": 0, "name": "Kateter"}, {"count": 0, "name": "KCA Deutag Drilling Norge AS"}, {"count": 0, "name": "Kearney"}, {"count": 0, "name": "Keenious"}, {"count": 0, "name": "Kelkoo Group"}, {"count": 0, "name": "Kepler Cheuvreux"}, {"count": 0, "name": "Kildn"}, {"count": 0, "name": "KinderStiff Consulting"}, {"count": 0, "name": "KLAR Partners"}, {"count": 0, "name": "Klarna Bank AB"}, {"count": 0, "name": "Kleep"}, {"count": 0, "name": "KLP"}, {"count": 0, "name": "KLP Banken AS"}, {"count": 0, "name": "KLP Kapitalforvaltning"}, {"count": 0, "name": "Knowit"}, {"count": 0, "name": "Knowit Insight"}, {"count": 0, "name": "Knut Axel Ugland Holding AS"}, {"count": 0, "name": "Kom Trainee"}, {"count": 0, "name": "Kommunalbanken (KBN)"}, {"count": 0, "name": "Kongsberg Gruppen"}, {"count": 0, "name": "Kongsberg Gruppen ASA"}, {"count": 0, "name": "Kongsberg Innovasjon"}, {"count": 0, "name": "Konkurransetilsynet"}, {"count": 0, "name": "Kontali"}, {"count": 0, "name": "KPMG"}, {"count": 0, "name": "KreativeScale"}, {"count": 0, "name": "Kukula Capital"}, {"count": 0, "name": "Kunnskapsdepartementet"}, {"count": 0, "name": "Kvikk Forsikring"}, {"count": 0, "name": "Kvinner i Front Finans"}, {"count": 0, "name": "Kyoto Group AS"}, {"count": 0, "name": "L\u0027Or\u00e9al"}, {"count": 0, "name": "Lagersjefen AS"}, {"count": 0, "name": "Lazard Stocholm"}, {"count": 0, "name": "LeadCrest Capital Partners"}, {"count": 0, "name": "Learnlink AS"}, {"count": 0, "name": "Ler\u00f8y Seafood Group"}, {"count": 0, "name": "Ler\u00f8y Seafood Group ASA"}, {"count": 0, "name": "Leverand\u00f8rutviklingsprogrammet LUP"}, {"count": 0, "name": "Lexolve"}, {"count": 0, "name": "Lifekeys"}, {"count": 0, "name": "Lifesciences Consultants"}, {"count": 0, "name": "Lilleby Frisch"}, {"count": 0, "name": "Lime Technologies"}, {"count": 0, "name": "Lion Communications Norway as (Publicis gruppen)"}, {"count": 1, "name": "Livity AS"}, {"count": 0, "name": "Longship"}, {"count": 0, "name": "LOS Gruppen AS"}, {"count": 0, "name": "Lotteri- og stiftelsestilsynet"}, {"count": 0, "name": "Loyco"}, {"count": 0, "name": "LST Revisjon AS"}, {"count": 0, "name": "Luxcara"}, {"count": 0, "name": "Lys bemanning"}, {"count": 0, "name": "Lyse-konsern"}, {"count": 0, "name": "M\u0026O Partners"}, {"count": 0, "name": "Machina AS"}, {"count": 0, "name": "MAIA"}, {"count": 0, "name": "Malling"}, {"count": 0, "name": "Malling \u0026 Co Forvaltning AS"}, {"count": 0, "name": "Management 4 U"}, {"count": 0, "name": "Management 4 U AS"}, {"count": 0, "name": "Management Events"}, {"count": 2, "name": "Management Solutions"}, {"count": 0, "name": "ManpowerGroup"}, {"count": 0, "name": "Marine Benefits"}, {"count": 0, "name": "Maritime Trainee"}, {"count": 0, "name": "Marketing Clinic Norway AS"}, {"count": 0, "name": "Markus AG"}, {"count": 0, "name": "Marstrand"}, {"count": 0, "name": "MATAE AS"}, {"count": 0, "name": "Mattehelten AS"}, {"count": 0, "name": "Mazars AS"}, {"count": 0, "name": "MazeMap"}, {"count": 2, "name": "McKinsey \u0026 Company"}, {"count": 0, "name": "Menon Economics"}, {"count": 0, "name": "Menon Economics AS"}, {"count": 0, "name": "Menzies Aviation"}, {"count": 0, "name": "MER ENN"}, {"count": 0, "name": "Mer Enn Tall"}, {"count": 0, "name": "Merck"}, {"count": 0, "name": "Mesta"}, {"count": 0, "name": "Metier"}, {"count": 0, "name": "Metier AS"}, {"count": 0, "name": "Michelsens AS"}, {"count": 0, "name": "Microsoft"}, {"count": 1, "name": "Microsoft University"}, {"count": 0, "name": "Mills AS"}, {"count": 0, "name": "Mimir"}, {"count": 0, "name": "MIn Mentor AS"}, {"count": 0, "name": "Mitta AS"}, {"count": 0, "name": "mnemonic"}, {"count": 0, "name": "Mobilize Strategy Consulting"}, {"count": 0, "name": "Mobilize Strategy Consulting AS"}, {"count": 0, "name": "ModaResa AS"}, {"count": 0, "name": "Modulize"}, {"count": 0, "name": "Momentum Solutions AS"}, {"count": 0, "name": "Montel AS"}, {"count": 0, "name": "MoreScope"}, {"count": 0, "name": "Morningstar"}, {"count": 0, "name": "Morrow Batteries ASA"}, {"count": 0, "name": "Mowi ASA"}, {"count": 0, "name": "MSL Norway"}, {"count": 0, "name": "MV Credit"}, {"count": 0, "name": "MyLearnView"}, {"count": 0, "name": "Mynder"}, {"count": 0, "name": "N\u00e6ringslivsutvalget"}, {"count": 0, "name": "Nasjonalforeningen for folkehelse"}, {"count": 0, "name": "NAV"}, {"count": 0, "name": "Navigio"}, {"count": 0, "name": "NBBL Fulltegningsforsikring AS"}, {"count": 0, "name": "NCE Seafood Innovation"}, {"count": 0, "name": "NDT Global"}, {"count": 0, "name": "Nettbureau AS"}, {"count": 0, "name": "Nettpartner"}, {"count": 0, "name": "Nettside design"}, {"count": 0, "name": "nFront Ventures"}, {"count": 0, "name": "NHH"}, {"count": 0, "name": "NHH Career Center"}, {"count": 0, "name": "NHH ENGAGE.EU"}, {"count": 0, "name": "NHH Innovation School"}, {"count": 0, "name": "NHO"}, {"count": 0, "name": "Nigel Wright Group"}, {"count": 0, "name": "Nitschke AS"}, {"count": 0, "name": "Njord Kapitalforvaltning AS"}, {"count": 0, "name": "NoA Connect"}, {"count": 0, "name": "Nomura"}, {"count": 0, "name": "Nordan\u00f6"}, {"count": 0, "name": "Nordea"}, {"count": 0, "name": "Nordea avdeling Bergen"}, {"count": 0, "name": "Nordea Bank"}, {"count": 0, "name": "Nordea Bank Abp NUF"}, {"count": 0, "name": "Nordea Life and Pensions Norway"}, {"count": 0, "name": "Nordea Markets, Corporates \u0026 Institutions"}, {"count": 0, "name": "Nordea, Investment Banking"}, {"count": 0, "name": "Nordic Centre at Fudan University"}, {"count": 0, "name": "Nordic Credit Rating"}, {"count": 0, "name": "Nordic Credit Rating AS"}, {"count": 0, "name": "Nordic Investment Bank"}, {"count": 0, "name": "Nordic Trustee"}, {"count": 0, "name": "Nordic Unmanned"}, {"count": 0, "name": "Nording \u0026 Partners"}, {"count": 0, "name": "Nordkraft"}, {"count": 0, "name": "Nordveggen AS"}, {"count": 0, "name": "Norfund"}, {"count": 0, "name": "Norges Bank"}, {"count": 0, "name": "Norges Bank Investment Management"}, {"count": 0, "name": "Norges Handelsh\u00f8yskole"}, {"count": 0, "name": "Norges R\u00f8de Kors"}, {"count": 0, "name": "Norges sj\u00f8matr\u00e5d"}, {"count": 0, "name": "Norges vassdrags- og energidirektorat"}, {"count": 0, "name": "NorgesGruppen ASA"}, {"count": 0, "name": "Norgesm\u00f8llene"}, {"count": 1, "name": "Norgesm\u00f8llene"}, {"count": 0, "name": "Norne Securities"}, {"count": 0, "name": "Norscan Partners AS"}, {"count": 0, "name": "Norsk Gjenvinning"}, {"count": 0, "name": "Norsk Gjenvinning AS"}, {"count": 0, "name": "Norsk Hydro"}, {"count": 0, "name": "Norsk klimastiftelse"}, {"count": 0, "name": "Norsk Natursenter"}, {"count": 0, "name": "Norsk Venturekapitalforening"}, {"count": 0, "name": "Norsk-Tysk Handelskammer"}, {"count": 0, "name": "Northern Lights Aid"}, {"count": 0, "name": "Nortura SA"}, {"count": 0, "name": "Norvestor Advisory AS"}, {"count": 0, "name": "Norwegian Hull Club"}, {"count": 0, "name": "Norwegian Hull Club"}, {"count": 0, "name": "Norwegian School of Economics"}, {"count": 0, "name": "Norwegian School of Economics PhD Office"}, {"count": 0, "name": "Noteless AS"}, {"count": 0, "name": "NREP AS"}, {"count": 0, "name": "NRP Zero AS"}, {"count": 0, "name": "NTE"}, {"count": 0, "name": "NTNU"}, {"count": 0, "name": "NTNU, Fakultet for medisin og helsevitenskap"}, {"count": 0, "name": "NTT DATA business solutions"}, {"count": 0, "name": "NuEra Capital"}, {"count": 0, "name": "NyAnalyse AS"}, {"count": 0, "name": "Nysn\u00f8 Klimainvesteringer"}, {"count": 0, "name": "OBOS"}, {"count": 0, "name": "OC\u0026C Strategy Consultants"}, {"count": 0, "name": "Ocean Installer"}, {"count": 0, "name": "ocean supreme"}, {"count": 0, "name": "Odfjell"}, {"count": 0, "name": "Odfjell Drilling"}, {"count": 0, "name": "ODIN Forvaltning"}, {"count": 0, "name": "OFoundation"}, {"count": 0, "name": "\u00d8greid"}, {"count": 0, "name": "Oivi AS"}, {"count": 0, "name": "Oliasoft AS"}, {"count": 0, "name": "Oneforma"}, {"count": 0, "name": "Optimeering Aqua AS"}, {"count": 0, "name": "Optio Incentives"}, {"count": 0, "name": "Optio Incentives AS"}, {"count": 0, "name": "OPUS Consulting"}, {"count": 0, "name": "OPUS Finance Recruitment"}, {"count": 0, "name": "OPX Partners"}, {"count": 0, "name": "Orbis Investment Management (Hong Kong) Limited"}, {"count": 0, "name": "Organisation for Economic Co-operation and Development (OECD)"}, {"count": 0, "name": "Organisation for Economic Cooperation and Development"}, {"count": 0, "name": "Orkla Foods Norge AS"}, {"count": 0, "name": "Orkla Home \u0026 Personal Care"}, {"count": 0, "name": "Orkla Snacks Norge"}, {"count": 0, "name": "os"}, {"count": 0, "name": "Oslo Economics"}, {"count": 0, "name": "Oslo Efoil"}, {"count": 0, "name": "OTC Flow"}, {"count": 0, "name": "Otovo"}, {"count": 0, "name": "Out There"}, {"count": 0, "name": "Outdoor Norway A S"}, {"count": 0, "name": "Outshifter"}, {"count": 0, "name": "Over Easy Solar AS"}, {"count": 0, "name": "Oxford Properties"}, {"count": 0, "name": "P\u00e5 film AS"}, {"count": 0, "name": "Pangea Property Partners"}, {"count": 0, "name": "Pareto Alternative Investments AS"}, {"count": 0, "name": "Pareto Asset Management"}, {"count": 0, "name": "Pareto Securities"}, {"count": 0, "name": "Parkpine"}, {"count": 0, "name": "Partner2 AS"}, {"count": 0, "name": "Partners Group"}, {"count": 0, "name": "Partners Group AG"}, {"count": 0, "name": "PBC AS"}, {"count": 0, "name": "Pearl Norge"}, {"count": 0, "name": "PERGOLUX"}, {"count": 0, "name": "Pergolux Norge"}, {"count": 0, "name": "Permian Business Partner AS"}, {"count": 0, "name": "Personalhuset"}, {"count": 0, "name": "Petosan AS"}, {"count": 0, "name": "PGS"}, {"count": 0, "name": "Pistachio AS"}, {"count": 0, "name": "PJT Partners UK Ltd."}, {"count": 0, "name": "PNGR AS"}, {"count": 0, "name": "Point 65 sweden AB"}, {"count": 0, "name": "Politiet"}, {"count": 0, "name": "Poption"}, {"count": 0, "name": "Position Green"}, {"count": 0, "name": "Posten"}, {"count": 0, "name": "Posten Bring"}, {"count": 0, "name": "Posten Bring AS"}, {"count": 0, "name": "PostenBringAS"}, {"count": 0, "name": "Pota Madre"}, {"count": 0, "name": "Potentialpark"}, {"count": 0, "name": "Procuritas"}, {"count": 0, "name": "Profilgruppas Traineeprogram"}, {"count": 0, "name": "Prokura AS"}, {"count": 0, "name": "Proptly"}, {"count": 0, "name": "ProsessPilotene AS"}, {"count": 0, "name": "Prosmar"}, {"count": 0, "name": "Prosmar Risk"}, {"count": 0, "name": "Protector forsikring"}, {"count": 0, "name": "Protector Forsikring"}, {"count": 0, "name": "Psykiater"}, {"count": 0, "name": "psykiater.no"}, {"count": 0, "name": "Publicis Norge"}, {"count": 0, "name": "Pure Lobster AS"}, {"count": 0, "name": "PwC"}, {"count": 0, "name": "Quantfolio"}, {"count": 0, "name": "Raadgiverhuset Rekruttering"}, {"count": 0, "name": "Ramb\u00f8ll Management Consulting"}, {"count": 0, "name": "Randstad"}, {"count": 0, "name": "Ratio Management AS"}, {"count": 0, "name": "Rauma N\u00e6ringslag"}, {"count": 0, "name": "Reaktor Returns AS"}, {"count": 0, "name": "Realfagshjelpen AS"}, {"count": 0, "name": "Really! AS"}, {"count": 0, "name": "Rebil"}, {"count": 0, "name": "Rebil Mobility AS"}, {"count": 0, "name": "Recharge AS"}, {"count": 0, "name": "Red Bull"}, {"count": 0, "name": "Regnskap Norge"}, {"count": 0, "name": "REITAN"}, {"count": 0, "name": "Reitan Retail"}, {"count": 0, "name": "Reitan Retail AS"}, {"count": 0, "name": "Renbotic AS"}, {"count": 0, "name": "Renta AS"}, {"count": 0, "name": "Reodor Studios"}, {"count": 0, "name": "Reodor Studios AS"}, {"count": 0, "name": "Revisorforeningen"}, {"count": 0, "name": "REVJU"}, {"count": 0, "name": "Ricks AS"}, {"count": 0, "name": "Right People Group"}, {"count": 0, "name": "RightPerson"}, {"count": 0, "name": "Riksrevisjonen"}, {"count": 0, "name": "Ringnes"}, {"count": 0, "name": "Romerike revisjon IKS"}, {"count": 1, "name": "ROSEN Norway AS"}, {"count": 0, "name": "RSM Norge AS"}, {"count": 0, "name": "Rubicon Healthcare Partners"}, {"count": 0, "name": "Rystad Energy"}, {"count": 0, "name": "Saga Corporate Finance"}, {"count": 0, "name": "Salmon City"}, {"count": 0, "name": "Salmon Evolution"}, {"count": 0, "name": "Saltimport AS"}, {"count": 0, "name": "Sandwater"}, {"count": 0, "name": "Sanna"}, {"count": 0, "name": "SAP Norge"}, {"count": 0, "name": "SB1 Markets"}, {"count": 0, "name": "Sbuddy.ai"}, {"count": 0, "name": "ScaleupXQ"}, {"count": 0, "name": "Scandinavian Beauty AS"}, {"count": 0, "name": "Schibsted"}, {"count": 0, "name": "Scm Solutions AS"}, {"count": 0, "name": "Seafood Corporate Advisors AS"}, {"count": 0, "name": "Seafood People"}, {"count": 0, "name": "Seafood Trainee"}, {"count": 0, "name": "SEB"}, {"count": 0, "name": "Selvaag Eiendom AS"}, {"count": 0, "name": "Semine AS"}, {"count": 0, "name": "SEO byr\u00e5 Oslo"}, {"count": 0, "name": "SES-X Marine Technologies"}, {"count": 0, "name": "Shell"}, {"count": 0, "name": "Ship O\u00b4Hoi"}, {"count": 0, "name": "Simon-Kucher \u0026 Partners"}, {"count": 0, "name": "SKAGEN fondene"}, {"count": 0, "name": "Skagerak Energi AS"}, {"count": 0, "name": "Skatteetaten"}, {"count": 0, "name": "Skavl AS"}, {"count": 0, "name": "SkiGeilo Utvikling"}, {"count": 0, "name": "Slate Asset Management"}, {"count": 0, "name": "Slidelya"}, {"count": 0, "name": "Sm\u00e5kraft AS"}, {"count": 0, "name": "Snapmentor AS"}, {"count": 0, "name": "S\u00f8derberg \u0026 Partners Wealth"}, {"count": 0, "name": "S\u00f6derberg \u0026 Partners Wealth Management"}, {"count": 0, "name": "S\u00f8derberg og Partners Wealth Management"}, {"count": 0, "name": "SOL SOLUTION"}, {"count": 0, "name": "Solgt.no"}, {"count": 0, "name": "Solibo AS"}, {"count": 0, "name": "Soolv"}, {"count": 0, "name": "Sopra Steria"}, {"count": 0, "name": "SpareBank 1"}, {"count": 0, "name": "SpareBank 1 Gruppen AS"}, {"count": 0, "name": "SpareBank 1 SR-Bank"}, {"count": 0, "name": "SpareBank 1 SR-Bank ForretningsPartner AS"}, {"count": 0, "name": "SpareBank 1 Utvikling"}, {"count": 0, "name": "Sparebanken M\u00f8re"}, {"count": 0, "name": "Speiz"}, {"count": 0, "name": "Spekter Pluss AS"}, {"count": 0, "name": "Spesialist i Psykiatri"}, {"count": 0, "name": "Spond AS"}, {"count": 0, "name": "Sporveien"}, {"count": 0, "name": "Sprint Consulting"}, {"count": 0, "name": "St1 Norge AS"}, {"count": 0, "name": "Stacc"}, {"count": 0, "name": "Stacc AS"}, {"count": 0, "name": "Stack by.me"}, {"count": 0, "name": "Stage Malta"}, {"count": 0, "name": "Startup Norway"}, {"count": 0, "name": "StartupLab"}, {"count": 0, "name": "Statens vegvesen"}, {"count": 0, "name": "Statkraft AS"}, {"count": 0, "name": "Statnett SF"}, {"count": 0, "name": "Statsbygg"}, {"count": 0, "name": "Stavanger Business Region"}, {"count": 1, "name": "Stay Homes AS"}, {"count": 0, "name": "Stay Management AS"}, {"count": 0, "name": "Stealth Startup"}, {"count": 0, "name": "STEP Africa - Exchange for Change"}, {"count": 0, "name": "Storebrand"}, {"count": 0, "name": "Storm"}, {"count": 0, "name": "Storm Samfunn"}, {"count": 0, "name": "Street Child Norge"}, {"count": 0, "name": "student"}, {"count": 0, "name": "Stylink Social Media GmbH"}, {"count": 0, "name": "Sulten AS"}, {"count": 0, "name": "Summa Equity"}, {"count": 0, "name": "SuperOffice"}, {"count": 0, "name": "sustie"}, {"count": 0, "name": "Sval Energi"}, {"count": 0, "name": "Svalner Atlas"}, {"count": 0, "name": "Svift AS"}, {"count": 0, "name": "Swedbank"}, {"count": 0, "name": "Swiss Re"}, {"count": 0, "name": "Sykehusinnkj\u00f8p HF"}, {"count": 0, "name": "Sykehuspartner"}, {"count": 0, "name": "Synega"}, {"count": 0, "name": "Synergos AS"}, {"count": 0, "name": "TALENT-TEAM"}, {"count": 0, "name": "Tastebuds"}, {"count": 0, "name": "tba_"}, {"count": 0, "name": "Teamship"}, {"count": 0, "name": "Techinsights"}, {"count": 0, "name": "TechnipFMC"}, {"count": 0, "name": "TechWatch"}, {"count": 0, "name": "TECO Maritime Group AS"}, {"count": 0, "name": "TEFT-lab, NTNU i \u00c5lesund"}, {"count": 0, "name": "Tekhuset  AS"}, {"count": 0, "name": "Tekhuset AS"}, {"count": 0, "name": "Telenor"}, {"count": 0, "name": "Tell"}, {"count": 0, "name": "TellMe"}, {"count": 0, "name": "TELUS Digital"}, {"count": 0, "name": "TELUS International AI Inc."}, {"count": 0, "name": "TERRAVERA Foundation"}, {"count": 0, "name": "tertnes"}, {"count": 0, "name": "Tesla"}, {"count": 0, "name": "Test"}, {"count": 0, "name": "Test selskap"}, {"count": 0, "name": "The Innovation Effect"}, {"count": 0, "name": "The Luxury Travel Designer AS"}, {"count": 0, "name": "The Norwegian Directorate for Higher Education and Skills"}, {"count": 0, "name": "THEMA Consulting Group"}, {"count": 0, "name": "TheVIT AS"}, {"count": 0, "name": "Think Outside"}, {"count": 0, "name": "Thomsen Gruppen AS"}, {"count": 0, "name": "Thon Gruppen"}, {"count": 0, "name": "Tide"}, {"count": 0, "name": "TIE Connect AS"}, {"count": 0, "name": "Tieto"}, {"count": 0, "name": "Time2Staff"}, {"count": 0, "name": "Time2Staff AS"}, {"count": 0, "name": "TIND Asset Management"}, {"count": 0, "name": "TINE SA"}, {"count": 0, "name": "Tise"}, {"count": 0, "name": "Titl"}, {"count": 0, "name": "TOMRA Textiles"}, {"count": 0, "name": "Torghatten AS"}, {"count": 0, "name": "Torvald Klaveness"}, {"count": 0, "name": "TotalCtrl"}, {"count": 0, "name": "Traaseth Property"}, {"count": 0, "name": "Trainee Arena Nord-Troms"}, {"count": 0, "name": "Trainee i Molderegionen (TiM)"}, {"count": 0, "name": "Trainee Innlandet"}, {"count": 0, "name": "Trainee Innlandet"}, {"count": 0, "name": "Trainee Vestfold og Telemark"}, {"count": 0, "name": "Translink Corporate Finance"}, {"count": 0, "name": "Transport\u00f8konomisk institutt"}, {"count": 0, "name": "TRF Ship Management AS"}, {"count": 0, "name": "Trifid Norge AS"}, {"count": 0, "name": "Triton Partners"}, {"count": 0, "name": "Tronrud Engineering"}, {"count": 0, "name": "TRY R\u00e5d"}, {"count": 1, "name": "Tryp.com"}, {"count": 0, "name": "Tubielini"}, {"count": 1, "name": "Tubielini AB"}, {"count": 0, "name": "Turnstone"}, {"count": 0, "name": "TV 2"}, {"count": 0, "name": "Two"}, {"count": 0, "name": "Two AS Inaktiv"}, {"count": 0, "name": "twoday"}, {"count": 0, "name": "T\u00ddR MARKETS AS"}, {"count": 0, "name": "UMAI Restaurant Solutions"}, {"count": 0, "name": "Uncover X Antler"}, {"count": 0, "name": "Unge H\u00f8yres Landsforbund"}, {"count": 0, "name": "UNICEF Norge"}, {"count": 0, "name": "UNION Gruppen"}, {"count": 0, "name": "Union Gruppen AS"}, {"count": 0, "name": "United Cities Internship Program AS"}, {"count": 0, "name": "Universitetet i Stavanger"}, {"count": 0, "name": "Unleash"}, {"count": 0, "name": "Ursus Real Estate Management"}, {"count": 0, "name": "Utenriksdepartementet"}, {"count": 0, "name": "Utror AS"}, {"count": 0, "name": "Valent AS"}, {"count": 0, "name": "Valmue Private Debt AS"}, {"count": 0, "name": "Value Group"}, {"count": 0, "name": "Value Group AS"}, {"count": 0, "name": "Varde Hartmark"}, {"count": 0, "name": "Ved P\u00e5 D\u00f8ra"}, {"count": 0, "name": "Veidekke Entrepren\u00f8r"}, {"count": 0, "name": "Vektor Consulting"}, {"count": 0, "name": "Verdane"}, {"count": 0, "name": "VIA equity"}, {"count": 0, "name": "Viking Footwear"}, {"count": 0, "name": "Viking Venture"}, {"count": 0, "name": "Vilje Bionics"}, {"count": 0, "name": "Villoid AS"}, {"count": 0, "name": "VilMer"}, {"count": 0, "name": "Vinco Innovation"}, {"count": 0, "name": "VIS Startup"}, {"count": 0, "name": "Visa"}, {"count": 0, "name": "Visere AS"}, {"count": 0, "name": "Visma"}, {"count": 0, "name": "Vista Analyse"}, {"count": 0, "name": "VIZIR AS"}, {"count": 0, "name": "Vosyn Inc"}, {"count": 0, "name": "Wastech AS"}, {"count": 1, "name": "Watchdog Group AS"}, {"count": 0, "name": "Wattif EV"}, {"count": 0, "name": "Western Bulk Management AS"}, {"count": 0, "name": "WheelQ"}, {"count": 0, "name": "Wider\u00f8e"}, {"count": 0, "name": "Wilh. Wilhelmsen"}, {"count": 0, "name": "Wilhelmsen"}, {"count": 0, "name": "William Blair"}, {"count": 0, "name": "Wolters Kluwer"}, {"count": 0, "name": "World Kinect Energy Services"}, {"count": 0, "name": "WPS N\u00e6ringsmegling AS"}, {"count": 0, "name": "WSP Norge"}, {"count": 1, "name": "WU - Vienna University of Economics and Business"}, {"count": 0, "name": "Y4"}, {"count": 0, "name": "Yara International"}, {"count": 0, "name": "Yara International ASA"}, {"count": 0, "name": "Yatek Solutions AS"}, {"count": 0, "name": "Yinson"}, {"count": 0, "name": "Yobr"}, {"count": 0, "name": "Yobr AS"}, {"count": 0, "name": "YourPeer.Net"}, {"count": 0, "name": "ZData"}, {"count": 0, "name": "ZTL"}];
+      window.ALL_COMPANIES = Object.freeze(Array.isArray(rawCompanies) ? rawCompanies : []);
+      var rawCountries = [{"count": 0, "name": "Afghanistan"}, {"count": 0, "name": "\u00c5land"}, {"count": 0, "name": "Albania"}, {"count": 0, "name": "Algeria"}, {"count": 0, "name": "American Samoa"}, {"count": 0, "name": "Andorra"}, {"count": 0, "name": "Angola"}, {"count": 0, "name": "Anguilla"}, {"count": 0, "name": "Antarctica"}, {"count": 0, "name": "Antigua and Barbuda"}, {"count": 0, "name": "Argentina"}, {"count": 0, "name": "Armenia"}, {"count": 0, "name": "Aruba"}, {"count": 0, "name": "Australia"}, {"count": 1, "name": "Austria"}, {"count": 0, "name": "Azerbaijan"}, {"count": 0, "name": "Bahamas"}, {"count": 0, "name": "Bahrain"}, {"count": 0, "name": "Bangladesh"}, {"count": 0, "name": "Barbados"}, {"count": 0, "name": "Belarus"}, {"count": 0, "name": "Belgium"}, {"count": 0, "name": "Belize"}, {"count": 0, "name": "Benin"}, {"count": 0, "name": "Bermuda"}, {"count": 0, "name": "Bhutan"}, {"count": 0, "name": "Bolivia"}, {"count": 0, "name": "Bonaire, Sint Eustatius and Saba"}, {"count": 0, "name": "Bosnia and Herzegovina"}, {"count": 0, "name": "Botswana"}, {"count": 0, "name": "Bouvet Island"}, {"count": 0, "name": "Brazil"}, {"count": 0, "name": "British Indian Ocean Territory"}, {"count": 0, "name": "Brunei Darussalam"}, {"count": 0, "name": "Bulgaria"}, {"count": 0, "name": "Burkina Faso"}, {"count": 0, "name": "Burundi"}, {"count": 0, "name": "Cambodia"}, {"count": 0, "name": "Cameroon"}, {"count": 0, "name": "Canada"}, {"count": 0, "name": "Cape Verde"}, {"count": 0, "name": "Cayman Islands"}, {"count": 0, "name": "Central African Republic"}, {"count": 0, "name": "Chad"}, {"count": 0, "name": "Chile"}, {"count": 0, "name": "China"}, {"count": 0, "name": "Christmas Island"}, {"count": 0, "name": "Cocos (Keeling) Islands"}, {"count": 0, "name": "Colombia"}, {"count": 0, "name": "Comoros"}, {"count": 0, "name": "Congo, Democratic Republic"}, {"count": 0, "name": "Congo, Republic of (Brazzaville)"}, {"count": 0, "name": "Cook Islands"}, {"count": 0, "name": "Costa Rica"}, {"count": 0, "name": "Croatia"}, {"count": 0, "name": "Cuba"}, {"count": 0, "name": "Cura\u00e7ao"}, {"count": 0, "name": "Cyprus"}, {"count": 0, "name": "Czech Republic"}, {"count": 0, "name": "Denmark"}, {"count": 0, "name": "Djibouti"}, {"count": 0, "name": "Dominica"}, {"count": 0, "name": "Dominican Republic"}, {"count": 0, "name": "Ecuador"}, {"count": 0, "name": "Egypt"}, {"count": 0, "name": "El Salvador"}, {"count": 0, "name": "Equatorial Guinea"}, {"count": 0, "name": "Eritrea"}, {"count": 0, "name": "Estonia"}, {"count": 0, "name": "Ethiopia"}, {"count": 0, "name": "Falkland Islands"}, {"count": 0, "name": "Faroe Islands"}, {"count": 0, "name": "Fiji"}, {"count": 0, "name": "Finland"}, {"count": 1, "name": "France"}, {"count": 0, "name": "French Guiana"}, {"count": 0, "name": "French Polynesia"}, {"count": 0, "name": "French Southern Territories"}, {"count": 0, "name": "Gabon"}, {"count": 0, "name": "Gambia"}, {"count": 0, "name": "Georgia"}, {"count": 0, "name": "Germany"}, {"count": 0, "name": "Ghana"}, {"count": 0, "name": "Gibraltar"}, {"count": 0, "name": "Greece"}, {"count": 0, "name": "Greenland"}, {"count": 0, "name": "Grenada"}, {"count": 0, "name": "Guadeloupe"}, {"count": 0, "name": "Guam"}, {"count": 0, "name": "Guatemala"}, {"count": 0, "name": "Guernsey"}, {"count": 0, "name": "Guinea"}, {"count": 0, "name": "Guinea-Bissau"}, {"count": 0, "name": "Guyana"}, {"count": 0, "name": "Haiti"}, {"count": 0, "name": "Heard and Mc Donald Islands"}, {"count": 0, "name": "Honduras"}, {"count": 0, "name": "Hong Kong"}, {"count": 0, "name": "Hungary"}, {"count": 0, "name": "Iceland"}, {"count": 0, "name": "India"}, {"count": 0, "name": "Indonesia"}, {"count": 0, "name": "Iran (Islamic Republic of)"}, {"count": 0, "name": "Iraq"}, {"count": 0, "name": "Ireland"}, {"count": 0, "name": "Isle of Man"}, {"count": 0, "name": "Israel"}, {"count": 0, "name": "Italy"}, {"count": 0, "name": "Ivory Coast"}, {"count": 0, "name": "Jamaica"}, {"count": 0, "name": "Japan"}, {"count": 0, "name": "Jersey"}, {"count": 0, "name": "Jordan"}, {"count": 0, "name": "Kazakhstan"}, {"count": 0, "name": "Kenya"}, {"count": 0, "name": "Kiribati"}, {"count": 0, "name": "Korea, Democratic People\u0027s Rep. (North Korea)"}, {"count": 0, "name": "Kuwait"}, {"count": 0, "name": "Kyrgyzstan"}, {"count": 0, "name": "Lao, People\u0027s Democratic Republic"}, {"count": 0, "name": "Latvia"}, {"count": 0, "name": "Lebanon"}, {"count": 0, "name": "Lesotho"}, {"count": 0, "name": "Liberia"}, {"count": 0, "name": "Libya"}, {"count": 0, "name": "Liechtenstein"}, {"count": 0, "name": "Lithuania"}, {"count": 0, "name": "Luxembourg"}, {"count": 0, "name": "Macao"}, {"count": 0, "name": "Macedonia, Rep. of"}, {"count": 0, "name": "Madagascar"}, {"count": 0, "name": "Malawi"}, {"count": 0, "name": "Malaysia"}, {"count": 0, "name": "Maldives"}, {"count": 0, "name": "Mali"}, {"count": 0, "name": "Malta"}, {"count": 0, "name": "Marshall Islands"}, {"count": 0, "name": "Martinique"}, {"count": 0, "name": "Mauritania"}, {"count": 0, "name": "Mauritius"}, {"count": 0, "name": "Mayotte"}, {"count": 0, "name": "Mexico"}, {"count": 0, "name": "Micronesia, Federal States of"}, {"count": 0, "name": "Moldova, Republic of"}, {"count": 0, "name": "Monaco"}, {"count": 0, "name": "Mongolia"}, {"count": 0, "name": "Montenegro"}, {"count": 0, "name": "Montserrat"}, {"count": 0, "name": "Morocco"}, {"count": 0, "name": "Mozambique"}, {"count": 0, "name": "Myanmar, Burma"}, {"count": 0, "name": "Namibia"}, {"count": 0, "name": "Nauru"}, {"count": 0, "name": "Nepal"}, {"count": 0, "name": "Netherlands"}, {"count": 0, "name": "New Caledonia"}, {"count": 0, "name": "New Zealand"}, {"count": 0, "name": "Nicaragua"}, {"count": 0, "name": "Niger"}, {"count": 0, "name": "Nigeria"}, {"count": 0, "name": "Niue"}, {"count": 0, "name": "Norfolk Island"}, {"count": 0, "name": "Northern Mariana Islands"}, {"count": 16, "name": "Norway"}, {"count": 0, "name": "Oman"}, {"count": 0, "name": "Pakistan"}, {"count": 0, "name": "Palau"}, {"count": 0, "name": "Palestinian National Authority"}, {"count": 0, "name": "Panama"}, {"count": 0, "name": "Papua New Guinea"}, {"count": 0, "name": "Paraguay"}, {"count": 0, "name": "Peru"}, {"count": 0, "name": "Philippines"}, {"count": 0, "name": "Pitcairn Island"}, {"count": 0, "name": "Poland"}, {"count": 1, "name": "Portugal"}, {"count": 0, "name": "Puerto Rico"}, {"count": 0, "name": "Qatar"}, {"count": 0, "name": "Reunion Island"}, {"count": 0, "name": "Romania"}, {"count": 0, "name": "Russian Federation"}, {"count": 0, "name": "Rwanda"}, {"count": 0, "name": "Saint Helena"}, {"count": 0, "name": "Saint Kitts and Nevis"}, {"count": 0, "name": "Saint Lucia"}, {"count": 0, "name": "Saint Vincent and the Grenadines"}, {"count": 0, "name": "Saint-Pierre and Miquelon"}, {"count": 0, "name": "Samoa"}, {"count": 0, "name": "San Marino"}, {"count": 0, "name": "Sao Tome and Pr\u00edncipe"}, {"count": 0, "name": "Saudi Arabia"}, {"count": 0, "name": "Senegal"}, {"count": 0, "name": "Serbia"}, {"count": 0, "name": "Seychelles"}, {"count": 0, "name": "Sierra Leone"}, {"count": 0, "name": "Singapore"}, {"count": 0, "name": "Sint Maarten"}, {"count": 0, "name": "Slovakia (Slovak Republic)"}, {"count": 0, "name": "Slovenia"}, {"count": 0, "name": "Solomon Islands"}, {"count": 0, "name": "Somalia"}, {"count": 0, "name": "South Africa"}, {"count": 0, "name": "South Korea"}, {"count": 0, "name": "South Sudan"}, {"count": 0, "name": "Spain"}, {"count": 0, "name": "Sri Lanka"}, {"count": 0, "name": "St. Martin (French part)"}, {"count": 0, "name": "St.Barth"}, {"count": 0, "name": "Sudan"}, {"count": 0, "name": "Suriname"}, {"count": 1, "name": "Sweden"}, {"count": 0, "name": "Switzerland"}, {"count": 0, "name": "Syria, Syrian Arab Republic"}, {"count": 0, "name": "Taiwan"}, {"count": 0, "name": "Tajikistan"}, {"count": 0, "name": "Tanzania"}, {"count": 0, "name": "Thailand"}, {"count": 0, "name": "Timor"}, {"count": 0, "name": "Togo"}, {"count": 0, "name": "Tokelau"}, {"count": 0, "name": "Tonga"}, {"count": 0, "name": "Trinidad and Tobago"}, {"count": 0, "name": "Tunisia"}, {"count": 0, "name": "Turkmenistan"}, {"count": 0, "name": "Turks and Caicos Islands"}, {"count": 0, "name": "Tuvalu"}, {"count": 0, "name": "Uganda"}, {"count": 0, "name": "Ukraine"}, {"count": 0, "name": "United Arab Emirates"}, {"count": 0, "name": "United Kingdom"}, {"count": 0, "name": "United States"}, {"count": 0, "name": "United States Minor Outlying Islands"}, {"count": 0, "name": "Uruguay"}, {"count": 0, "name": "Uzbekistan"}, {"count": 0, "name": "Vanuatu"}, {"count": 0, "name": "Vatican City State (Holy See)"}, {"count": 0, "name": "Venezuela"}, {"count": 0, "name": "Vietnam"}, {"count": 0, "name": "Virgin Islands (British)"}, {"count": 0, "name": "Virgin Islands (U.S.)"}, {"count": 0, "name": "Wallis and Futuna Islands"}, {"count": 0, "name": "Western Sahara"}, {"count": 0, "name": "Yemen"}, {"count": 0, "name": "Zambia"}, {"count": 0, "name": "Zimbabwe"}];
+      window.ALL_COUNTRIES = Object.freeze(Array.isArray(rawCountries) ? rawCountries : []);
+    })();
+  </script>
+
+  <!-- ── Init ────────────────────────────────────────────────────────── -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    /* ── Filter accordion toggle ─────────────────────────────────── */
+    document.querySelectorAll('[data-jb-toggle]').forEach(function (label) {
+      label.addEventListener('click', function (e) {
+        var group = label.closest('.jb-filter-group');
+        var msMenu = group.querySelector('.ms-menu');
+        var msBtn  = group.querySelector('.ms-root > .form-select');
+
+        if (msBtn && msMenu) {
+          // Close all other open groups first
+          document.querySelectorAll('.jb-filter-group.open').forEach(function (g) {
+            if (g !== group) {
+              g.classList.remove('open');
+              var m = g.querySelector('.ms-menu');
+              if (m) m.classList.add('d-none');
+            }
+          });
+          // Toggle this group
+          var isOpen = !msMenu.classList.contains('d-none');
+          if (isOpen) {
+            msMenu.classList.add('d-none');
+            group.classList.remove('open');
+          } else {
+            group.classList.add('open');
+            msMenu.classList.remove('d-none');
+            var searchEl = msMenu.querySelector('input[type="search"]');
+            if (searchEl) searchEl.focus();
+          }
+          e.stopPropagation(); // prevent MultiSelect's outside-click from firing
+        } else {
+          // Non-MultiSelect group (e.g. Favourites checkbox)
+          group.classList.toggle('open');
+        }
+      });
+    });
+
+    // Sync chevron when MultiSelect closes via outside-click
+    document.addEventListener('click', function () {
+      document.querySelectorAll('.jb-filter-group').forEach(function (group) {
+        var menu = group.querySelector('.ms-menu');
+        if (menu && menu.classList.contains('d-none')) {
+          group.classList.remove('open');
+        }
+      });
+    });
+
+    /* ── Sort row toggle ─────────────────────────────────────────── */
+    document.querySelectorAll('.jb-reset-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.classList.remove('is-spinning');
+        void btn.offsetWidth;
+        btn.classList.add('is-spinning');
+      });
+      btn.addEventListener('animationend', function () {
+        btn.classList.remove('is-spinning');
+      });
+    });
+
+    var sortSelect = document.getElementById('jf-sort');
+    var sortItems  = document.querySelectorAll('.jb-sort-item');
+
+    function activateSortItem(value) {
+      sortItems.forEach(function (item) {
+        item.classList.toggle('active', item.dataset.sortValue === value);
+      });
+    }
+
+    sortItems.forEach(function (item) {
+      item.addEventListener('click', function () {
+        sortSelect.value = item.dataset.sortValue;
+        sortSelect.dispatchEvent(new Event('change'));
+        activateSortItem(item.dataset.sortValue);
+      });
+    });
+
+    // Set default active sort item to match the select default
+    activateSortItem(sortSelect.value || 'newest');
+
+    /* ── Sort reset ──────────────────────────────────────────────── */
+    document.getElementById('jb-sort-reset').addEventListener('click', function () {
+      sortSelect.value = 'newest';
+      sortSelect.dispatchEvent(new Event('change'));
+      activateSortItem('newest');
+    });
+
+    /* ── Favourite toggles ───────────────────────────────────────── */
+    document.querySelectorAll('.fav-toggle').forEach(function (btn) {
+      btn.addEventListener('click', async function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var jobId  = btn.dataset.jobId;
+        var icon   = btn.querySelector('.fav-icon');
+        var isActive = btn.classList.contains('active');
+        try {
+          if (isActive) {
+            await fetch('/jobs/' + jobId + '/unfavorite', {
+              method: 'POST',
+              headers: { 'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content') }
+            });
+            btn.classList.remove('active');
+            icon.classList.remove('active');
+            btn.closest('[data-job-id]').dataset.fav = '0';
+          } else {
+            await fetch('/jobs/' + jobId + '/favorite', {
+              method: 'POST',
+              headers: { 'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content') }
+            });
+            btn.classList.add('active');
+            icon.classList.add('active');
+            btn.closest('[data-job-id]').dataset.fav = '1';
+          }
+        } catch (err) { console.error(err); }
+      });
+    });
+
+    /* ── Banner partner link → prefill the search box ────────────── */
+    var bannerLink = document.getElementById('banner-partner-jobs-link');
+    if (bannerLink) {
+      bannerLink.addEventListener('click', function () {
+        var companyName = (bannerLink.dataset.companyName || '').trim();
+        try {
+          if (companyName) sessionStorage.setItem('jobs_prefill_search', companyName);
+        } catch (e) { /* ignore */ }
+      });
+    }
+
+    /* ── Jobs pagination ─────────────────────────────────────────── */
+    (function () {
+      let perPage = 20;
+      let currentPage = 1;
+
+      const allRows    = () => Array.from(document.querySelectorAll('#jobs-list .jb-job-row'));
+      const visibleRows = () => allRows().filter(r => !r.classList.contains('d-none'));
+
+      function showPage(page) {
+        const visible    = visibleRows();
+        const totalPages = Math.max(1, Math.ceil(visible.length / perPage));
+        currentPage      = Math.min(Math.max(1, page), totalPages);
+
+        allRows().forEach(r => r.classList.remove('pg-hidden'));
+        const start = (currentPage - 1) * perPage;
+        visible.forEach((row, i) => {
+          if (i < start || i >= start + perPage) row.classList.add('pg-hidden');
+        });
+
+        updateRangeLabel(visible.length, currentPage, perPage);
+        renderPagination(currentPage, totalPages);
+      }
+
+      function updateRangeLabel(total, page, pp) {
+        const el = document.getElementById('jobs-pg-range-label');
+        if (!el) return;
+        const from = total === 0 ? 0 : (page - 1) * pp + 1;
+        const to   = Math.min(page * pp, total);
+        el.textContent = `${from}–${to} of ${total} jobs`;
+      }
+
+      function pageNumbers(current, total) {
+        const pages = new Set([1, total]);
+        for (let i = current - 2; i <= current + 2; i++) {
+          if (i >= 1 && i <= total) pages.add(i);
+        }
+        const sorted = Array.from(pages).sort((a, b) => a - b);
+        const result = [];
+        sorted.forEach((p, idx) => {
+          if (idx > 0 && p - sorted[idx - 1] > 1) result.push('...');
+          result.push(p);
+        });
+        return result;
+      }
+
+      function renderPagination(current, total) {
+        const bar = document.getElementById('jobs-pagination-bar');
+        if (!bar) return;
+        bar.innerHTML = '';
+
+        pageNumbers(current, total).forEach(p => {
+          if (p === '...') {
+            const s = document.createElement('span');
+            s.textContent = '...';
+            s.className = 'pg-ellipsis';
+            bar.appendChild(s);
+          } else {
+            const btn = document.createElement('button');
+            btn.textContent = p;
+            btn.className = 'pg-btn' + (p === current ? ' active' : '');
+            btn.addEventListener('click', () => showPage(p));
+            bar.appendChild(btn);
+          }
+        });
+
+        if (current < total) {
+          const next = document.createElement('button');
+          next.textContent = 'Next';
+          next.className = 'pg-btn pg-text-btn';
+          next.addEventListener('click', () => showPage(current + 1));
+          bar.appendChild(next);
+
+          const last = document.createElement('button');
+          last.textContent = 'Last';
+          last.className = 'pg-btn pg-text-btn';
+          last.addEventListener('click', () => showPage(total));
+          bar.appendChild(last);
+        }
+      }
+
+      const sel = document.getElementById('jobs-pg-per-page-select');
+      if (sel) {
+        perPage = parseInt(sel.value, 10);
+        sel.addEventListener('change', () => {
+          perPage = parseInt(sel.value, 10);
+          showPage(1);
+        });
+      }
+
+      showPage(1);
+
+      // JobsFilters (customScript.js) is the single source of truth for which
+      // rows are visible and in what order. It dispatches this event every
+      // time it finishes applying search/filters/sort, including sort-only
+      // changes where no row's visibility changes. Re-deriving "page 1" from
+      // a class-toggle heuristic (e.g. via MutationObserver) misses that case
+      // and leaves pagination showing stale/mismatched rows after a sort.
+      const list = document.getElementById('jobs-list');
+      if (list) {
+        list.addEventListener('jobsfilters:changed', () => showPage(1));
+      }
+    })();
+
+    /* ── JobsFilters init ────────────────────────────────────────── */
+    if (window.JobsFilters && typeof window.JobsFilters.init === 'function') {
+      var cfg = {
+        listSelector:   '#jobs-list',
+        rowSelector:    '.jb-job-row',
+        searchInput:    '#job-search',
+        clearButton:    '#jobs-clear',
+        selects: {
+          type:     '#jf-type',
+          industry: '#jf-industry',
+          company:  '#jf-company',
+          country:  '#jf-country',
+          region:   '#jf-region',
+          city:     '#jf-city'
+        },
+        years:       '#jf-year',
+        favsOnly:    '#jf-favs-only',
+        sortBy:      '#jf-sort',
+        countLabel:  null,
+        activeFilters: '#jobs-active-filters',
+        emptyState:  '#jobs-empty-state',
+        emptyStateText: '#jobs-empty-text',
+        filterBody:  '#jobs-filter-body',
+        filterToggle: '#jb-filter-toggle',
+        lgBreakpoint: 1024
+      };
+
+      window.JobsFilters.init(cfg);
+
+      // Apply search prefill coming from the partner banner CTA
+      try {
+        var prefillSearch = (sessionStorage.getItem('jobs_prefill_search') || '').trim();
+        sessionStorage.removeItem('jobs_prefill_search');
+        if (prefillSearch) {
+          var searchBox = document.getElementById('job-search');
+          if (searchBox) {
+            searchBox.value = prefillSearch;
+            searchBox.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        }
+      } catch (e) {}
+    }
+
+  });
+  </script>
+
+  
+      <div id="page-overlay" class="page-overlay">
+    <div class="loader" id="loadingSpinner"></div>
+</div>
+
+<script>
+    const displaySpinnerAndOverlay = () => {
+        let spinner = document.getElementById('loadingSpinner');
+        spinner.style.display = 'block';
+        const pageOverlay = document.getElementById('page-overlay');
+        pageOverlay.style.display = 'block';
+    }
+
+    const hideSpinnerAndOverlay = () => {
+        let spinner = document.getElementById('loadingSpinner');
+        spinner.style.display = 'none';
+        const pageOverlay = document.getElementById('page-overlay');
+        pageOverlay.style.display = 'none';
+    }
+</script>
+    </div>
+  </div>
+
+
+  <div id="footer">
+    
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <div class="footer-col">
+            <a class="footer-col__title" href="/">Home</a>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col__title">For students</span>
+            <ul>
+              <li><a href="/events">Presentations</a></li>
+              <li><a href="/jobs">Jobs</a></li>
+              <li><a href="/companies">Companies</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col__title">For companies</span>
+            <ul>
+              <li><a href="#">Products overview</a></li>
+              <li><a href="#">Statistics</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col__title">Events</span>
+            <ul>
+              <li><a href="/career-events/career-fair">Career Fair</a></li>
+              <li><a href="/career-events/gruenderdagen">Grunderdagen</a></li>
+              <li><a href="/career-events/womens-finance-day">Womens finance day</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <a class="footer-col__title" href="/about-us">About us</a>
+          </div>
+
+          <div class="footer-col">
+            <a class="footer-col__title" href="/contact">Contact</a>
+          </div>
+
+          <div class="footer-col">
+            <a class="footer-col__title" href="/faqs/user-guides">FAQ</a>
+            <ul>
+              <li><a href="/privacy-policy">Personvern</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="site-footer__bottom">
+          <div class="site-footer__address">
+            <p class="site-footer__address-title">Address:</p>
+            <p>Norges Handelshøyskoles Studentforening</p>
+            <p>Helleveien 30, 5045 Bergen, Norway</p>
+          </div>
+
+          <div class="site-footer__social">
+            <span class="site-footer__social-title">Reach us on:</span>
+            <a href="https://www.linkedin.com/company/n%C3%A6ringslivsutvalget-nhh/posts/?feedView=all" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" class="site-footer__social-link">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="https://www.facebook.com/nu.nhh" aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="site-footer__social-link">
+              <i class="bi bi-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="footer-bottom">
+      © 2026
+      <a style="color : white" href="https://it.nhhs.no"> it.gruppen</a>
+
+      <img src="/static/images/group_logo/itlogo-hvit.png" height="40" style="padding-left: 0.5%;">
+    </div>
+
+    <button id="scrollToTopBtn" title="Go to top"></button>
+
+    <!-- Invisible anchor at the top of the page -->
+    <a id="top"></a>
+
+    <script>
+      const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+      // When the user scrolls, show or hide the button
+      window.onscroll = () => {
+        if (window.scrollY > 20) {
+          scrollToTopBtn.classList.add("show"); // Add the 'show' class to fade in
+        } else {
+          scrollToTopBtn.classList.remove("show"); // Remove the 'show' class to fade out
+        }
+      };
+
+      // When the button is clicked, smoothly scroll to the top
+      scrollToTopBtn.onclick = () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      };
+    </script>
+
+    
+
+    
+
+</body>
+
+</html>

@@ -34,6 +34,7 @@ class Regler:
     utelukk_tittel: Ordliste
     utelukk_tekst: Ordliste
     stillingstype: Ordliste
+    stillingstype_tittel: Ordliste   # bare tittel og typefelt
     sjekk_tittel: Ordliste
     sjekk_tekst: Ordliste
     internship_typer: Ordliste    # avledet fra stillingstype
@@ -60,7 +61,8 @@ def last_regler(sti: Path = STANDARD_STI) -> Regler:
 
     # Del stillingstypene i to: internship/sesong (slipper arbeidsperiode-regelen)
     # og korttid (vikariat, midlertidig, studentjobb o.l., som regelen gjelder for).
-    typer = [str(o) for o in c["stillingstype"]]
+    typer_tittel = [str(o) for o in c.get("stillingstype_tittel") or []]
+    typer = [str(o) for o in c["stillingstype"]] + typer_tittel
     biter = [str(b).lower() for b in c["arbeidsperiode"]["internship_biter"]]
     internship = [o for o in typer if any(b in o.lower() for b in biter)]
     korttid = [o for o in typer if o not in internship]
@@ -75,7 +77,8 @@ def last_regler(sti: Path = STANDARD_STI) -> Regler:
         sted_usikker=Ordliste(c["sted"]["usikker"]),
         utelukk_tittel=Ordliste(c["utelukk_tittel"]),
         utelukk_tekst=Ordliste(c["utelukk_tekst"]),
-        stillingstype=Ordliste(typer),
+        stillingstype=Ordliste([o for o in typer if o not in typer_tittel]),
+        stillingstype_tittel=Ordliste(typer_tittel),
         sjekk_tittel=Ordliste(c["sjekk_krav"]["tittel"]),
         sjekk_tekst=Ordliste(c["sjekk_krav"]["tekst"]),
         internship_typer=Ordliste(internship),
@@ -143,7 +146,8 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
         return Vurdering(False, f"Tekst: «{ord_}»")
 
     # 4. Må være en stillingstype vi vil ha.
-    if not r.stillingstype.forste_treff(alt):
+    if not (r.stillingstype.forste_treff(alt)
+            or r.stillingstype_tittel.forste_treff(f"{tittel} {typefelt}")):
         return Vurdering(False, "Ingen aktuell stillingstype")
 
     # 5. Sjekk krav.

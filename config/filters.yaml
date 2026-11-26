@@ -6,7 +6,8 @@
 #                       Mangler sted -> med, men «Sjekk krav».
 #   2. utelukk_tittel:  treff i stillingstittelen -> ut.
 #   3. utelukk_tekst:   treff i hele annonseteksten -> ut.
-#   4. stillingstype:   minst ett treff i tittel eller tekst, ellers ut.
+#   4. stillingstype:   minst ett treff i tittel, typefelt eller tekst, ellers ut.
+#                       (stillingstype_tittel: bare tittel og typefelt.)
 #   5. sjekk_krav:      treff -> med, men merket «Sjekk krav».
 #   5b. mine_trinn:     annonsen oppgir trinn, men ingen av mine -> «Sjekk krav».
 #   6. arbeidsperiode: vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship)
@@ -114,7 +115,6 @@ stillingstype:
   - internship
   - praktikant
   - praksisplass
-  - praksis
   - studentstilling
   - studentjobb
   - studentassistent
@@ -123,6 +123,8 @@ stillingstype:
   - vikariat
   - vikar
   - tilkallingsvikar
+  - engasjement
+  - engasjementsstilling
   - sesongjobb
   - ekstrahjelp
   - "summer intern"
@@ -134,6 +136,11 @@ stillingstype:
   - "summer job"
   - temporary
   - seasonal
+
+stillingstype_tittel:
+  # Som stillingstype, men sjekkes BARE mot tittel og typefelt – ikke annonseteksten.
+  # For ord som også brukes i vanlig tekst («i praksis»).
+  - praksis
 
 sjekk_krav:
   # Sjekkes bare mot tittelen (for vanlige i annonsetekster)

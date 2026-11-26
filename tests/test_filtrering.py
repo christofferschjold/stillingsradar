@@ -42,6 +42,24 @@ def test_praksis_far_type_bonus(regler):
     assert v.relevans == 3 + 2       # regnskap* + type_bonus
 
 
+def test_praksis_bare_i_tittel_og_typefelt(regler):
+    # «i praksis» i teksten gjør ikke en vanlig deltidsjobb til en praksisplass.
+    v = vurder(lag("Økonomi- og driftsmedarbeider",
+                   tekst="Vi er opptatt av hva du har fått til i praksis."), regler)
+    assert not v.med and v.grunn == "Ingen aktuell stillingstype"
+    assert vurder(lag("QHSE", stillingstype="Praksis"), regler).med
+
+
+def test_engasjement_folger_arbeidsperiode_regelen(regler):
+    assert "engasjement" in {o for o, _ in regler.korttid_typer.monstre}
+    v = vurder(lag("Engasjement som saksbehandler",
+                   tekst="Engasjementet varer fra 4. januar til 30. april 2027."), regler)
+    assert v.med
+    assert "Arbeidsperiode til 30. april 2027 (etter 28. februar 2027)" in v.sjekk_krav_grunner
+    kort = vurder(lag("Engasjementsstilling", tekst="Periode: 4. januar – 26. februar 2027."), regler)
+    assert kort.med and kort.sjekk_krav_grunner == []
+
+
 def test_enklere_stilling(regler):
     v = vurder(lag("Sommerjobb i kundeservice"), regler)
     assert v.med

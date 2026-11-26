@@ -25,10 +25,10 @@ from scraper.datoer import er_utlopt, naa_oslo, vis_frist
 from scraper.filtrering import anvend, forfilter, last_regler, vurder
 from scraper.modell import Annonse
 from scraper.nett import Klient
-from scraper.sources import internshipnorge, nnucbs
+from scraper.sources import internshipnorge, nhhs, nnucbs
 
 # Kildene som skal kjøres. Nye kilder legges til her.
-KILDER = [nnucbs, internshipnorge]
+KILDER = [nnucbs, internshipnorge, nhhs]
 
 
 def kjor(kilder=KILDER, naa: datetime | None = None,
