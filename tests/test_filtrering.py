@@ -2,7 +2,7 @@
 
 import pytest
 
-from scraper.filtrering import anvend, forfilter_tittel, last_regler, vurder
+from scraper.filtrering import anvend, forfilter, forfilter_tittel, last_regler, trinn_tekst, vurder
 from scraper.modell import Annonse
 
 
@@ -134,6 +134,13 @@ def test_forfilter_tittel(regler):
     assert forfilter_tittel("Sommerjobb", regler) is None
 
 
+def test_forfilter_sted(regler):
+    assert forfilter(lag("Analytiker", sted="Trondheim"), regler) == "Ikke Oslo: Trondheim"
+    assert forfilter(lag("Analytiker", sted="Hele Norge"), regler) is None   # usikker -> videre
+    assert forfilter(lag("Analytiker", sted=None), regler) is None           # ukjent -> videre
+    assert forfilter(lag("Senior Analyst"), regler) == "Tittel: «senior»"
+
+
 # --- Sjekk krav ---
 
 def test_trainee_og_graduate_gir_sjekk_krav(regler):
@@ -201,6 +208,34 @@ def test_internship_biter_kan_endres_i_yaml(tmp_path):
     # Nå er «sommerjobb» en korttidstype, så en sommerjobb uten datoer får «Sjekk krav».
     v = vurder(lag("Sommerjobb"), r)
     assert "Arbeidsperiode ikke oppgitt" in v.sjekk_krav_grunner
+
+
+@pytest.mark.parametrize("trinn, grunn", [
+    ([5], "Bare for trinn 5"),
+    ([1, 2], "Bare for trinn 1–2"),
+    ([3, 4, 5], None),        # 3 og 4 er med
+    ([4, 5], None),           # 4 er med
+    ([], None),               # kilden oppgir ikke trinn
+])
+def test_mine_trinn(regler, trinn, grunn):
+    v = vurder(lag("Summer Internship", trinn=trinn), regler)
+    assert v.med                                   # trinn utelukker aldri
+    assert v.sjekk_krav_grunner == ([grunn] if grunn else [])
+
+
+def test_mine_trinn_leses_fra_yaml(regler):
+    assert regler.mine_trinn == {3, 4}
+
+
+@pytest.mark.parametrize("trinn, tekst", [
+    ([5], "5"), ([4, 5], "4–5"), ([3, 4, 5], "3–5"), ([3, 5], "3 og 5"), ([1, 3, 5], "1, 3 og 5"),
+])
+def test_trinn_tekst(trinn, tekst):
+    assert trinn_tekst(trinn) == tekst
+
+
+def test_engineering_utelukkes(regler):
+    assert forfilter_tittel("AI & Software Engineering Intern", regler) == "Tittel: «engineer*»"
 
 
 def test_kildemerknader_gir_sjekk_krav(regler):

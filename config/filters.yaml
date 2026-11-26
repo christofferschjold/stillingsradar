@@ -8,7 +8,8 @@
 #   3. utelukk_tekst:   treff i hele annonseteksten -> ut.
 #   4. stillingstype:   minst ett treff i tittel eller tekst, ellers ut.
 #   5. sjekk_krav:      treff -> med, men merket «Sjekk krav».
-#   6. arbeidsperiode:  vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship)
+#   5b. mine_trinn:     annonsen oppgir trinn, men ingen av mine -> «Sjekk krav».
+#   6. arbeidsperiode: vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship)
 #                       med sluttdato etter siste_sluttdato, eller uten dato -> «Sjekk krav».
 #   7. relevans:        summen av vektene = relevansscore (brukes ved lik frist).
 #                       type_bonus sjekkes mot tittel og typefelt.
@@ -56,7 +57,7 @@ utelukk_tittel:
   - principal
   - partner
   - "*ingeniør"
-  - engineer
+  - engineer*
   - utvikler
   - systemutvikler
   - programmerer
@@ -247,6 +248,11 @@ sjekk_krav:
     - "permanent position"
     - "full-time permanent"
     - commission
+
+mine_trinn:
+  # Studieårene jeg regnes som. Kilder som oppgir hvilke trinn annonsen passer for
+  # (f.eks. Internship Norge), gir «Sjekk krav» når ingen av disse er med.
+  [3, 4]
 
 arbeidsperiode:
   # Vikariater og midlertidige stillinger som varer lenger enn dette, får «Sjekk krav».

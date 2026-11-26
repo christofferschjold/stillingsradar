@@ -212,3 +212,13 @@ def er_utlopt(frist: str | None, naa: datetime | None = None) -> bool:
 def norsk_dato(d: date) -> str:
     """date(2027, 6, 30) -> «30. juni 2027»."""
     return f"{d.day}. {MANEDSNAVN[d.month]} {d.year}"
+
+
+def vis_frist(frist: str | None) -> str:
+    """«2026-12-21T12:00:00+01:00» -> «21. desember 2026, kl. 12:00». Bare dato -> uten klokkeslett."""
+    tidspunkt = frist_tidspunkt(frist)
+    if tidspunkt is None:
+        return "Ikke oppgitt"
+    if len(frist) == 10:
+        return norsk_dato(tidspunkt.date())
+    return f"{norsk_dato(tidspunkt.date())}, kl. {tidspunkt:%H:%M}"

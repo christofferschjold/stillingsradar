@@ -12,10 +12,11 @@ from datetime import date
 
 from bs4 import BeautifulSoup
 
-from scraper.datoer import MANEDER, finn_frist_i_tekst
+from scraper.datoer import finn_frist_i_tekst
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.tekst import normaliser
+from scraper.tolking import finn_oppstart
 
 KILDE = "NNU CBS"
 API = "https://nnu-cbs.dk/wp-json/wp/v2"
@@ -30,18 +31,9 @@ KJENTE_STEDER = [
     "København", "Copenhagen", "Stockholm", "London",
 ]
 
-_MANED = "|".join(sorted(MANEDER, key=len, reverse=True))
 # «Sted: Oslo/Stavanger» på en egen linje
 _STED_LINJE = re.compile(r"^\s*(?:sted|arbeidssted|lokasjon|location|kontor)\s*:\s*(.{2,60}?)\s*$",
                          re.IGNORECASE | re.MULTILINE)
-# «Oppstart er januar 2027», «Oppstart: 4. januar 2027», «oppstart 01.01.2027»
-_OPPSTART = re.compile(
-    rf"(?<!\w)oppstart\w*\s*(?:er|blir|i|:)?\s*:?\s*"
-    rf"((?:\d{{1,2}}\.\s*)?(?:{_MANED})\w*\s+\d{{4}}|\d{{1,2}}\.\d{{1,2}}\.\d{{2,4}})",
-    re.IGNORECASE,
-)
-# «Summer Internship 2027» / «Vinter 2027» i tittelen
-_SESONG = re.compile(r"(?<!\w)(sommer|summer|vinter|winter)\D{0,30}?(20\d\d)", re.IGNORECASE)
 # Ord som markerer at selskapsnavnet er slutt i tittelen
 _TYPEORD = re.compile(r"\s(?:summer|sommer\w*|winter|vinter\w*|intern\w*|trainee\w*|"
                       r"praktikant\w*|student\w*|graduate\w*)(?!\w)", re.IGNORECASE)
@@ -144,14 +136,3 @@ def finn_sted(tekst: str) -> tuple[str | None, bool]:
         return m[1], True
     funnet = [s for s in KJENTE_STEDER if re.search(rf"(?<!\w){s}(?!\w)", tekst)]
     return (", ".join(funnet) or None), False
-
-
-def finn_oppstart(tittel: str, tekst: str) -> str | None:
-    """«Oppstart er januar 2027» i teksten, ellers sesong og år fra tittelen."""
-    if m := _OPPSTART.search(tekst):
-        verdi = m[1].strip()
-        return verdi[0].upper() + verdi[1:]
-    if m := _SESONG.search(tittel):
-        sesong = "Sommeren" if m[1].lower() in ("sommer", "summer") else "Vinteren"
-        return f"{sesong} {m[2]}"
-    return None

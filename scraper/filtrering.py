@@ -38,6 +38,7 @@ class Regler:
     sjekk_tekst: Ordliste
     internship_typer: Ordliste    # avledet fra stillingstype
     korttid_typer: Ordliste       # avledet fra stillingstype
+    mine_trinn: set[int]
     siste_sluttdato: date
     type_bonus: list[tuple[int, Ordliste]]
     vekt: list[tuple[int, Ordliste]]   # sortert med høyest vekt først
@@ -79,6 +80,7 @@ def last_regler(sti: Path = STANDARD_STI) -> Regler:
         sjekk_tekst=Ordliste(c["sjekk_krav"]["tekst"]),
         internship_typer=Ordliste(internship),
         korttid_typer=Ordliste(korttid),
+        mine_trinn={int(t) for t in c["mine_trinn"]},
         siste_sluttdato=sluttdato,
         type_bonus=[(int(v), Ordliste(o)) for v, o in rel["type_bonus"].items()],
         vekt=sorted(((int(v), Ordliste(o)) for v, o in rel["vekt"].items()),
@@ -87,10 +89,33 @@ def last_regler(sti: Path = STANDARD_STI) -> Regler:
 
 
 def forfilter_tittel(tittel: str, regler: Regler) -> str | None:
-    """Rask sjekk før vi henter annonsesiden: grunnen hvis tittelen utelukker annonsen."""
+    """Grunnen hvis tittelen utelukker annonsen, ellers None."""
     if ord_ := regler.utelukk_tittel.forste_treff(normaliser(tittel)):
         return f"Tittel: «{ord_}»"
     return None
+
+
+def forfilter(a: Annonse, regler: Regler) -> str | None:
+    """Rask sjekk FØR vi henter annonsesiden: tittel, og sted hvis det er kjent fra lista.
+
+    Returnerer grunnen hvis annonsen kan forkastes allerede nå, ellers None.
+    """
+    if grunn := forfilter_tittel(a.tittel, regler):
+        return grunn
+    utfall, grunn = _vurder_sted(a.sted, regler)
+    return grunn if utfall == "ut" else None
+
+
+def _vurder_sted(sted_raa: str | None, r: Regler) -> tuple[str, str | None]:
+    """Stedsregelen. Returnerer ("ok", None), ("sjekk", grunn) eller ("ut", grunn)."""
+    sted = normaliser(sted_raa)
+    if not sted:
+        return "sjekk", "Sted ikke oppgitt"
+    if r.sted_oslo.forste_treff(sted):
+        return "ok", None
+    if r.sted_usikker.forste_treff(sted):
+        return "sjekk", f"Usikkert sted: {sted_raa}"
+    return "ut", f"Ikke Oslo: {sted_raa}"
 
 
 def vurder(a: Annonse, r: Regler) -> Vurdering:
@@ -98,20 +123,16 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     tittel = normaliser(a.tittel)
     typefelt = normaliser(a.stillingstype)
     tekst = normaliser(a.tekst)
-    sted = normaliser(a.sted)
     alt = f"{tittel} {typefelt} {tekst}"
     # Start med det kilden selv har merket som usikkert (list() lager en kopi).
     sjekk: list[str] = list(a.kildemerknader)
 
     # 1. Sted – bare stedsfeltet.
-    if not sted:
-        sjekk.append("Sted ikke oppgitt")
-    elif r.sted_oslo.forste_treff(sted):
-        pass
-    elif r.sted_usikker.forste_treff(sted):
-        sjekk.append(f"Usikkert sted: {a.sted}")
-    else:
-        return Vurdering(False, f"Ikke Oslo: {a.sted}")
+    utfall, grunn = _vurder_sted(a.sted, r)
+    if utfall == "ut":
+        return Vurdering(False, grunn)
+    if utfall == "sjekk":
+        sjekk.append(grunn)
 
     # 2. Utelukk på tittel.
     if grunn := forfilter_tittel(a.tittel, r):
@@ -128,6 +149,10 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     # 5. Sjekk krav.
     sjekk += [f"Tittel: «{o}»" for o in r.sjekk_tittel.treff(tittel)]
     sjekk += [f"Tekst: «{o}»" for o in r.sjekk_tekst.treff(tekst)]
+
+    # 5b. Studieår: oppgir annonsen trinn, men ingen av mine? (& er snittet av to mengder)
+    if a.trinn and not (r.mine_trinn & set(a.trinn)):
+        sjekk.append(f"Bare for trinn {trinn_tekst(a.trinn)}")
 
     # 6. Arbeidsperiode.
     if grunn := _sjekk_arbeidsperiode(a, f"{tittel} {typefelt}", alt, r):
@@ -169,6 +194,16 @@ def _regn_relevans(tekst: str, tittel_og_type: str, r: Regler) -> tuple[int, str
         if liste.forste_treff(tittel_og_type):
             poeng += bonus
     return poeng, omrade
+
+
+def trinn_tekst(trinn: list[int]) -> str:
+    """[5] -> «5», [4, 5] -> «4–5», [3, 5] -> «3 og 5»."""
+    trinn = sorted(trinn)
+    if len(trinn) == 1:
+        return str(trinn[0])
+    if trinn == list(range(trinn[0], trinn[-1] + 1)):
+        return f"{trinn[0]}–{trinn[-1]}"
+    return ", ".join(map(str, trinn[:-1])) + f" og {trinn[-1]}"
 
 
 def anvend(a: Annonse, v: Vurdering) -> None:

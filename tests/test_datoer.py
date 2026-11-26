@@ -3,7 +3,7 @@
 from datetime import date, datetime
 
 from scraper.datoer import (OSLO, Frist, er_utlopt, finn_datoer, finn_frist_i_tekst,
-                            frist_tidspunkt, norsk_dato, parse_frist)
+                            frist_tidspunkt, norsk_dato, parse_frist, vis_frist)
 
 
 # --- parse_frist: fristfelt slik kildene skriver dem ---
@@ -111,3 +111,9 @@ def test_er_utlopt():
 
 def test_norsk_dato():
     assert norsk_dato(date(2027, 6, 30)) == "30. juni 2027"
+
+
+def test_vis_frist():
+    assert vis_frist("2026-12-21T12:00:00+01:00") == "21. desember 2026, kl. 12:00"
+    assert vis_frist("2026-12-21") == "21. desember 2026"
+    assert vis_frist(None) == "Ikke oppgitt"
