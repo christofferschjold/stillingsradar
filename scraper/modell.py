@@ -1,0 +1,45 @@
+"""Datamodellen: én stillingsannonse.
+
+Alle kildene (scraper/sources/) returnerer en liste med Annonse-objekter,
+slik at resten av programmet ikke trenger å vite hvor annonsen kom fra.
+"""
+
+from dataclasses import dataclass, field
+
+# Feltene som skrives til docs/jobs.json, i fast rekkefølge (se CLAUDE.md).
+DATAMODELL_FELT = (
+    "id", "tittel", "selskap", "stillingstype", "omrade", "sted", "oppstart",
+    "frist", "lopende_frist", "kilde", "url", "forst_sett", "sjekk_krav", "relevans",
+)
+
+
+# @dataclass lager __init__ automatisk ut fra feltene under.
+# Felt uten standardverdi (tittel, kilde, url) må alltid oppgis.
+@dataclass
+class Annonse:
+    tittel: str
+    kilde: str                       # f.eks. «Internship Norge»
+    url: str                         # lenke til den originale annonsen
+    selskap: str | None = None
+    stillingstype: str | None = None # f.eks. «Sommerinternship» (slik kilden skriver det)
+    omrade: str | None = None        # utledes fra relevansgruppen i filtrering.py
+    sted: str | None = None
+    oppstart: str | None = None      # fritekst, f.eks. «Juni 2027»
+    # Frist i ISO 8601: «2026-12-21» (bare dato) eller «2026-12-21T12:00:00+01:00».
+    # Bare dato betyr at klokkeslett ikke er oppgitt (regnes som kl. 23:59).
+    frist: str | None = None
+    lopende_frist: bool = False
+    forst_sett: str | None = None    # når vi så annonsen første gang (ISO 8601)
+    sjekk_krav: bool = False
+    relevans: int = 0
+    id: str = ""                     # settes ved dedup (fase 6)
+
+    # --- Interne felt: brukes underveis, men skrives ikke til jobs.json ---
+    tekst: str = ""                  # hele annonseteksten, brukes til filtrering
+    # Hvorfor annonsen fikk «Sjekk krav» (til filterloggen).
+    # default_factory gir hver annonse sin egen liste (ikke én felles).
+    sjekk_krav_grunner: list[str] = field(default_factory=list)
+
+    def til_dict(self) -> dict:
+        """Gjør annonsen om til en ordbok med bare de offentlige feltene."""
+        return {navn: getattr(self, navn) for navn in DATAMODELL_FELT}

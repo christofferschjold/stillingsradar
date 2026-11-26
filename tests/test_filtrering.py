@@ -1,0 +1,213 @@
+"""Tester for scraper/filtrering.py, med den ekte config/filters.yaml."""
+
+import pytest
+
+from scraper.filtrering import anvend, forfilter_tittel, last_regler, vurder
+from scraper.modell import Annonse
+
+
+# Et «fixture» lager noe testene kan dele. scope="module": filters.yaml leses én gang.
+@pytest.fixture(scope="module")
+def regler():
+    return last_regler()
+
+
+def lag(tittel, sted="Oslo", **felt) -> Annonse:
+    """Lager en testannonse med fornuftige standardverdier."""
+    return Annonse(tittel=tittel, kilde="Test", url="https://example.com", sted=sted, **felt)
+
+
+# --- Med, med riktig relevans og område ---
+
+def test_sommerinternship_finans(regler):
+    a = lag("Summer Internship – Finance", stillingstype="Sommerinternship",
+            tekst="Du får jobbe med valuation og M&A.")
+    v = vurder(a, regler)
+    assert v.med
+    assert v.sjekk_krav_grunner == []
+    # finance + valuation + m&a = 3 × 3, pluss type_bonus 2
+    assert v.relevans == 11
+    assert v.omrade == "Finans, revisjon og rådgivning"
+
+
+def test_winternship_i_typefeltet(regler):
+    v = vurder(lag("Analyst", stillingstype="Winternship"), regler)
+    assert v.med
+    assert v.relevans == 3 + 2       # analyst + type_bonus
+
+
+def test_praksis_far_type_bonus(regler):
+    v = vurder(lag("Praksis i regnskap"), regler)
+    assert v.med
+    assert v.relevans == 3 + 2       # regnskap* + type_bonus
+
+
+def test_enklere_stilling(regler):
+    v = vurder(lag("Sommerjobb i kundeservice"), regler)
+    assert v.med
+    assert v.omrade == "Enklere stillinger"
+
+
+def test_ingen_relevansord_gir_intet_omrade(regler):
+    v = vurder(lag("Sommerjobb"), regler)
+    assert v.med and v.relevans == 0 and v.omrade is None
+
+
+# --- Sted ---
+
+def test_ikke_oslo(regler):
+    v = vurder(lag("Sommerjobb", sted="Bergen"), regler)
+    assert not v.med
+    assert v.grunn == "Ikke Oslo: Bergen"
+
+
+def test_mangler_sted(regler):
+    v = vurder(lag("Sommerjobb", sted=None), regler)
+    assert v.med
+    assert "Sted ikke oppgitt" in v.sjekk_krav_grunner
+
+
+def test_usikkert_sted(regler):
+    v = vurder(lag("Sommerjobb", sted="Hele Norge"), regler)
+    assert v.med
+    assert v.sjekk_krav_grunner == ["Usikkert sted: Hele Norge"]
+
+
+def test_oslo_og_hybrid_er_oslo(regler):
+    v = vurder(lag("Sommerjobb", sted="Oslo, hybrid"), regler)
+    assert v.med and v.sjekk_krav_grunner == []
+
+
+@pytest.mark.parametrize("sted", ["Skøyen", "Nydalen", "Bjørvika", "Aker Brygge",
+                                  "Majorstuen", "Helsfyr", "Økern", "Vika", "Sentrum"])
+def test_oslo_bydeler_er_oslo(regler, sted):
+    # parametrize kjører den samme testen én gang per sted i lista.
+    v = vurder(lag("Sommerjobb", sted=sted), regler)
+    assert v.med and v.sjekk_krav_grunner == []
+
+
+def test_lysaker_brygge_er_oslo_men_lysaker_er_usikker(regler):
+    assert vurder(lag("Sommerjobb", sted="Lysaker Brygge"), regler).sjekk_krav_grunner == []
+    assert vurder(lag("Sommerjobb", sted="Lysaker"), regler).sjekk_krav_grunner == ["Usikkert sted: Lysaker"]
+
+
+@pytest.mark.parametrize("sted", ["Fornebu", "Bærum", "Sandvika", "Lillestrøm", "Asker"])
+def test_naer_oslo_gir_sjekk_krav(regler, sted):
+    v = vurder(lag("Sommerjobb", sted=sted), regler)
+    assert v.med and v.sjekk_krav_grunner == [f"Usikkert sted: {sted}"]
+
+
+def test_sted_sjekkes_ikke_i_teksten(regler):
+    v = vurder(lag("Sommerjobb", tekst="Vi har kontorer i Bergen og jobber hybrid."), regler)
+    assert v.med and v.sjekk_krav_grunner == []
+
+
+# --- Utelukk ---
+
+def test_utelukk_tittel_markedsforing(regler):
+    v = vurder(lag("Markedsføringsassistent – sommerjobb"), regler)
+    assert not v.med and v.grunn == "Tittel: «markedsfør*»"
+
+
+def test_utelukk_tittel_wildcard(regler):
+    v = vurder(lag("Sivilingeniør sommerjobb"), regler)
+    assert not v.med and v.grunn == "Tittel: «*ingeniør»"
+
+
+def test_utelukk_tekst(regler):
+    v = vurder(lag("Sommerjobb", tekst="Vi har krav om mastergrad."), regler)
+    assert not v.med and v.grunn == "Tekst: «krav om mastergrad»"
+
+
+def test_utelukk_tekst_typografisk_apostrof(regler):
+    v = vurder(lag("Summer Internship", tekst="A master’s degree is required."), regler)
+    assert not v.med and v.grunn == "Tekst: «master's degree is required»"
+
+
+def test_ingen_stillingstype(regler):
+    v = vurder(lag("Butikkmedarbeider"), regler)
+    assert not v.med and v.grunn == "Ingen aktuell stillingstype"
+
+
+def test_forfilter_tittel(regler):
+    assert forfilter_tittel("Senior Controller", regler) == "Tittel: «senior»"
+    assert forfilter_tittel("Sommerjobb", regler) is None
+
+
+# --- Sjekk krav ---
+
+def test_trainee_og_graduate_gir_sjekk_krav(regler):
+    v = vurder(lag("Graduate Trainee – summer internship"), regler)
+    assert v.med
+    assert "Tittel: «trainee»" in v.sjekk_krav_grunner
+    assert "Tittel: «graduate»" in v.sjekk_krav_grunner
+
+
+def test_sjekk_krav_i_teksten(regler):
+    v = vurder(lag("Sommerjobb", tekst="Du må ha førerkort klasse B."), regler)
+    assert v.med
+    assert "Tekst: «førerkort klasse b»" in v.sjekk_krav_grunner
+
+
+# --- Arbeidsperiode ---
+
+def test_vikar_med_lang_periode(regler):
+    a = lag("Vikar i kundeservice", frist="2026-12-10",
+            tekst="Søknadsfrist 10.12.2026. Vikariatet varer fra 2. januar til 30. juni 2027.")
+    v = vurder(a, regler)
+    assert v.med
+    assert "Arbeidsperiode til 30. juni 2027 (etter 28. februar 2027)" in v.sjekk_krav_grunner
+
+
+def test_vikar_med_kort_periode(regler):
+    a = lag("Vikar i kundeservice", frist="2026-12-10",
+            tekst="Søknadsfrist 10.12.2026. Periode: 4. januar – 26. februar 2027.")
+    assert vurder(a, regler).sjekk_krav_grunner == []
+
+
+def test_vikar_uten_dato(regler):
+    v = vurder(lag("Vikar i kundeservice", tekst="Vi trenger en vikar."), regler)
+    assert "Arbeidsperiode ikke oppgitt" in v.sjekk_krav_grunner
+
+
+def test_frist_telles_ikke_som_arbeidsperiode(regler):
+    a = lag("Vikar i kundeservice", frist="2026-12-10", tekst="Søknadsfrist 10.12.2026.")
+    assert "Arbeidsperiode ikke oppgitt" in vurder(a, regler).sjekk_krav_grunner
+
+
+def test_sommerjobb_slipper_arbeidsperiode(regler):
+    v = vurder(lag("Sommerjobb 2027", tekst="Midlertidig stilling i juni og juli 2027."), regler)
+    assert v.med and v.sjekk_krav_grunner == []
+
+
+def test_internship_biter_leses_fra_filters_yaml(regler):
+    internship = {o for o, _ in regler.internship_typer.monstre}
+    korttid = {o for o, _ in regler.korttid_typer.monstre}
+    assert {"winternship", "praksis", "sommerjobb", "internship"} <= internship
+    assert {"vikar", "midlertidig", "studentjobb", "seasonal"} <= korttid
+    assert not internship & korttid           # ingen type er i begge
+
+
+def test_internship_biter_kan_endres_i_yaml(tmp_path):
+    # Lag en kopi av filters.yaml der «sommer» er fjernet fra internship_biter.
+    import yaml
+    from scraper.filtrering import STANDARD_STI
+    c = yaml.safe_load(STANDARD_STI.read_text(encoding="utf-8"))
+    c["arbeidsperiode"]["internship_biter"].remove("sommer")
+    kopi = tmp_path / "filters.yaml"
+    kopi.write_text(yaml.safe_dump(c, allow_unicode=True), encoding="utf-8")
+
+    r = last_regler(kopi)
+    # Nå er «sommerjobb» en korttidstype, så en sommerjobb uten datoer får «Sjekk krav».
+    v = vurder(lag("Sommerjobb"), r)
+    assert "Arbeidsperiode ikke oppgitt" in v.sjekk_krav_grunner
+
+
+# --- anvend ---
+
+def test_anvend_skriver_til_annonsen(regler):
+    a = lag("Graduate Trainee – summer internship")
+    anvend(a, vurder(a, regler))
+    assert a.sjekk_krav is True
+    assert a.relevans == 2
+    assert "sjekk_krav_grunner" not in a.til_dict()   # internt felt, ikke i jobs.json

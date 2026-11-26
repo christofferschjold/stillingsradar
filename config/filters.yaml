@@ -23,9 +23,13 @@
 # i «er en fordel» eller i selskapsbeskrivelser, hører hjemme i sjekk_krav.
 
 sted:
-  oslo: [oslo]
+  # Oslo og bydeler/områder i Oslo. Sjekkes før «usikker», så «Lysaker brygge» regnes som Oslo.
+  oslo: [oslo, skøyen, nydalen, bjørvika, "aker brygge", majorstuen, helsfyr, økern,
+         "lysaker brygge", vika, sentrum]
   usikker: [norge, "hele norge", "flere byer", "flere steder", "multiple cities",
-            "multiple locations", remote, hybrid]
+            "multiple locations", remote, hybrid,
+            # Nær Oslo, men utenfor kommunen
+            fornebu, lysaker, bærum, sandvika, lillestrøm, asker]
 
 utelukk_tittel:
   # Markedsføring (utelukket bransje)
@@ -248,6 +252,11 @@ sjekk_krav:
 arbeidsperiode:
   # Vikariater og midlertidige stillinger som varer lenger enn dette, får «Sjekk krav».
   siste_sluttdato: 2027-02-28
+  # Ord i stillingstype-lista som INNEHOLDER en av disse bitene, regnes som internship
+  # eller sommer-/vinterstilling og slipper regelen over («intern» dekker f.eks.
+  # internship, sommerintern og summer intern). Dette er bokstavbiter, ikke hele ord.
+  # Regelen slår inn bare når en slik type står i tittelen eller typefeltet.
+  internship_biter: [intern, sommer, vinter, jule, summer, winter, praksis, praktikant]
 
 relevans:
   # Bonus for stillingstypene jeg helst vil ha
