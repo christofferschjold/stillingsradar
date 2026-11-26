@@ -12,6 +12,7 @@
 #   5b. mine_trinn:     annonsen oppgir trinn, men ingen av mine -> «Sjekk krav».
 #   6. arbeidsperiode: vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship):
 #                       sluttdato etter siste_sluttdato -> ut. Ingen dato -> «Sjekk krav».
+#                       Tittel med et ord i bare_sjekk_krav -> «Sjekk krav» i stedet for ut.
 #   7. relevans:        summen av vektene = relevansscore (brukes ved lik frist).
 #                       type_bonus sjekkes mot tittel og typefelt.
 #                       Gruppen med høyest vekt som gir treff, blir annonsens «Område».
@@ -64,7 +65,7 @@ utelukk_tittel:
   - programmerer
   - developer
   - "data scientist"
-  - jurist
+  - "*jurist"
   - advokat
   - lawyer
   - attorney
@@ -78,6 +79,24 @@ utelukk_tittel:
   - rørlegger
   - lektor
   - adjunkt
+  # Helse- og fagstillinger som krever utdanning eller autorisasjon
+  # (ikke lærervikar, assistent eller renhold)
+  - jordmor
+  - sykepleier*
+  - vernepleie*
+  - barnehagelærer*
+  - "pedagogisk leder"
+  - ergoterapeut*
+  - fysioterapeut*
+  - bioingeniør*
+  - "*helsesekretær*"
+  - fastlege*
+  - tannlege*
+  - "*psykiater*"
+  - psykolog*
+  - sosionom*
+  - sosialkonsulent*
+  - "*prest"
 
 utelukk_tekst:
   - "krav om mastergrad"
@@ -266,6 +285,9 @@ arbeidsperiode:
   # internship, sommerintern og summer intern). Dette er bokstavbiter, ikke hele ord.
   # Regelen slår inn bare når en slik type står i tittelen eller typefeltet.
   internship_biter: [intern, sommer, vinter, jule, summer, winter, praksis, praktikant]
+  # Stillinger der jeg selv kan velge når jeg jobber. Treffer tittelen et av disse,
+  # gir en for lang periode «Sjekk krav» i stedet for utelukkelse.
+  bare_sjekk_krav: [tilkallingsvikar*, ringevikar*]
 
 relevans:
   # Bonus for stillingstypene jeg helst vil ha

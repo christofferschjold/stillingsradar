@@ -142,6 +142,41 @@ def test_utelukk_tekst_typografisk_apostrof(regler):
     assert not v.med and v.grunn == "Tekst: «master's degree is required»"
 
 
+@pytest.mark.parametrize("tittel, ord_", [
+    ("Jordmor Barselavdeling Oslo - Sommervikariat", "jordmor"),
+    ("Sykepleierstudenter ønskes som tilkallingsvikarer", "sykepleier*"),
+    ("Er du 3. års barnevern-, vernepleie- eller sosionomstudent?", "vernepleie*"),
+    ("Barnehagelærer- Vikariat", "barnehagelærer*"),
+    ("Pedagogisk leder - 60% vikariat", "pedagogisk leder"),
+    ("Ergoterapeut 1 Vikariat", "ergoterapeut*"),
+    ("Fysioterapeut 1- Vikariater", "fysioterapeut*"),
+    ("Bioingeniører til spennende vikaroppdrag", "bioingeniør*"),
+    ("Tannhelsesekretær Vikariat", "*helsesekretær*"),
+    ("Fastlegevikariater i Innlandet", "fastlege*"),
+    ("Tannlegevikar", "tannlege*"),
+    ("Barne- og ungdomspsykiater søkes til vikariater", "*psykiater*"),
+    ("Psykologspesialist vikariat", "psykolog*"),
+    ("2 sosionomvikariater", "sosionom*"),
+    ("Sosialkonsulent - vikariat", "sosialkonsulent*"),
+    ("Vikariat som helserettsjurist", "*jurist"),
+    ("Vikar for sokneprest", "*prest"),
+])
+def test_helse_og_fagstillinger_utelukkes(regler, tittel, ord_):
+    assert forfilter_tittel(tittel, regler) == f"Tittel: «{ord_}»"
+
+
+@pytest.mark.parametrize("tittel", [
+    "Lærervikariat - Lindeberg skole",
+    "Vikariat. Stilling som assistent i Holmenkollen",
+    "Renholdsmedarbeider (tilkallingsvikar) søkes til Oslo",
+    "Vikariat som pedagogisk medhjelper",
+    "Miljøarbeider/skoleassistent - vikariat",
+    "Tilkallingsvikar til Realfag",
+])
+def test_lærervikar_assistent_og_renhold_utelukkes_ikke(regler, tittel):
+    assert forfilter_tittel(tittel, regler) is None
+
+
 def test_ingen_stillingstype(regler):
     v = vurder(lag("Butikkmedarbeider"), regler)
     assert not v.med and v.grunn == "Ingen aktuell stillingstype"
@@ -189,6 +224,18 @@ def test_vikar_med_lang_periode_utelukkes(regler):
     v = vurder(a, regler)
     assert not v.med
     assert v.grunn == "Arbeidsperiode til 30. juni 2027 (etter 28. februar 2027)"
+
+
+@pytest.mark.parametrize("tittel, ord_", [
+    ("Tilkallingsvikarer Linderud skole", "tilkallingsvikar"),
+    ("Ringevikar skole og AKS", "ringevikar"),
+])
+def test_tilkallingsvikar_lang_periode_gir_bare_sjekk_krav(regler, tittel, ord_):
+    a = lag(tittel, tekst="Vikar fra 4. januar til 31. juli 2027.")
+    v = vurder(a, regler)
+    assert v.med
+    assert (f"Arbeidsperiode til 31. juli 2027 (etter 28. februar 2027), men «{ord_}»"
+            in v.sjekk_krav_grunner)
 
 
 def test_vikar_med_kort_periode(regler):

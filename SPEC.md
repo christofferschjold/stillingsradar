@@ -31,6 +31,7 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
 - Annonsen er bare åpen for studenter på et bestemt studieår.
 - Graduate-, nyutdannet- og traineestillinger (ofte med fast oppstart etter endt utdanning). De utelukkes ikke, men merkes, slik config/filters.yaml gjør.
 - Vikariater og midlertidige stillinger (ikke sommer- eller vinterinternship) der ingen dato for arbeidsperioden er oppgitt.
+- Tilkallings- og ringevikarer med arbeidsperiode etter februar 2027. De utelukkes ikke, fordi jeg selv kan velge når jeg jobber.
 - Stedet er usikkert eller mangler.
 
 ## Kilder

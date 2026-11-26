@@ -41,6 +41,7 @@ class Regler:
     korttid_typer: Ordliste       # avledet fra stillingstype
     mine_trinn: set[int]
     siste_sluttdato: date
+    periode_bare_sjekk: Ordliste  # f.eks. tilkallingsvikar: lang periode -> bare «Sjekk krav»
     type_bonus: list[tuple[int, Ordliste]]
     vekt: list[tuple[int, Ordliste]]   # sortert med høyest vekt først
 
@@ -85,6 +86,7 @@ def last_regler(sti: Path = STANDARD_STI) -> Regler:
         korttid_typer=Ordliste(korttid),
         mine_trinn={int(t) for t in c["mine_trinn"]},
         siste_sluttdato=sluttdato,
+        periode_bare_sjekk=Ordliste(c["arbeidsperiode"].get("bare_sjekk_krav")),
         type_bonus=[(int(v), Ordliste(o)) for v, o in rel["type_bonus"].items()],
         vekt=sorted(((int(v), Ordliste(o)) for v, o in rel["vekt"].items()),
                     key=lambda par: par[0], reverse=True),
@@ -189,7 +191,11 @@ def _sjekk_arbeidsperiode(a: Annonse, tittel_og_type: str, alt: str,
         return "sjekk", "Arbeidsperiode ikke oppgitt"
     siste = max(datoer)
     if siste > r.siste_sluttdato:
-        return "ut", f"Arbeidsperiode til {norsk_dato(siste)} (etter {norsk_dato(r.siste_sluttdato)})"
+        grunn = f"Arbeidsperiode til {norsk_dato(siste)} (etter {norsk_dato(r.siste_sluttdato)})"
+        # Tilkallingsvikar o.l.: jeg velger selv når jeg jobber -> bare «Sjekk krav».
+        if ord_ := r.periode_bare_sjekk.forste_treff(tittel_og_type):
+            return "sjekk", f"{grunn}, men «{ord_.rstrip('*')}»"
+        return "ut", grunn
     return "ok", None
 
 
