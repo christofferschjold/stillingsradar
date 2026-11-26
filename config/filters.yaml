@@ -1,0 +1,274 @@
+# filters.yaml – nøkkelordregler for Stillingsradar (Oslo)
+#
+# Rekkefølge for hver annonse:
+#   1. sted:            sjekkes BARE mot stedsfeltet (ikke annonseteksten).
+#                       Ikke Oslo -> ut. Usikkert sted -> med, men «Sjekk krav».
+#                       Mangler sted -> med, men «Sjekk krav».
+#   2. utelukk_tittel:  treff i stillingstittelen -> ut.
+#   3. utelukk_tekst:   treff i hele annonseteksten -> ut.
+#   4. stillingstype:   minst ett treff i tittel eller tekst, ellers ut.
+#   5. sjekk_krav:      treff -> med, men merket «Sjekk krav».
+#   6. arbeidsperiode:  vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship)
+#                       med sluttdato etter siste_sluttdato, eller uten dato -> «Sjekk krav».
+#   7. relevans:        summen av vektene = relevansscore (brukes ved lik frist).
+#                       type_bonus sjekkes mot tittel og typefelt.
+#                       Gruppen med høyest vekt som gir treff, blir annonsens «Område».
+#
+# Matching: hele ord eller fraser, uavhengig av store og små bokstaver.
+# Før matching normaliseres teksten: typografiske apostrofer (’ ‘) blir til ',
+# og «m&a» matches som en egen frase.
+# * betyr «hva som helst her»: «markedsfør*» treffer «markedsføringsassistent»,
+# «*ingeniør» treffer «sivilingeniør».
+# Tommelfingerregel: utelukk_tekst har bare entydige krav. Ord som også kan stå
+# i «er en fordel» eller i selskapsbeskrivelser, hører hjemme i sjekk_krav.
+
+sted:
+  oslo: [oslo]
+  usikker: [norge, "hele norge", "flere byer", "flere steder", "multiple cities",
+            "multiple locations", remote, hybrid]
+
+utelukk_tittel:
+  # Markedsføring (utelukket bransje)
+  - markedsfør*
+  - markedskoordinator
+  - markedsansvarlig
+  - some
+  - "sosiale medier"
+  - innholdsprodusent
+  - seo
+  - sem
+  - influencer
+  - copywriter
+  - marketing
+  - "social media"
+  - "content creator"
+  - "content marketing"
+  # Nivå og fagkrav jeg ikke oppfyller
+  - senior
+  - erfaren
+  - experienced
+  - direktør
+  - director
+  - "head of"
+  - principal
+  - partner
+  - "*ingeniør"
+  - engineer
+  - utvikler
+  - systemutvikler
+  - programmerer
+  - developer
+  - "data scientist"
+  - jurist
+  - advokat
+  - lawyer
+  - attorney
+  - sykepleier
+  - nurse
+  - lege
+  - physician
+  - helsefagarbeider
+  - elektriker
+  - tømrer
+  - rørlegger
+  - lektor
+  - adjunkt
+
+utelukk_tekst:
+  - "krav om mastergrad"
+  - "mastergrad er et krav"
+  - "minimum 2 års erfaring"
+  - "minimum 3 års erfaring"
+  - "minst 2 års erfaring"
+  - "minst 3 års erfaring"
+  - "minst 5 års erfaring"
+  - advokatbevilling
+  - "førerkort klasse c"
+  - "førerkort klasse ce"
+  - "førerkort klasse d"
+  - "master's degree required"
+  - "master's degree is required"
+  - "minimum 2 years"
+  - "minimum 3 years"
+  - "at least 2 years"
+  - "at least 3 years"
+  - "2+ years"
+  - "3+ years"
+  - "5+ years"
+  - "cfa charterholder"
+  - "security clearance required"
+
+stillingstype:
+  - sommerinternship
+  - sommerintern
+  - sommerjobb
+  - sommerstudent
+  - sommervikar
+  - vinterinternship
+  - winternship
+  - juleinternship
+  - internship
+  - praktikant
+  - praksisplass
+  - praksis
+  - studentstilling
+  - studentjobb
+  - studentassistent
+  - "deltid student"
+  - midlertidig
+  - vikariat
+  - vikar
+  - tilkallingsvikar
+  - sesongjobb
+  - ekstrahjelp
+  - "summer intern"
+  - "summer internship"
+  - "winter internship"
+  - intern
+  - "student job"
+  - "student assistant"
+  - "summer job"
+  - temporary
+  - seasonal
+
+sjekk_krav:
+  # Sjekkes bare mot tittelen (for vanlige i annonsetekster)
+  tittel:
+    - trainee
+    - traineeprogram
+    - nyutdannet
+    - graduate
+    - leder
+    - sjef
+    - teamleder
+    - koordinator
+    - ansvarlig
+    - manager
+    - lead
+    - coordinator
+    - kommunikasjon
+    - communications
+    - pr
+    - salg
+    - telefonsalg
+    - sales
+  # Sjekkes mot hele annonsen
+  tekst:
+    # Utdanning og nivå
+    - master
+    - masterstudent
+    - masterstudier
+    - masterløp
+    - "fullført master"
+    - "fullført mastergrad"
+    - "siste studieår"
+    - avgangsstudent
+    - "fullført bachelor"
+    - bachelorgrad
+    - siviløkonom
+    - siviløkonomstudent
+    - sivilingeniør
+    - nhh
+    - karakterkrav
+    - "gode karakterer"
+    - karakterutskrift
+    - "oppstart høsten 2027"
+    - "master's"
+    - msc
+    - "final year"
+    - "final-year student"
+    - "new graduate"
+    - "bachelor's degree"
+    - "completed master's degree"
+    - gpa
+    - transcript
+    - "start autumn 2027"
+    # Erfaring og autorisasjoner
+    - "1 års erfaring"
+    - "flere års erfaring"
+    - "lang erfaring"
+    - "1 year of experience"
+    - "several years of experience"
+    - "extensive experience"
+    - "proven track record"
+    - "statsautorisert revisor"
+    - "autorisert regnskapsfører"
+    - cpa
+    - "chartered accountant"
+    # Tekniske krav
+    - python
+    - sql
+    - vba
+    - "power bi"
+    - tableau
+    - sap
+    - visma
+    - erp
+    - programmering
+    - koding
+    - programming
+    - coding
+    # Praktiske krav
+    - førerkort
+    - "førerkort klasse b"
+    - "egen bil"
+    - truckførerbevis
+    - politiattest
+    - sikkerhetsklarering
+    - skiftarbeid
+    - helgearbeid
+    - "driver's license"
+    - "driving licence"
+    - "own car"
+    - forklift
+    - "background check"
+    - "security clearance"
+    - "shift work"
+    - "weekend work"
+    # Språk
+    - svensk
+    - tysk
+    - fransk
+    - spansk
+    - kinesisk
+    - swedish
+    - german
+    - french
+    - spanish
+    - mandarin
+    # Stillingsform
+    - "fast stilling"
+    - "fast ansettelse"
+    - "100 % stilling"
+    - provisjon
+    - "permanent position"
+    - "full-time permanent"
+    - commission
+
+arbeidsperiode:
+  # Vikariater og midlertidige stillinger som varer lenger enn dette, får «Sjekk krav».
+  siste_sluttdato: 2027-02-28
+
+relevans:
+  # Bonus for stillingstypene jeg helst vil ha
+  type_bonus:
+    2: [sommerinternship, sommerintern, vinterinternship, juleinternship,
+        "summer internship", "summer intern", "winter internship"]
+  vekt:
+    3: [finans, finance, "corporate finance", investering*, "investment banking",
+        kapitalforvaltning, "asset management", "private equity", "venture capital",
+        aksjeanalyse, "equity research", verdsettelse, valuation, m&a, transaksjon*,
+        "transaction services", deals, revisjon*, audit, assurance, regnskap*,
+        accounting, controller, økonomi*, analytiker, analyst, "business analyst",
+        "financial analyst", analyse, rådgivning, rådgiver, konsulent, consulting,
+        consultant, strategi, strategy, forretningsutvikling, "business development",
+        forretningsanalyse]
+    2: [energi*, energy, "market analysis", bank, banking, kreditt, credit, risiko,
+        risk, compliance, kyc, aml, hvitvasking, operations, logistikk, logistics,
+        innkjøp, procurement, "supply chain"]
+    1: [lagermedarbeider, lagerarbeider, logistikkmedarbeider, varemottak, warehouse,
+        sjåfør, driver, bud, pakkelevering, delivery, kundeservice, kundesenter,
+        kundebehandler, "customer service", butikkmedarbeider, kontorassistent,
+        administrasjonsmedarbeider, "office assistant", "administrative assistant",
+        dataregistrering, "data entry", eventmedarbeider, festival, "event staff",
+        skoleassistent, "teaching assistant", aks, sfo]

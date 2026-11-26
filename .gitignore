@@ -1,0 +1,17 @@
+# Personlig profil – skal ikke publiseres (repoet er offentlig)
+PROFIL.md
+
+# Python-miljø og hurtigbuffer
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Hemmeligheter
+.env
+
+# Lokal Claude Code-konfigurasjon
+.claude/settings.local.json
+
+# Windows
+Thumbs.db

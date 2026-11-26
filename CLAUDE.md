@@ -1,0 +1,28 @@
+# Stillingsradar
+
+Personlig nettside som samler stillingsannonser i Oslo for meg.
+Full kravspesifikasjon: SPEC.md. Les den før du gjør endringer.
+
+## Teknologi
+- Henting: Python 3.12 i scraper/ (requests + BeautifulSoup; Playwright bare for sider som krever JavaScript)
+- Filtrering: nøkkelordregler i config/filters.yaml (ingen AI-API)
+- Data: docs/jobs.json, skrevet av skriptet
+- Nettside: docs/ (ren HTML, CSS og JavaScript, ingen byggesteg), publisert med GitHub Pages
+- Avhukinger: Supabase (tabellen job_status), innlogging med e-postlenke
+- Tidsstyring: GitHub Actions, .github/workflows/update.yml
+
+## Arbeidsregler
+- Jeg lærer Python: forklar kort hva koden gjør og hvorfor, og skriv kommentarer på norsk.
+- Bygg og test én kilde om gangen. Kjør koden og vis meg resultatet før du går videre.
+- Én scraper per kilde i scraper/sources/. Alle returnerer samme datamodell.
+- Vær høflig mot kildene: tydelig User-Agent, pause mellom forespørsler, maks to kjøringer i døgnet.
+- Supabase: bare den offentlige nøkkelen (anon/publishable) i docs/. Aldri service_role- eller secret-nøkkelen.
+- Ikke endre ordlistene i config/filters.yaml uten å spørre meg først.
+- All tekst på nettsiden på norsk. Datoformat: «21. desember 2026, kl. 12:00».
+- Tidssone: Europe/Oslo overalt.
+- Jeg bruker Windows og PowerShell.
+
+## Datamodell for én annonse
+id, tittel, selskap, stillingstype, omrade, sted, oppstart,
+frist (ISO 8601 eller null), lopende_frist (true/false), kilde, url,
+forst_sett (ISO 8601), sjekk_krav (true/false), relevans (tall)

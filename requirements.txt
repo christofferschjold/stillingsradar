@@ -1,0 +1,11 @@
+# Henting av nettsider
+requests==2.32.3
+# Lesing av HTML (lxml er en rask parser som BeautifulSoup bruker)
+beautifulsoup4==4.12.3
+lxml==5.3.0
+# Lesing av config/filters.yaml
+PyYAML==6.0.2
+# Tidssonedata, så Europe/Oslo virker også på Windows
+tzdata==2024.2
+# Tester
+pytest==8.3.4
