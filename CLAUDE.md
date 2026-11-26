@@ -2,6 +2,7 @@
 
 Personlig nettside som samler stillingsannonser i Oslo for meg.
 Full kravspesifikasjon: SPEC.md. Les den før du gjør endringer.
+Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert og skal aldri committes eller publiseres.
 
 ## Teknologi
 - Henting: Python 3.12 i scraper/ (requests + BeautifulSoup; Playwright bare for sider som krever JavaScript)

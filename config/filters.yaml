@@ -252,8 +252,8 @@ arbeidsperiode:
 relevans:
   # Bonus for stillingstypene jeg helst vil ha
   type_bonus:
-    2: [sommerinternship, sommerintern, vinterinternship, juleinternship,
-        "summer internship", "summer intern", "winter internship"]
+    2: [sommerinternship, sommerintern, vinterinternship, winternship, juleinternship,
+        praksis, "summer internship", "summer intern", "winter internship"]
   vekt:
     3: [finans, finance, "corporate finance", investering*, "investment banking",
         kapitalforvaltning, "asset management", "private equity", "venture capital",
