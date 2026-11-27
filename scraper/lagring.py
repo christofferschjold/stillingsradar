@@ -10,6 +10,7 @@ ROT = Path(__file__).resolve().parent.parent
 JOBS_STI = ROT / "docs" / "jobs.json"
 FILTERLOGG_STI = ROT / "data" / "filterlogg.json"
 CACHE_STI = ROT / "data" / "detaljcache.json"
+FORST_SETT_STI = ROT / "data" / "forst_sett.json"
 
 # Oppføringer i cachen som ikke er brukt på så lenge, slettes.
 CACHE_LEVETID = timedelta(days=14)
@@ -66,6 +67,15 @@ def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path = JOBS_ST
         "sist_oppdatert": tidspunkt.isoformat(timespec="seconds"),
         "annonser": [a.til_dict() for a in annonser],
     })
+
+
+def les_forst_sett(sti: Path = FORST_SETT_STI) -> dict:
+    """{id: {"forst_sett": ISO, "sist_sett": ISO}} – tom hvis fila ikke finnes ennå."""
+    return json.loads(sti.read_text(encoding="utf-8")) if sti.exists() else {}
+
+
+def skriv_forst_sett(historikk: dict, sti: Path = FORST_SETT_STI) -> None:
+    _skriv_json(sti, historikk)
 
 
 def skriv_filterlogg(logg: list[dict], tidspunkt: datetime, sti: Path = FILTERLOGG_STI) -> None:

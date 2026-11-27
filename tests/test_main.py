@@ -48,7 +48,7 @@ def kilde_som_feiler():
 
 def stier(tmp_path):
     return dict(jobs_sti=tmp_path / "jobs.json", logg_sti=tmp_path / "logg.json",
-                cache_sti=tmp_path / "cache.json")
+                cache_sti=tmp_path / "cache.json", forst_sett_sti=tmp_path / "forst_sett.json")
 
 
 def test_hele_lopet(tmp_path):
@@ -73,6 +73,58 @@ def test_hele_lopet(tmp_path):
         "https://d": "Tittel: «senior»",
         "https://e": None,
     }
+
+
+def test_duplikat_paa_tvers_av_kilder(tmp_path):
+    def kilde(navn, url, **felt):
+        a = Annonse("Sommerjobb 2027", navn, url, selskap="Firma AS", sted="Oslo", **felt)
+        return SimpleNamespace(KILDE=navn, hent=lambda k: [a])
+
+    med = kjor([kilde("K1", "https://k1"), kilde("K2", "https://k2", frist="2026-12-20")],
+               NAA, **stier(tmp_path))
+    assert len(med) == 1
+    assert med[0].url == "https://k2"                    # flest utfylte felt (har frist)
+    assert len(med[0].id) == 12
+    assert med[0].forst_sett == "2026-11-27T13:00:00+01:00"
+    logg = json.loads((tmp_path / "logg.json").read_text(encoding="utf-8"))["annonser"]
+    assert {r["url"]: r["grunn"] for r in logg}["https://k1"] == "Duplikat av K2: https://k2"
+
+
+def test_forst_sett_huskes_mellom_kjoringer(tmp_path):
+    from datetime import timedelta
+    kilde, _ = falsk_kilde()
+    forste = {a.url: a.forst_sett for a in kjor([kilde], NAA, **stier(tmp_path))}
+    senere = {a.url: a.forst_sett for a in kjor([kilde], NAA + timedelta(hours=12), **stier(tmp_path))}
+    assert forste == senere == {"https://a": "2026-11-27T13:00:00+01:00",
+                                "https://e": "2026-11-27T13:00:00+01:00"}
+
+
+def test_kilde_som_feiler_beholder_forrige_annonser(tmp_path):
+    from datetime import timedelta
+
+    def kilde(navn, annonser):
+        return SimpleNamespace(KILDE=navn, hent=lambda k: annonser)
+
+    def feiler(navn):
+        def hent(k):
+            raise ConnectionError("nede")
+        return SimpleNamespace(KILDE=navn, hent=hent)
+
+    forste = [
+        Annonse("Summer Internship 2027", "A", "https://a1", selskap="X", sted="Oslo", frist="2026-12-15"),
+        Annonse("Sommerjobb 2027", "A", "https://a2", selskap="Y", sted="Oslo", frist="2026-11-28"),
+    ]
+    b = [Annonse("Sommerjobb i butikk", "B", "https://b1", selskap="Z", sted="Oslo", lopende_frist=True)]
+    kjor([kilde("A", forste), kilde("B", b)], NAA, **stier(tmp_path))
+
+    # To dager senere er A nede. a2 har utløpt (28. nov), a1 skal beholdes.
+    senere = NAA + timedelta(days=2)
+    med = kjor([feiler("A"), kilde("B", b)], senere, **stier(tmp_path))
+    assert sorted(a.url for a in med) == ["https://a1", "https://b1"]
+    a1 = next(a for a in med if a.url == "https://a1")
+    assert a1.forst_sett == "2026-11-27T13:00:00+01:00"     # «først sett» er bevart
+    logg = json.loads((tmp_path / "logg.json").read_text(encoding="utf-8"))["annonser"]
+    assert any(r.get("merknad", "").startswith("Fra forrige kjøring") for r in logg)
 
 
 def test_cache_brukes_neste_gang(tmp_path):

@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/98c65faf-f7e9-4753-9adf-75b8549dd6cd",
+ "neste_url": "/api/v1/feed/94eccae2-3752-4486-aaca-3af81cd6b14d",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -18,12 +18,6 @@
    "selskap": "Grillsjefen As",
    "kommune": "OSLO",
    "sist_endret": "2026-10-21T13:14:26.534042+02:00"
-  },
-  "c0349976-bbfc-41f4-a980-b482f06e5f2d": {
-   "tittel": "Pedagogisk leder 40% vikariat",
-   "selskap": "Norlandia Enga Barnehage",
-   "kommune": "OSLO",
-   "sist_endret": "2026-10-26T11:54:57.826098+01:00"
   },
   "a6901735-cc1c-4830-b994-a251edf17af6": {
    "tittel": "Kjøkkenassistent / Sesongkokk - 100 % midlertidig sesongstilling",
@@ -181,12 +175,6 @@
    "kommune": "OSLO",
    "sist_endret": "2026-11-11T13:04:26.574522+01:00"
   },
-  "716731e7-1239-4779-a068-9f1b88d48619": {
-   "tittel": "Ringevikar skole og AKS",
-   "selskap": "Vestli skole Solstråle, Oslo kommune, Utdanningsetaten",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-11T13:03:05.938781+01:00"
-  },
   "eb3a2171-241b-489f-8cb7-8087a71b1f99": {
    "tittel": "Fysioterapeut 1- Vikariater",
    "selskap": "Helse og mestring - Team rehabilitering, Oslo kommune, Bydel Nordstrand",
@@ -204,12 +192,6 @@
    "selskap": "Ragna Ringdals Dagsenter",
    "kommune": "OSLO",
    "sist_endret": "2026-11-12T12:21:42.767929+01:00"
-  },
-  "51bcc599-c491-4a84-bd5b-bcfd960b0155": {
-   "tittel": "Helsefagarbeider, sykepleierstudenter og vernepleierstudenter søkes til fast helg ",
-   "selskap": "Mestringslag  Tåsen, Oslo kommune, Bydel Nordre Aker",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-12T13:44:55.41023+01:00"
   },
   "ef1715a8-5f88-4efa-a488-8c3521ee0b88": {
    "tittel": "Tilkallingsvikar",
@@ -750,6 +732,12 @@
    "selskap": "Lønnebakken skole, Oslo kommune, Utdanningsetaten",
    "kommune": "OSLO",
    "sist_endret": "2026-11-26T15:24:54.621652+01:00"
+  },
+  "a9047302-6d7a-4e52-8898-4ca38e7c2b81": {
+   "tittel": "HR-student - deltidsjobb Organisasjonsutvikling & Kompetanse",
+   "selskap": "Statnett",
+   "kommune": "OSLO",
+   "sist_endret": "2026-11-27T00:00:16.505078+01:00"
   }
  }
 }

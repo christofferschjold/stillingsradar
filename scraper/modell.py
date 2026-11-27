@@ -51,3 +51,10 @@ class Annonse:
     def til_dict(self) -> dict:
         """Gjør annonsen om til en ordbok med bare de offentlige feltene."""
         return {navn: getattr(self, navn) for navn in DATAMODELL_FELT}
+
+    # @classmethod: kalles på klassen, Annonse.fra_dict(...), og lager en ny annonse.
+    @classmethod
+    def fra_dict(cls, d: dict) -> "Annonse":
+        """Motsatt av til_dict(): lager en annonse fra en rad i docs/jobs.json."""
+        return cls(**{navn: d.get(navn) for navn in DATAMODELL_FELT
+                      if d.get(navn) is not None})

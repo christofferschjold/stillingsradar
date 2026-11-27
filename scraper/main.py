@@ -2,8 +2,9 @@
 
 Løpet for hver kilde:
   hent lista -> forfilter (tittel, sted, utløpt) -> hent annonsesiden (med cache)
-  -> filtrer -> sorter -> lagre.
-(Dedup, id og «først sett» kommer i fase 6.)
+  -> filtrer
+Deretter for alle kildene samlet:
+  dedup og id -> «først sett» -> sorter -> lagre.
 
 En kilde er en modul i scraper/sources/ med:
   KILDE                       navnet som vises på nettsiden
@@ -14,13 +15,14 @@ og valgfritt (hvis lista ikke har alt vi trenger):
   berik(annonse, detaljer)    legger detaljene inn i annonsen
 """
 
+import json
 import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 from scraper import lagring
-from scraper.behandling import sorter
+from scraper.behandling import dedup, sett_forst_sett, sorter
 from scraper.datoer import er_utlopt, naa_oslo, vis_frist
 from scraper.filtrering import anvend, forfilter, last_regler, vurder
 from scraper.modell import Annonse
@@ -33,7 +35,8 @@ KILDER = [nnucbs, internshipnorge, nhhs, nav]
 
 def kjor(kilder=KILDER, naa: datetime | None = None,
          jobs_sti: Path = lagring.JOBS_STI, logg_sti: Path = lagring.FILTERLOGG_STI,
-         cache_sti: Path = lagring.CACHE_STI) -> list[Annonse]:
+         cache_sti: Path = lagring.CACHE_STI,
+         forst_sett_sti: Path = lagring.FORST_SETT_STI) -> list[Annonse]:
     """Kjører hele løpet og returnerer annonsene som ble lagret."""
     naa = naa or naa_oslo()
     regler = last_regler()
@@ -42,6 +45,7 @@ def kjor(kilder=KILDER, naa: datetime | None = None,
     med: list[Annonse] = []
     logg: list[dict] = []
     totalt_hentet = 0
+    feilet: list[str] = []
 
     for kilde in kilder:
         navn = kilde.KILDE
@@ -50,6 +54,7 @@ def kjor(kilder=KILDER, naa: datetime | None = None,
             annonser = kilde.hent(klient)
         except Exception as feil:   # én kilde som feiler, skal ikke stoppe de andre
             print(f"  FEIL: {type(feil).__name__}: {feil}")
+            feilet.append(navn)
             continue
         totalt_hentet += len(annonser)
         print(f"  Hentet fra lista: {len(annonser)}")
@@ -75,11 +80,44 @@ def kjor(kilder=KILDER, naa: datetime | None = None,
         print("Ingen annonser hentet fra noen kilde. docs/jobs.json er IKKE endret.")
         return med
 
+    # Kilder som feilet: behold annonsene deres fra forrige kjøring (hvis ikke utløpt).
+    if feilet:
+        forrige = _forrige_annonser(jobs_sti, feilet, naa)
+        print(f"Beholdt {len(forrige)} annonser fra forrige kjøring for: {', '.join(feilet)}")
+        for a in forrige:
+            logg.append({"kilde": a.kilde, "tittel": a.tittel, "url": a.url, "frist": a.frist,
+                         "status": "med", "grunn": None, "sjekk_krav": [],
+                         "merknad": "Fra forrige kjøring (kilden svarte ikke)"})
+        med += forrige
+
+    # Dedup på tvers av kilder, stabil id og «først sett».
+    med, duplikater = dedup(med)
+    logg_per_url = {rad["url"]: rad for rad in logg}
+    for beholdt, fjernet in duplikater:
+        rad = logg_per_url[fjernet.url]
+        rad["status"] = "ut"
+        rad["grunn"] = f"Duplikat av {beholdt.kilde}: {beholdt.url}"
+    print(f"Duplikater slått sammen: {len(duplikater)}")
+    for beholdt, fjernet in duplikater:
+        print(f"  «{fjernet.tittel}» ({fjernet.kilde}) -> beholdt fra {beholdt.kilde}")
+
+    historikk = sett_forst_sett(med, lagring.les_forst_sett(forst_sett_sti), naa)
+    lagring.skriv_forst_sett(historikk, forst_sett_sti)
+
     med = sorter(med, naa)
     lagring.skriv_jobs(med, naa, jobs_sti)
     lagring.skriv_filterlogg(logg, naa, logg_sti)
     print(f"Lagret {len(med)} annonser i {jobs_sti}")
     return med
+
+
+def _forrige_annonser(jobs_sti: Path, kilder: list[str], naa: datetime) -> list[Annonse]:
+    """Annonsene i forrige jobs.json fra de gitte kildene, uten de som har utløpt."""
+    if not jobs_sti.exists():
+        return []
+    data = json.loads(jobs_sti.read_text(encoding="utf-8"))
+    return [Annonse.fra_dict(d) for d in data["annonser"]
+            if d["kilde"] in kilder and not er_utlopt(d.get("frist"), naa)]
 
 
 def _kategori(grunn: str | None) -> str:
