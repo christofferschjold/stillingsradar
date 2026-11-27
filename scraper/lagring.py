@@ -7,10 +7,9 @@ from pathlib import Path
 from scraper.modell import Annonse
 
 ROT = Path(__file__).resolve().parent.parent
-JOBS_STI = ROT / "docs" / "jobs.json"
-FILTERLOGG_STI = ROT / "data" / "filterlogg.json"
+# Cachen deles av alle byene (nøkkelen er annonsens URL).
+# Datafilene per by (jobs, forst_sett, filterlogg) står i scraper/byer.py.
 CACHE_STI = ROT / "data" / "detaljcache.json"
-FORST_SETT_STI = ROT / "data" / "forst_sett.json"
 
 # Oppføringer i cachen som ikke er brukt på så lenge, slettes.
 CACHE_LEVETID = timedelta(days=14)
@@ -56,12 +55,12 @@ class Detaljcache:
 
 def _skriv_json(sti: Path, data) -> None:
     sti.parent.mkdir(parents=True, exist_ok=True)
-    # ensure_ascii=False: æøå skrives som tegn, ikke som æ.
+    # ensure_ascii=False: æøå skrives som vanlige tegn, ikke som escape-koder.
     tekst = json.dumps(data, ensure_ascii=False, indent=2)
     sti.write_text(tekst + "\n", encoding="utf-8", newline="\n")
 
 
-def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path = JOBS_STI) -> None:
+def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path) -> None:
     """Skriver annonsene (bare de offentlige feltene) og tidspunktet for oppdateringen."""
     _skriv_json(sti, {
         "sist_oppdatert": tidspunkt.isoformat(timespec="seconds"),
@@ -69,15 +68,15 @@ def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path = JOBS_ST
     })
 
 
-def les_forst_sett(sti: Path = FORST_SETT_STI) -> dict:
+def les_forst_sett(sti: Path) -> dict:
     """{id: {"forst_sett": ISO, "sist_sett": ISO}} – tom hvis fila ikke finnes ennå."""
     return json.loads(sti.read_text(encoding="utf-8")) if sti.exists() else {}
 
 
-def skriv_forst_sett(historikk: dict, sti: Path = FORST_SETT_STI) -> None:
+def skriv_forst_sett(historikk: dict, sti: Path) -> None:
     _skriv_json(sti, historikk)
 
 
-def skriv_filterlogg(logg: list[dict], tidspunkt: datetime, sti: Path = FILTERLOGG_STI) -> None:
+def skriv_filterlogg(logg: list[dict], tidspunkt: datetime, sti: Path) -> None:
     """Hva som ble tatt ut eller fikk «Sjekk krav», og hvorfor."""
     _skriv_json(sti, {"tidspunkt": tidspunkt.isoformat(timespec="seconds"), "annonser": logg})

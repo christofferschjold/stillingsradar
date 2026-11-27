@@ -1,8 +1,8 @@
 """Nøkkelordfiltrering: avgjør om en annonse er aktuell, ut fra config/filters.yaml.
 
 Rekkefølgen står øverst i filters.yaml. Kort fortalt:
-sted -> utelukk_tittel -> utelukk_tekst -> stillingstype -> sjekk_krav
--> arbeidsperiode -> relevans (og område).
+sted -> utelukk_tittel -> fast stilling -> utelukk_tekst -> stillingstype
+-> karriereord (hovedregel) -> sjekk_krav -> trinn -> arbeidsperiode -> relevans og område.
 """
 
 from dataclasses import dataclass, field
@@ -17,19 +17,18 @@ from scraper.tekst import Ordliste, normaliser
 
 # Path(__file__) er denne fila; .parent.parent er prosjektmappa.
 STANDARD_STI = Path(__file__).resolve().parent.parent / "config" / "filters.yaml"
+# Byspesifikke regler: config/byer/<by>.yaml (navn, stedsregler og ev. overstyringer).
+BYER_MAPPE = STANDARD_STI.parent / "byer"
 
-# Navn på området, ut fra hvilken vektgruppe i relevans.vekt som ga treff.
-OMRADE_NAVN = {
-    3: "Finans, revisjon og rådgivning",
-    2: "Bank, risiko og logistikk",
-    1: "Enklere stillinger",
-}
+# En liste med (områdenavn, Ordliste), i samme rekkefølge som i filters.yaml.
+Grupper = list[tuple[str, Ordliste]]
 
 
 @dataclass
 class Regler:
-    """Alle reglene fra filters.yaml, ferdig gjort om til Ordlister."""
-    sted_oslo: Ordliste
+    """Alle reglene fra filters.yaml (+ byens fil), ferdig gjort om til Ordlister."""
+    bynavn: str                      # «Oslo» – brukes i «Ikke Oslo: Bergen»
+    sted_by: Ordliste                # stedsord som betyr «i byen»
     sted_usikker: Ordliste
     utelukk_tittel: Ordliste
     utelukk_tekst: Ordliste
@@ -37,13 +36,18 @@ class Regler:
     stillingstype_tittel: Ordliste   # bare tittel og typefelt
     sjekk_tittel: Ordliste
     sjekk_tekst: Ordliste
-    internship_typer: Ordliste    # avledet fra stillingstype
-    korttid_typer: Ordliste       # avledet fra stillingstype
+    internship_typer: Ordliste       # avledet fra stillingstype (for arbeidsperiode)
+    korttid_typer: Ordliste          # avledet fra stillingstype (for arbeidsperiode)
     mine_trinn: set[int]
     siste_sluttdato: date
-    periode_bare_sjekk: Ordliste  # f.eks. tilkallingsvikar: lang periode -> bare «Sjekk krav»
+    sommer_biter: list[str]          # internships med disse i tittel/type slipper arbeidsperiode
+    karriereord: Grupper             # hovedregelen; gruppenavn = område
+    unntak_typer: Ordliste           # internship-typer som kan slippe karriereord-regelen
+    unntak_omrader: set[str]         # bransjer (som område) som gir unntaket
+    bransje_omrade: Grupper
+    relevante_selskaper: Grupper
     type_bonus: list[tuple[int, Ordliste]]
-    vekt: list[tuple[int, Ordliste]]   # sortert med høyest vekt først
+    vekt: list[tuple[int, Ordliste]]
 
 
 @dataclass
@@ -55,10 +59,27 @@ class Vurdering:
     omrade: str | None = None
 
 
-def last_regler(sti: Path = STANDARD_STI) -> Regler:
-    """Leser filters.yaml og bygger Regler."""
-    with open(sti, encoding="utf-8") as f:
-        c = yaml.safe_load(f)
+def _grupper(d: dict) -> Grupper:
+    return [(str(navn), Ordliste(ord_)) for navn, ord_ in d.items()]
+
+
+def les_config(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = BYER_MAPPE) -> dict:
+    """De felles reglene, med byens fil lagt over.
+
+    Alle nøkler i config/byer/<by>.yaml erstatter samme nøkkel i filters.yaml
+    (f.eks. en egen «relevante_selskaper» for København). «navn» og «sted» må byen ha.
+    """
+    c = yaml.safe_load(sti.read_text(encoding="utf-8"))
+    by_sti = byer_mappe / f"{by}.yaml"
+    if not by_sti.exists():
+        raise FileNotFoundError(f"Mangler byregler: {by_sti}")
+    c.update(yaml.safe_load(by_sti.read_text(encoding="utf-8")) or {})
+    return c
+
+
+def last_regler(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = BYER_MAPPE) -> Regler:
+    """Leser filters.yaml og byens regler og bygger Regler."""
+    c = les_config(sti, by, byer_mappe)
 
     # Del stillingstypene i to: internship/sesong (slipper arbeidsperiode-regelen)
     # og korttid (vikariat, midlertidig, studentjobb o.l., som regelen gjelder for).
@@ -74,7 +95,8 @@ def last_regler(sti: Path = STANDARD_STI) -> Regler:
 
     rel = c["relevans"]
     return Regler(
-        sted_oslo=Ordliste(c["sted"]["oslo"]),
+        bynavn=str(c["navn"]),
+        sted_by=Ordliste(c["sted"]["by"]),
         sted_usikker=Ordliste(c["sted"]["usikker"]),
         utelukk_tittel=Ordliste(c["utelukk_tittel"]),
         utelukk_tekst=Ordliste(c["utelukk_tekst"]),
@@ -86,12 +108,53 @@ def last_regler(sti: Path = STANDARD_STI) -> Regler:
         korttid_typer=Ordliste(korttid),
         mine_trinn={int(t) for t in c["mine_trinn"]},
         siste_sluttdato=sluttdato,
-        periode_bare_sjekk=Ordliste(c["arbeidsperiode"].get("bare_sjekk_krav")),
+        sommer_biter=[str(b).lower() for b in c["arbeidsperiode"].get("sommer_biter") or []],
+        karriereord=_grupper(c["karriereord"]),
+        unntak_typer=Ordliste(c["internship_unntak"]["typer"]),
+        unntak_omrader={str(b) for b in c["internship_unntak"]["bransjer"]},
+        bransje_omrade=_grupper(c["bransje_omrade"]),
+        relevante_selskaper=_grupper(c["relevante_selskaper"]),
         type_bonus=[(int(v), Ordliste(o)) for v, o in rel["type_bonus"].items()],
-        vekt=sorted(((int(v), Ordliste(o)) for v, o in rel["vekt"].items()),
-                    key=lambda par: par[0], reverse=True),
+        vekt=[(int(v), Ordliste(o)) for v, o in rel["vekt"].items()],
     )
 
+
+# ---------------------------------------------------------------- Hjelpere for karriereord og område
+
+def _forste_gruppe(grupper: Grupper, tekst: str) -> str | None:
+    """Navnet på den første gruppen som har et ord i teksten (teksten må være normalisert)."""
+    for navn, liste in grupper:
+        if liste.forste_treff(tekst):
+            return navn
+    return None
+
+
+def omrade_fra_tittel(tittel: str | None, r: Regler) -> str | None:
+    return _forste_gruppe(r.karriereord, normaliser(tittel))
+
+
+def omrade_fra_bransje(bransje: str | None, r: Regler) -> str | None:
+    return _forste_gruppe(r.bransje_omrade, normaliser(bransje)) if bransje else None
+
+
+def omrade_fra_selskap(selskap: str | None, r: Regler) -> str | None:
+    return _forste_gruppe(r.relevante_selskaper, normaliser(selskap)) if selskap else None
+
+
+def er_internship(tittel: str | None, typefelt: str | None, r: Regler) -> bool:
+    return bool(r.unntak_typer.forste_treff(normaliser(f"{tittel or ''} {typefelt or ''}")))
+
+
+def tittel_kan_passe(tittel: str | None, typefelt: str | None, r: Regler) -> bool:
+    """Kan annonsen komme gjennom karriereord-regelen? (Bare tittel og type, ingen nettkall.)
+
+    Ja hvis tittelen har et fagord, eller annonsen er et internship (da avgjøres
+    unntaket senere, når vi kjenner bransjen).
+    """
+    return bool(omrade_fra_tittel(tittel, r) or er_internship(tittel, typefelt, r))
+
+
+# ---------------------------------------------------------------- Forfilter
 
 def forfilter_tittel(tittel: str, regler: Regler) -> str | None:
     """Grunnen hvis tittelen utelukker annonsen, ellers None."""
@@ -101,12 +164,14 @@ def forfilter_tittel(tittel: str, regler: Regler) -> str | None:
 
 
 def forfilter(a: Annonse, regler: Regler) -> str | None:
-    """Rask sjekk FØR vi henter annonsesiden: tittel, og sted hvis det er kjent fra lista.
+    """Rask sjekk FØR vi henter annonsesiden: tittel, karriereord og sted (hvis kjent).
 
     Returnerer grunnen hvis annonsen kan forkastes allerede nå, ellers None.
     """
     if grunn := forfilter_tittel(a.tittel, regler):
         return grunn
+    if not tittel_kan_passe(a.tittel, a.stillingstype, regler):
+        return "Ingen karriereord i tittelen"
     utfall, grunn = _vurder_sted(a.sted, regler)
     return grunn if utfall == "ut" else None
 
@@ -116,12 +181,14 @@ def _vurder_sted(sted_raa: str | None, r: Regler) -> tuple[str, str | None]:
     sted = normaliser(sted_raa)
     if not sted:
         return "sjekk", "Sted ikke oppgitt"
-    if r.sted_oslo.forste_treff(sted):
+    if r.sted_by.forste_treff(sted):
         return "ok", None
     if r.sted_usikker.forste_treff(sted):
         return "sjekk", f"Usikkert sted: {sted_raa}"
-    return "ut", f"Ikke Oslo: {sted_raa}"
+    return "ut", f"Ikke {r.bynavn}: {sted_raa}"
 
+
+# ---------------------------------------------------------------- Hele vurderingen
 
 def vurder(a: Annonse, r: Regler) -> Vurdering:
     """Kjører alle reglene på én annonse og returnerer resultatet."""
@@ -143,6 +210,10 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     if grunn := forfilter_tittel(a.tittel, r):
         return Vurdering(False, grunn)
 
+    # 2b. Kilden oppgir selv at stillingen er fast.
+    if a.fast_stilling:
+        return Vurdering(False, "Fast stilling (oppgitt av kilden)")
+
     # 3. Utelukk på hele annonsen.
     if ord_ := r.utelukk_tekst.forste_treff(f"{tittel} {tekst}"):
         return Vurdering(False, f"Tekst: «{ord_}»")
@@ -152,66 +223,69 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
             or r.stillingstype_tittel.forste_treff(f"{tittel} {typefelt}")):
         return Vurdering(False, "Ingen aktuell stillingstype")
 
-    # 5. Sjekk krav.
+    # 5. Hovedregel: fagord i tittelen. Unntak for internships i relevant bransje eller selskap.
+    fra_tittel = omrade_fra_tittel(a.tittel, r)
+    fra_bransje = omrade_fra_bransje(a.bransje, r)
+    fra_selskap = omrade_fra_selskap(a.selskap, r)
+    if not fra_tittel:
+        if not er_internship(a.tittel, a.stillingstype, r):
+            return Vurdering(False, "Ingen karriereord i tittelen")
+        if fra_bransje not in r.unntak_omrader and not fra_selskap:
+            return Vurdering(False, "Internship uten relevant bransje eller selskap")
+
+    # 6. Sjekk krav.
     sjekk += [f"Tittel: «{o}»" for o in r.sjekk_tittel.treff(tittel)]
     sjekk += [f"Tekst: «{o}»" for o in r.sjekk_tekst.treff(tekst)]
 
-    # 5b. Studieår: oppgir annonsen trinn, men ingen av mine? (& er snittet av to mengder)
+    # 6b. Studieår: oppgir annonsen trinn, men ingen av mine? (& er snittet av to mengder)
     if a.trinn and not (r.mine_trinn & set(a.trinn)):
         sjekk.append(f"Bare for trinn {trinn_tekst(a.trinn)}")
 
-    # 6. Arbeidsperiode: for lang -> ut, ingen dato -> «Sjekk krav».
+    # 7. Arbeidsperiode: for lang -> ut, ingen dato -> «Sjekk krav».
     utfall, grunn = _sjekk_arbeidsperiode(a, f"{tittel} {typefelt}", alt, r)
     if utfall == "ut":
         return Vurdering(False, grunn)
     if utfall == "sjekk":
         sjekk.append(grunn)
 
-    # 7. Relevans og område.
-    relevans, omrade = _regn_relevans(f"{tittel} {tekst}", f"{tittel} {typefelt}", r)
-    return Vurdering(True, None, sjekk, relevans, omrade)
+    # 8. Relevans (rekkefølge ved lik frist) og område (tittel -> selskap -> bransje).
+    #    Selskapet kommer før bransjen fordi noen kilder har grove bransjer
+    #    («Økonomi og finans» for både BCG og HitecVision).
+    relevans = _regn_relevans(f"{tittel} {tekst}", f"{tittel} {typefelt}", r)
+    return Vurdering(True, None, sjekk, relevans, fra_tittel or fra_selskap or fra_bransje)
 
 
 def _sjekk_arbeidsperiode(a: Annonse, tittel_og_type: str, alt: str,
                           r: Regler) -> tuple[str, str | None]:
-    """Vikariat/midlertidig (ikke internship).
+    """Returnerer ("ut", grunn), ("sjekk", grunn) eller ("ok", None).
 
-    Returnerer ("ut", grunn) når sluttdatoen er etter grensen, ("sjekk", grunn)
-    når ingen dato er oppgitt, og ("ok", None) ellers.
+    - Sommerinternships: regelen gjelder ikke.
+    - Andre internships (vinter, praksis, «jan–apr»): ut hvis de varer utover grensen.
+    - Vikariat, midlertidig o.l.: ut hvis de varer utover grensen, «Sjekk krav» uten dato.
     """
-    if r.internship_typer.forste_treff(tittel_og_type):
-        return "ok", None                # sommer-/vinterinternship o.l.: regelen gjelder ikke
-    if not r.korttid_typer.forste_treff(alt):
+    internship = bool(r.internship_typer.forste_treff(tittel_og_type))
+    if internship and any(b in tittel_og_type for b in r.sommer_biter):
+        return "ok", None
+    if not internship and not r.korttid_typer.forste_treff(alt):
         return "ok", None
     # Søknadsfristen er ikke en del av arbeidsperioden, så den holdes utenfor.
+    # Tittelen er med, fordi noen skriver perioden der («Intern – jan–apr 2027»).
     frist = frist_tidspunkt(a.frist)
     frist_dato = frist.date() if frist else None
-    datoer = [d for d in finn_datoer(f"{a.oppstart or ''} {a.tekst}") if d != frist_dato]
+    datoer = [d for d in finn_datoer(f"{a.tittel} {a.oppstart or ''} {a.tekst}") if d != frist_dato]
     if not datoer:
-        return "sjekk", "Arbeidsperiode ikke oppgitt"
+        return ("ok", None) if internship else ("sjekk", "Arbeidsperiode ikke oppgitt")
     siste = max(datoer)
     if siste > r.siste_sluttdato:
-        grunn = f"Arbeidsperiode til {norsk_dato(siste)} (etter {norsk_dato(r.siste_sluttdato)})"
-        # Tilkallingsvikar o.l.: jeg velger selv når jeg jobber -> bare «Sjekk krav».
-        if ord_ := r.periode_bare_sjekk.forste_treff(tittel_og_type):
-            return "sjekk", f"{grunn}, men «{ord_.rstrip('*')}»"
-        return "ut", grunn
+        return "ut", f"Arbeidsperiode til {norsk_dato(siste)} (etter {norsk_dato(r.siste_sluttdato)})"
     return "ok", None
 
 
-def _regn_relevans(tekst: str, tittel_og_type: str, r: Regler) -> tuple[int, str | None]:
-    """Summen av vektene for alle ord som treffer, pluss type_bonus. Område = høyeste gruppe med treff."""
-    poeng = 0
-    omrade = None
-    for vekt, liste in r.vekt:
-        treff = liste.treff(tekst)
-        poeng += vekt * len(treff)
-        if treff and omrade is None:
-            omrade = OMRADE_NAVN.get(vekt)
-    for bonus, liste in r.type_bonus:
-        if liste.forste_treff(tittel_og_type):
-            poeng += bonus
-    return poeng, omrade
+def _regn_relevans(tekst: str, tittel_og_type: str, r: Regler) -> int:
+    """Summen av vektene for alle ord som treffer, pluss type_bonus."""
+    poeng = sum(vekt * len(liste.treff(tekst)) for vekt, liste in r.vekt)
+    poeng += sum(bonus for bonus, liste in r.type_bonus if liste.forste_treff(tittel_og_type))
+    return poeng
 
 
 def trinn_tekst(trinn: list[int]) -> str:

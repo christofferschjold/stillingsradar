@@ -117,6 +117,7 @@ def tolk_detaljer(soup: BeautifulSoup) -> dict:
 
 def berik(a: Annonse, detaljer: dict) -> None:
     """Legger detaljene fra annonsesiden inn i annonsen."""
+    a.bransje = detaljer.get("bransje")
     deler = [detaljer["beskrivelse"]]
     if detaljer.get("bransje"):
         deler.append(f"Bransje: {detaljer['bransje']}")

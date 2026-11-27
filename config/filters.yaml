@@ -1,21 +1,36 @@
-# filters.yaml – nøkkelordregler for Stillingsradar (Oslo)
+# filters.yaml – FELLES nøkkelordregler for Stillingsradar (alle byer)
+#
+# Hver by har i tillegg sin egen fil i config/byer/<by>.yaml med navn og
+# stedsregler. Nøkler i byens fil erstatter samme nøkkel her (f.eks. en egen
+# «relevante_selskaper» for København).
 #
 # Rekkefølge for hver annonse:
-#   1. sted:            sjekkes BARE mot stedsfeltet (ikke annonseteksten).
-#                       Ikke Oslo -> ut. Usikkert sted -> med, men «Sjekk krav».
+#   1. sted:            fra byens fil. Sjekkes BARE mot stedsfeltet (ikke annonseteksten).
+#                       Ikke i byen -> ut. Usikkert sted -> med, men «Sjekk krav».
 #                       Mangler sted -> med, men «Sjekk krav».
 #   2. utelukk_tittel:  treff i stillingstittelen -> ut.
+#   2b. fast stilling:  kildens egen type er «Fast» (NAV) -> ut.
 #   3. utelukk_tekst:   treff i hele annonseteksten -> ut.
 #   4. stillingstype:   minst ett treff i tittel, typefelt eller tekst, ellers ut.
 #                       (stillingstype_tittel: bare tittel og typefelt.)
-#   5. sjekk_krav:      treff -> med, men merket «Sjekk krav».
-#   5b. mine_trinn:     annonsen oppgir trinn, men ingen av mine -> «Sjekk krav».
-#   6. arbeidsperiode: vikariat/midlertidig o.l. (ikke sommer- eller vinterinternship):
-#                       sluttdato etter siste_sluttdato -> ut. Ingen dato -> «Sjekk krav».
-#                       Tittel med et ord i bare_sjekk_krav -> «Sjekk krav» i stedet for ut.
-#   7. relevans:        summen av vektene = relevansscore (brukes ved lik frist).
+#   5. karriereord:     HOVEDREGEL. Tittelen må ha minst ett fagord, ellers ut.
+#                       Unntak (internship_unntak): internships slipper gjennom hvis
+#                       kildens bransje er økonomi/finans/rådgivning, eller selskapet
+#                       står i relevante_selskaper.
+#   6. sjekk_krav:      treff -> med, men merket «Sjekk krav».
+#   6b. mine_trinn:     annonsen oppgir trinn, men ingen av mine -> «Sjekk krav».
+#   7. arbeidsperiode:  vikariat/midlertidig o.l.: sluttdato etter siste_sluttdato -> ut.
+#                       Ingen dato -> «Sjekk krav».
+#                       Internships som ikke er sommerinternships (sommer_biter):
+#                       sluttdato etter siste_sluttdato -> ut. Ingen dato -> med.
+#                       Sommerinternships: regelen gjelder ikke.
+#   8. relevans:        summen av vektene = relevansscore (brukes ved lik frist).
 #                       type_bonus sjekkes mot tittel og typefelt.
-#                       Gruppen med høyest vekt som gir treff, blir annonsens «Område».
+#
+# Område: gruppen i karriereord som treffer tittelen. Ellers fra selskapet
+# (relevante_selskaper), ellers fra kildens bransje (bransje_omrade). Aldri fra annonseteksten.
+#
+# Prinsipp: heller få og gode stillinger enn mange middelmådige. Ved tvil skal stillingen ut.
 #
 # Matching: hele ord eller fraser, uavhengig av store og små bokstaver.
 # Før matching normaliseres teksten: typografiske apostrofer (’ ‘) blir til ',
@@ -24,14 +39,6 @@
 # «*ingeniør» treffer «sivilingeniør».
 # Tommelfingerregel: utelukk_tekst har bare entydige krav. Ord som også kan stå
 # i «er en fordel» eller i selskapsbeskrivelser, hører hjemme i sjekk_krav.
-
-sted:
-  # Oslo og bydeler/områder i Oslo. Sjekkes før «usikker».
-  oslo: [oslo, skøyen, nydalen, bjørvika, "aker brygge", majorstuen, helsfyr, økern, vika]
-  usikker: [norge, "hele norge", "flere byer", "flere steder", "multiple cities",
-            "multiple locations", remote, hybrid,
-            # Nær Oslo, men utenfor kommunen
-            fornebu, lysaker, "lysaker brygge", bærum, sandvika, lillestrøm, asker]
 
 utelukk_tittel:
   # Markedsføring (utelukket bransje)
@@ -49,6 +56,22 @@ utelukk_tittel:
   - "social media"
   - "content creator"
   - "content marketing"
+  # IT og tekniske fag (gjelder også hos selskaper i relevante_selskaper)
+  - "it-*"
+  - "data science"
+  - "data & ai"
+  - subsurface
+  - software
+  - geolog*
+  - "machine learning"
+  # Design, media og servering
+  - design*
+  - "*designer"
+  - ux
+  - journalist*
+  - "*redaksjon*"
+  - "*kokk"
+  - bartender
   # Nivå og fagkrav jeg ikke oppfyller
   - senior
   - erfaren
@@ -285,11 +308,88 @@ arbeidsperiode:
   # internship, sommerintern og summer intern). Dette er bokstavbiter, ikke hele ord.
   # Regelen slår inn bare når en slik type står i tittelen eller typefeltet.
   internship_biter: [intern, sommer, vinter, jule, summer, winter, praksis, praktikant]
-  # Stillinger der jeg selv kan velge når jeg jobber. Treffer tittelen et av disse,
-  # gir en for lang periode «Sjekk krav» i stedet for utelukkelse.
-  bare_sjekk_krav: [tilkallingsvikar*, ringevikar*]
+  # Internships med disse bitene i tittel eller type er sommerinternships og slipper
+  # regelen helt. Andre internships (vinter, praksis, «jan–apr» …) utelukkes hvis de
+  # varer utover siste_sluttdato.
+  sommer_biter: [sommer, summer]
+
+karriereord:
+  # HOVEDREGEL: tittelen må inneholde minst ett av disse fagordene.
+  # Sjekkes BARE mot tittelen. Gruppenavnet blir annonsens «Område».
+  # Første gruppe med treff vinner, så rekkefølgen betyr noe
+  # («Risk Analyst» -> Bank og risiko, «Business Development» -> Forretningsutvikling).
+  # «konsulent» er hele ordet, så «førstekonsulent» treffer ikke.
+  Revisjon: [revisjon*, "*revisjon", revisor*, "*revisor", audit*, assurance]
+  Økonomi og regnskap: [økonomi*, "*økonom", regnskap*, "*regnskap", controller*, controlling,
+                        accounting, accountant, skatt*, tax]
+  Finans og investering: [finans*, finance, financial, investering*, investment*, investor*,
+                          kapitalforvaltning, formuesforvaltning, "asset management",
+                          "wealth management", "private equity", "venture capital", equity,
+                          aksje*, "m&a", transaksjon*, transaction*, deals, valuation,
+                          verdsettelse, treasury, fondsforvalt*, portefølje*, portfolio,
+                          markets, trading]
+  Bank og risiko: [bank*, "*bank", banking, kreditt*, credit, risiko*, risk, compliance, kyc,
+                   aml, hvitvasking*, "anti-money laundering", "financial crime",
+                   forsikring*, insurance]
+  Forretningsutvikling: [forretningsutvikl*, forretningsanalyse, "business development",
+                         "business developer", "corporate development", kommersiell*,
+                         commercial]
+  Logistikk og innkjøp: [logistikk*, logistics, innkjøp*, "*innkjøper", procurement, purchasing,
+                         sourcing, "supply chain", operations, speditør*]
+  Rådgivning og strategi: [konsulent, konsulenter, consultant*, consulting, rådgivning*,
+                           rådgiver*, "*rådgiver", advisory, advisor*, strategi*, "*strategi",
+                           strategy, strategic]
+  Analyse: [analyse*, "*analyse", analytiker*, "*analytiker", analyst*, analytics,
+            "business analyst", "business intelligence"]
+
+internship_unntak:
+  # Internships uten fagord i tittelen slipper likevel gjennom hvis kildens bransje gir
+  # et av områdene under (se bransje_omrade), eller selskapet står i relevante_selskaper.
+  # typer sjekkes mot tittel og typefelt.
+  typer: ["*internship*", "*intern", interns, sommerstudent*, vinterintern*, winternship,
+          praksis*, praktikant*, "summer intern*", "winter intern*"]
+  bransjer: [Revisjon, Økonomi og regnskap, Finans og investering, Bank og risiko,
+             Rådgivning og strategi]
+
+bransje_omrade:
+  # Kildens bransje -> område. Brukes når tittelen ikke har et fagord.
+  # Verdier i kildene i dag: Internship Norge «Økonomi og finans», NHHS «Consulting»/«Finance»,
+  # NAV «Økonomi, statistikk og regnskap» / «Ledelse, administrasjon og rådgivning» o.l.
+  Revisjon: [revisjon*, revisor*, audit*]
+  Økonomi og regnskap: [økonomi*, regnskap*, accounting]
+  Finans og investering: [finans*, finance, investment*, investering*]
+  Bank og risiko: [bank*, forsikring*, insurance]
+  Rådgivning og strategi: [consulting, konsulent*, rådgivning*, "*rådgivning", strategi*]
+  Logistikk og innkjøp: [logistikk*, logistics, innkjøp*, speditør*, "supply chain"]
+  Energi: [energi*, energy, petroleum, olje*, "oil and gas"]
+
+relevante_selskaper:
+  # Selskaper som gjør internships relevante (se internship_unntak), med område.
+  # Hele ord: «EY» treffer «EY» og «EY Norge», ikke «Eyvind».
+  Revisjon: [Deloitte, PwC, EY, "Ernst & Young", KPMG, BDO, "Grant Thornton", RSM, Crowe,
+             "Baker Tilly", Beierholm, PKF, Revisorgruppen]
+  Økonomi og regnskap: [Tripletex, Visma, Azets, Accountor, PowerOffice, Fiken]
+  Rådgivning og strategi: [McKinsey*, "Boston Consulting Group", BCG, Bain*, Kearney, Accenture,
+                           "Capgemini Invent", BearingPoint, "Oliver Wyman", THEMA*, Rystad*,
+                           "Implement Consulting*", "Arthur D. Little", "Roland Berger",
+                           "Simon-Kucher*", "PA Consulting", "Menon Economics",
+                           "Oslo Economics", "Vista Analyse", "Copenhagen Economics"]
+  Bank og risiko: [DNB, Nordea, SEB, "Danske Bank", Handelsbanken, "SpareBank 1*",
+                   "Sparebanken*", Storebrand, KLP, Gjensidige, Tryg, Fremtind,
+                   Kommunalbanken, Eksfin, "BN Bank", Santander]
+  Finans og investering: [Folketrygdfondet, "Norges Bank*", NBIM, Pareto*, "Arctic Securities",
+                          "Arctic Asset Management", "ABG Sundal Collier", Carnegie, Fearnley*,
+                          Clarksons*, "Norne Securities", Nordnet, Euronext, "Oslo Børs",
+                          "nFront Ventures", HitecVision, Ferd, Kistefos, "Summa Equity", Altor,
+                          "FSN Capital", Verdane, Investinor, Argentum, ODIN*, "Alfred Berg",
+                          Skagen, Holberg]
+  Energi: [Equinor, "Aker BP", Statkraft, Statnett, Hafslund*, "Vår Energi", Elvia, Fortum,
+           Ørsted, Scatec]
+  Forretningsutvikling: [Orkla, Telenor, Yara, Hydro, "Aker ASA"]
+  # Logistikkselskaper (Posten, Bring, DHL …) er bevisst ikke med: der må tittelen ha et fagord.
 
 relevans:
+  # Brukes bare til rekkefølgen ved lik frist (ikke til område).
   # Bonus for stillingstypene jeg helst vil ha
   type_bonus:
     2: [sommerinternship, sommerintern, vinterinternship, winternship, juleinternship,
@@ -306,9 +406,3 @@ relevans:
     2: [energi*, energy, "market analysis", bank, banking, kreditt, credit, risiko,
         risk, compliance, kyc, aml, hvitvasking, operations, logistikk, logistics,
         innkjøp, procurement, "supply chain"]
-    1: [lagermedarbeider, lagerarbeider, logistikkmedarbeider, varemottak, warehouse,
-        sjåfør, driver, bud, pakkelevering, delivery, kundeservice, kundesenter,
-        kundebehandler, "customer service", butikkmedarbeider, kontorassistent,
-        administrasjonsmedarbeider, "office assistant", "administrative assistant",
-        dataregistrering, "data entry", eventmedarbeider, festival, "event staff",
-        skoleassistent, "teaching assistant", aks, sfo]

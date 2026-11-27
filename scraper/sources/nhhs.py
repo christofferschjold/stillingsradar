@@ -58,6 +58,7 @@ def tolk_liste(soup: BeautifulSoup) -> list[Annonse]:
             frist=frist.frist,
             lopende_frist=frist.lopende,
             trinn=lag_trinn(d["minyear"], d["maxyear"]),
+            bransje=d["industry"] or None,
             # Bransjen er med i teksten så relevansordene (f.eks. «consulting») kan treffe.
             tekst=f"Bransje: {d['industry']}" if d["industry"] else "",
         ))

@@ -47,21 +47,23 @@ class FalskKlient:
 def test_kandidatfilter():
     er_kandidat = nav.lag_kandidatfilter()
     f = lambda *a, **k: er_kandidat(oppforing("x", *a, **k)["_feed_entry"])
-    assert f("Sommerjobb i butikk")
-    assert f("Sommervikar kundeservice")             # *vikar*
-    assert f("Studentassistent")                      # *student*
-    assert f("Summer Internship 2027")
-    assert f("Praksis i regnskap")                    # stillingstype_tittel
-    assert f("Sommerjobb", kommune=None)              # ukjent kommune: med, sjekkes senere
+    assert f("Sommerjobb i regnskap")
+    assert f("Sommervikar økonomiavdelingen")        # *vikar* + økonomi*
+    assert f("Studentassistent i finans")            # *student* + finans*
+    assert f("Summer Internship 2027")               # internship: unntaket avgjøres senere
+    assert f("Praksis i regnskap")                   # stillingstype_tittel
+    assert f("Sommerjobb i bank", kommune=None)      # ukjent kommune: med, sjekkes senere
+    assert not f("Sommerjobb i butikk")              # ingen karriereord
+    assert not f("Tilkallingsvikar gaming senter")   # ingen karriereord
     assert not f("Bilmekaniker")
-    assert not f("Sommerjobb i butikk", kommune="BERGEN")
-    assert not f("Sommerjobb i butikk", status="INACTIVE")
+    assert not f("Sommerjobb i regnskap", kommune="BERGEN")
+    assert not f("Sommerjobb i regnskap", status="INACTIVE")
 
 
 def test_oppdater_kandidater_legger_til_og_fjerner():
     kandidater = {"gammel": {"tittel": "Vikar"}, "flyttet": {"tittel": "Vikar"}}
     nav.oppdater_kandidater(kandidater, [
-        oppforing("ny", "Sommerjobb 2027"),
+        oppforing("ny", "Sommerjobb i regnskap"),
         oppforing("gammel", "Vikar", status="INACTIVE"),       # stoppet -> fjernes
         oppforing("flyttet", "Vikar", kommune="BERGEN"),       # ikke Oslo lenger -> fjernes
         oppforing("annet", "Bilmekaniker"),
@@ -75,9 +77,9 @@ def test_oppdater_kandidater_legger_til_og_fjerner():
 def test_les_feed_forste_gang_og_fortsettelse(tmp_path):
     sider = {
         nav.BASE + "/api/v1/feed": {"id": "s1", "next_id": "s2", "next_url": "/api/v1/feed/s2",
-                                    "items": [oppforing("a", "Sommerjobb")]},
+                                    "items": [oppforing("a", "Sommerjobb i regnskap")]},
         nav.BASE + "/api/v1/feed/s2": {"id": "s2", "next_id": None, "next_url": None,
-                                       "items": [oppforing("b", "Vikar resepsjon")]},
+                                       "items": [oppforing("b", "Vikar i økonomiavdelingen")]},
     }
     klient = FalskKlient(sider)
     sti = tmp_path / "nav_tilstand.json"
@@ -127,8 +129,42 @@ def test_berik(detaljer):
     assert a.lopende_frist is True and a.frist is None      # «Snarest»
     assert a.stillingstype == "Fast"
     assert a.oppstart == "Etter avtale"
-    assert "Oppgitt som fast stilling hos NAV" in a.kildemerknader
+    assert a.fast_stilling is True                          # «Fast» -> utelukkes i filtreringen
+    assert a.kildemerknader == []
+    assert a.bransje == "Mekaniker"                          # nivå 2 av yrkeskategorien
     assert "Yrke: Håndverkere / Mekaniker" in a.tekst
+
+
+@pytest.mark.parametrize("tittel, fast", [
+    ("Forretningsutvikler (vikariat)", False),
+    ("Midlertidig stilling som rådgiver", False),
+    ("Toårig engasjement rådgiver", False),
+    ("Forretningsutvikler", True),
+])
+def test_fast_ignoreres_naar_tittelen_sier_midlertidig(detaljer, tittel, fast):
+    a = Annonse(tittel, nav.KILDE, "https://arbeidsplassen.nav.no/stillinger/stilling/x")
+    nav.berik(a, detaljer)                     # detaljene har type «Fast»
+    assert a.fast_stilling is fast
+
+
+def test_bransje_er_bare_forste_yrkeskategori(detaljer):
+    d = dict(detaljer, yrke=["Bygg og anlegg / Andre ingeniører",
+                             "Kontor og økonomi / Økonomi, statistikk og regnskap"])
+    a = Annonse("Summer Internship 2027", nav.KILDE, "https://arbeidsplassen.nav.no/stillinger/stilling/x")
+    nav.berik(a, d)
+    assert a.bransje == "Andre ingeniører"      # ikke økonomi fra kategori nr. 2
+
+
+def test_gamle_kandidater_ryddes_bort(tmp_path):
+    sti = tmp_path / "nav_tilstand.json"
+    nav.skriv_tilstand({"neste_url": "/api/v1/feed/s9", "kandidater": {
+        "gammel": {"tittel": "Tilkallingsvikar gaming senter", "selskap": "X", "kommune": "OSLO",
+                   "sist_endret": "2026-11-20T10:00:00+01:00"},
+        "god": {"tittel": "Sommerjobb i regnskap", "selskap": "Y", "kommune": "OSLO",
+                "sist_endret": "2026-11-20T10:00:00+01:00"}}}, sti)
+    sider = {nav.BASE + "/api/v1/feed/s9": {"id": "s9", "next_id": None, "items": []}}
+    annonser = nav.hent(FalskKlient(sider), sti, NAA)
+    assert [a.url.split("/")[-1] for a in annonser] == ["god"]
 
 
 @pytest.mark.parametrize("nav_type, tittel, forventet", [

@@ -13,9 +13,9 @@ NAA = datetime(2026, 11, 27, 13, 0, tzinfo=OSLO)
 
 def lag_liste():
     return [
-        Annonse("Summer Internship 2027", "Falsk", "https://a", sted="Oslo", frist="2026-12-15"),
-        Annonse("Sommerjobb 2027", "Falsk", "https://b", sted="Oslo", frist="2026-11-01"),
-        Annonse("Sommerjobb 2027", "Falsk", "https://c", sted="Bergen"),
+        Annonse("Summer Internship 2027 i finans", "Falsk", "https://a", sted="Oslo", frist="2026-12-15"),
+        Annonse("Sommerjobb i regnskap", "Falsk", "https://b", sted="Oslo", frist="2026-11-01"),
+        Annonse("Sommerjobb i regnskap", "Falsk", "https://c", sted="Bergen"),
         Annonse("Senior Analyst", "Falsk", "https://d", sted="Oslo"),
         Annonse("Analytiker", "Falsk", "https://e", sted="Oslo", lopende_frist=True),
     ]
@@ -77,7 +77,7 @@ def test_hele_lopet(tmp_path):
 
 def test_duplikat_paa_tvers_av_kilder(tmp_path):
     def kilde(navn, url, **felt):
-        a = Annonse("Sommerjobb 2027", navn, url, selskap="Firma AS", sted="Oslo", **felt)
+        a = Annonse("Sommerjobb i regnskap", navn, url, selskap="Firma AS", sted="Oslo", **felt)
         return SimpleNamespace(KILDE=navn, hent=lambda k: [a])
 
     med = kjor([kilde("K1", "https://k1"), kilde("K2", "https://k2", frist="2026-12-20")],
@@ -111,10 +111,10 @@ def test_kilde_som_feiler_beholder_forrige_annonser(tmp_path):
         return SimpleNamespace(KILDE=navn, hent=hent)
 
     forste = [
-        Annonse("Summer Internship 2027", "A", "https://a1", selskap="X", sted="Oslo", frist="2026-12-15"),
-        Annonse("Sommerjobb 2027", "A", "https://a2", selskap="Y", sted="Oslo", frist="2026-11-28"),
+        Annonse("Summer Internship i finans", "A", "https://a1", selskap="X", sted="Oslo", frist="2026-12-15"),
+        Annonse("Sommerjobb i bank 2027", "A", "https://a2", selskap="Y", sted="Oslo", frist="2026-11-28"),
     ]
-    b = [Annonse("Sommerjobb i butikk", "B", "https://b1", selskap="Z", sted="Oslo", lopende_frist=True)]
+    b = [Annonse("Sommerjobb i regnskap", "B", "https://b1", selskap="Z", sted="Oslo", lopende_frist=True)]
     kjor([kilde("A", forste), kilde("B", b)], NAA, **stier(tmp_path))
 
     # To dager senere er A nede. a2 har utløpt (28. nov), a1 skal beholdes.
@@ -139,6 +139,21 @@ def test_annonseside_som_feiler_gir_sjekk_krav(tmp_path):
     med = kjor([kilde], NAA, **stier(tmp_path))
     a = next(a for a in med if a.url == "https://a")
     assert "Annonsesiden kunne ikke leses" in a.sjekk_krav_grunner
+
+
+def test_by_uten_kilder_skriver_tom_datafil(tmp_path):
+    jobs = tmp_path / "jobs_kobenhavn.json"
+    assert kjor(naa=NAA, jobs_sti=jobs, by="kobenhavn") == []
+    data = json.loads(jobs.read_text(encoding="utf-8"))
+    assert data == {"sist_oppdatert": "2026-11-27T13:00:00+01:00", "annonser": []}
+
+
+def test_byene_har_egne_datafiler():
+    from scraper.byer import BYER
+    assert BYER["oslo"].jobs_sti.name == "jobs_oslo.json"
+    assert BYER["kobenhavn"].jobs_sti.name == "jobs_kobenhavn.json"
+    assert BYER["oslo"].forst_sett_sti.name == "forst_sett_oslo.json"
+    assert BYER["kobenhavn"].kilder == []
 
 
 def test_ingen_annonser_endrer_ikke_jobs_json(tmp_path):

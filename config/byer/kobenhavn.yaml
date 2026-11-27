@@ -1,0 +1,16 @@
+# Byregler for København (under arbeid – ingen kilder ennå, se SPEC.md).
+# Legges over de felles reglene i config/filters.yaml.
+navn: København
+
+sted:
+  # Foreløpig forslag. Gås gjennom når kildene legges til.
+  by: [københavn, kobenhavn, copenhagen, frederiksberg, "københavn k", "københavn v",
+       "københavn ø", "københavn n", "københavn s", nørrebro, østerbro, vesterbro,
+       amager, ørestad, nordhavn, hellerup]
+  usikker: [danmark, denmark, "hele danmark", "flere byer", "multiple cities",
+            "multiple locations", remote, hybrid, lyngby, "kongens lyngby", ballerup,
+            glostrup, hvidovre, gentofte, søborg, herlev]
+
+# Senere kan København få egne regler her, f.eks.:
+# utelukk_tittel: [...]          # erstatter hele lista i filters.yaml
+# relevante_selskaper: {...}      # danske selskaper

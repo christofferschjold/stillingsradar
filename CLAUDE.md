@@ -7,7 +7,8 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 ## Teknologi
 - Henting: Python 3.12 i scraper/ (requests + BeautifulSoup; Playwright bare for sider som krever JavaScript)
 - Filtrering: nøkkelordregler i config/filters.yaml (ingen AI-API)
-- Data: docs/jobs.json, skrevet av skriptet
+- Data: docs/jobs_<by>.json (én fil per by, f.eks. jobs_oslo.json), skrevet av skriptet
+- Byer: scraper/byer.py (kilder per by), config/byer/<by>.yaml (stedsregler og overstyringer)
 - Nettside: docs/ (ren HTML, CSS og JavaScript, ingen byggesteg), publisert med GitHub Pages
 - Avhukinger: Supabase (tabellen job_status), innlogging med e-postlenke
 - Tidsstyring: GitHub Actions, .github/workflows/update.yml

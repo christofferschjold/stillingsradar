@@ -23,7 +23,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from scraper.datoer import naa_oslo, parse_frist
-from scraper.filtrering import last_regler
+from scraper.filtrering import last_regler, tittel_kan_passe
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.tekst import Ordliste, normaliser
@@ -84,16 +84,22 @@ def lag_kandidatfilter():
     regler = last_regler()
     sok = Ordliste(SOKEORD)
 
+    def tittel_ok(tittel: str | None) -> bool:
+        t = normaliser(tittel)
+        riktig_type = (sok.forste_treff(t) or regler.stillingstype.forste_treff(t)
+                       or regler.stillingstype_tittel.forste_treff(t))
+        # Hovedregelen: fagord i tittelen (eller internship, som vurderes senere).
+        return bool(riktig_type and tittel_kan_passe(tittel, None, regler))
+
     def er_kandidat(oppforing: dict) -> bool:
         if oppforing.get("status") != "ACTIVE":
             return False
         kommune = (oppforing.get("municipal") or "").upper()
         if kommune not in ("OSLO", "", "?"):            # ukjent kommune: ta med, sjekk senere
             return False
-        t = normaliser(oppforing.get("title"))
-        return bool(sok.forste_treff(t) or regler.stillingstype.forste_treff(t)
-                    or regler.stillingstype_tittel.forste_treff(t))
+        return tittel_ok(oppforing.get("title"))
 
+    er_kandidat.tittel_ok = tittel_ok     # brukes til å rydde i gamle kandidater
     return er_kandidat
 
 
@@ -138,7 +144,11 @@ def hent(klient: Klient | None = None, tilstand_sti: Path = TILSTAND_STI,
     """Oppdaterer kandidatene fra feeden og gjør dem om til annonser (detaljene hentes senere)."""
     klient = klient or Klient()
     tilstand = les_tilstand(tilstand_sti)
-    sider = les_feed(klient, tilstand, lag_kandidatfilter(), naa or naa_oslo())
+    er_kandidat = lag_kandidatfilter()
+    # Rydd i kandidater fra før reglene ble endret (feeden viser bare nye endringer).
+    tilstand["kandidater"] = {u: k for u, k in tilstand["kandidater"].items()
+                              if er_kandidat.tittel_ok(k["tittel"])}
+    sider = les_feed(klient, tilstand, er_kandidat, naa or naa_oslo())
     skriv_tilstand(tilstand, tilstand_sti)
     print(f"  Leste {sider} side(r) av feeden. Kandidater i Oslo: {len(tilstand['kandidater'])}")
     return [
@@ -204,8 +214,14 @@ def berik(a: Annonse, d: dict) -> None:
     if d["omfang"]:
         deler.append(f"Omfang: {d['omfang']}")
     a.tekst = "\n".join(x for x in deler if x)
-    if (d["type"] or "").lower() == "fast":
-        a.kildemerknader.append("Oppgitt som fast stilling hos NAV")
+    # Bransje = nivå 2 av NAVs FØRSTE yrkeskategori («Økonomi, statistikk og regnskap»).
+    # Nivå 1 («Kontor og økonomi») er for bredt, og senere kategorier er ofte bare
+    # tilleggskategorier (en ingeniørannonse kan også ha «Økonomi» som nr. 2).
+    a.bransje = d["yrke"][0].split(" / ")[-1] if d["yrke"] else None
+    # NAVs «Fast» ignoreres når tittelen sier noe annet («Forretningsutvikler (vikariat)»).
+    # Da gjelder arbeidsperiode-regelen i stedet.
+    midlertidig_tittel = re.search(r"vikariat|midlertidig|engasjement", normaliser(a.tittel))
+    a.fast_stilling = (d["type"] or "").lower() == "fast" and not midlertidig_tittel
 
 
 def presiser_type(nav_type: str | None, tittel: str) -> str | None:

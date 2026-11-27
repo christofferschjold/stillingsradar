@@ -1,0 +1,275 @@
+/* Stillingsradar – rent og ryddig: lys bakgrunn, god luft, én dempet aksentfarge.
+   Kortene ligger to i bredden på PC og én i bredden på mobil. */
+
+:root {
+  --bakgrunn: #f6f6f3;
+  --kort: #ffffff;
+  --tekst: #1f2328;
+  --dempet: #5f6670;
+  --linje: #e4e4df;
+  --aksent: #2f6f73;          /* dempet blågrønn */
+  --aksent-mork: #255a5d;
+  --aksent-lys: #e3efef;
+  --rod: #b42318;
+  --rod-lys: #fde8e6;
+  --oransje: #a6550a;
+  --oransje-lys: #fdf0e1;
+  --gronn: #1f7a3a;
+  --gronn-lys: #dcf3e1;
+  --gronn-kant: #a9dcb5;
+  --rosa-lys: #fbe1e1;
+  --rosa-kant: #efb4b4;
+  --sjekk: #7a5b00;
+  --sjekk-lys: #fbf3d9;
+  --radius: 10px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bakgrunn);
+  color: var(--tekst);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ramme {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+/* ---------- Toppen ---------- */
+.topp {
+  background: var(--kort);
+  border-bottom: 1px solid var(--linje);
+  padding-block: 22px 16px;
+  margin-bottom: 20px;
+}
+.topp-innhold {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.topp h1 {
+  margin: 0 0 2px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Byvalg: to knapper ved siden av hverandre. */
+.byvalg {
+  display: inline-flex;
+  background: var(--bakgrunn);
+  border: 1px solid var(--linje);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+.by-knapp {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  color: var(--dempet);
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.by-knapp:hover { color: var(--tekst); }
+.by-knapp[aria-pressed="true"] { background: var(--kort); color: var(--aksent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.by-knapp:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
+.topp-meta { margin: 0; color: var(--dempet); }
+.skille { margin-inline: 6px; }
+
+.melding {
+  background: var(--rod-lys);
+  color: var(--rod);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+}
+.melding.info { background: var(--aksent-lys); color: var(--aksent-mork); }
+
+/* ---------- Seksjoner ---------- */
+.seksjon { margin-bottom: 28px; }
+.seksjon h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  display: inline;
+}
+.seksjon-hode {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.seksjon-hode h2 { margin: 0; }
+.sortering { color: var(--dempet); font-size: 0.85rem; }
+.sortering select {
+  margin-left: 4px;
+  font: inherit;
+  color: var(--tekst);
+  background: var(--kort);
+  border: 1px solid var(--linje);
+  border-radius: 7px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.sortering select:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
+.teller { color: var(--dempet); font-weight: 500; }
+
+.sammenfoldet > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 0;
+  border-top: 1px solid var(--linje);
+}
+.sammenfoldet > summary::-webkit-details-marker { display: none; }
+.sammenfoldet > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1.2em;
+  color: var(--dempet);
+  transition: transform 0.15s;
+}
+.sammenfoldet[open] > summary::before { transform: rotate(90deg); }
+.sammenfoldet > .liste { margin-top: 6px; }
+
+/* To kort i bredden på PC, ett på mobil. «stretch» gjør at kortene i samme rad
+   blir like høye, og bunnen (nedtelling + knapp) står på samme linje. */
+.liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.tom { color: var(--dempet); margin: 0; grid-column: 1 / -1; }
+
+/* ---------- Annonsekort ---------- */
+.kort {
+  background: var(--kort);
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.kort-topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.kort-hode { flex: 1; min-width: 0; }   /* lar lange titler bryte i stedet for å dytte knappene ut */
+.kort h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.selskap { margin: 2px 0 0; color: var(--dempet); font-weight: 500; font-size: 0.9rem; }
+
+.merker { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.merker:empty { display: none; }
+.merke {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+.merke-ny { background: var(--aksent); color: #fff; }
+.merke-snarest { background: var(--aksent-lys); color: var(--aksent); }
+.merke-sjekk { background: var(--sjekk-lys); color: var(--sjekk); }
+
+/* Faktafelt i to små kolonner: etikett over verdi. */
+.fakta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin: 10px 0 0;
+}
+.fakt { min-width: 0; }
+.fakta dt {
+  color: var(--dempet);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.fakta dd { margin: 0; font-size: 0.85rem; overflow-wrap: anywhere; }
+.fakta .mangler { color: var(--dempet); font-style: italic; }
+
+.kort-bunn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;          /* skyver bunnen ned, så knappene står likt i kort ved siden av hverandre */
+  padding-top: 12px;
+}
+.nedtelling {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f0f0ec;
+  color: var(--dempet);
+}
+.nedtelling.rod { background: var(--rod-lys); color: var(--rod); }
+.nedtelling.oransje { background: var(--oransje-lys); color: var(--oransje); }
+
+.se-annonse {
+  margin-left: auto;
+  background: var(--aksent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 7px;
+}
+.se-annonse:hover { background: var(--aksent-mork); }
+.se-annonse:focus-visible, .firkant:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 2px; }
+
+
+/* ---------- Hake og kryss ---------- */
+.knapper { display: flex; gap: 6px; flex-shrink: 0; }
+.firkant {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid var(--linje);
+  border-radius: 8px;
+  background: var(--kort);
+  color: var(--dempet);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.firkant.hake:hover { background: var(--gronn-lys); border-color: var(--gronn-kant); color: var(--gronn); }
+.firkant.kryss:hover { background: var(--rosa-lys); border-color: var(--rosa-kant); color: var(--rod); }
+/* Valgt (annonsen ligger i «Søkt» eller «Krysset ut»): klikk igjen for å angre. */
+.firkant.hake[aria-pressed="true"] { background: var(--gronn-lys); border-color: var(--gronn-kant); color: var(--gronn); }
+.firkant.kryss[aria-pressed="true"] { background: var(--rosa-lys); border-color: var(--rosa-kant); color: var(--rod); }
+
+.fot { color: var(--dempet); font-size: 0.8rem; padding-block: 8px 40px; }
+
+/* ---------- Mobil og smale vinduer: ett kort i bredden ---------- */
+@media (max-width: 760px) {
+  .liste { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .kort { padding: 12px 14px; }
+  .se-annonse { flex: 1; text-align: center; }
+}

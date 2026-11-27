@@ -44,6 +44,11 @@ class Annonse:
     # Kildens versjon av annonsen (f.eks. «sist endret»). Endres den, hentes
     # annonsesiden på nytt i stedet for fra cachen.
     versjon: str = ""
+    # Kildens bransje (f.eks. «Økonomi og finans», «Consulting»). Brukes til område
+    # og til unntaket for internships – aldri vist direkte.
+    bransje: str | None = None
+    # Kilden oppgir selv at stillingen er fast (NAV: engagementtype «Fast»).
+    fast_stilling: bool = False
     # Hvorfor annonsen fikk «Sjekk krav» (til filterloggen).
     # default_factory gir hver annonse sin egen liste (ikke én felles).
     sjekk_krav_grunner: list[str] = field(default_factory=list)

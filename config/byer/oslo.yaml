@@ -1,0 +1,10 @@
+# Byregler for Oslo. Legges over de felles reglene i config/filters.yaml.
+navn: Oslo
+
+sted:
+  # Oslo og bydeler/områder i Oslo. Sjekkes før «usikker».
+  by: [oslo, skøyen, nydalen, bjørvika, "aker brygge", majorstuen, helsfyr, økern, vika]
+  usikker: [norge, "hele norge", "flere byer", "flere steder", "multiple cities",
+            "multiple locations", remote, hybrid,
+            # Nær Oslo, men utenfor kommunen
+            fornebu, lysaker, "lysaker brygge", bærum, sandvika, lillestrøm, asker]

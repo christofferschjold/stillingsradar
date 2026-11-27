@@ -2,7 +2,7 @@
 PROFIL.md
 
 # Filterloggen er bare til meg (hva som ble tatt ut og hvorfor)
-data/filterlogg.json
+data/filterlogg*.json
 
 # Python-miljø og hurtigbuffer
 .venv/

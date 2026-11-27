@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christoffer Schjolds stillingsradar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
+       så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
+  <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+  <header class="topp">
+    <div class="ramme topp-innhold">
+      <div>
+        <h1>Christoffer Schjolds stillingsradar</h1>
+        <p class="topp-meta">
+          <span id="sist-oppdatert">Laster annonser …</span>
+          <span class="skille" aria-hidden="true">·</span>
+          <span id="antall-aktuelle"></span>
+        </p>
+      </div>
+      <div class="byvalg" role="group" aria-label="Velg by">
+        <button type="button" class="by-knapp" data-by="oslo">Oslo</button>
+        <button type="button" class="by-knapp" data-by="kobenhavn">København</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ramme">
+    <p id="melding" class="melding" hidden></p>
+
+    <section class="seksjon" aria-labelledby="overskrift-aktuelle">
+      <div class="seksjon-hode">
+        <h2 id="overskrift-aktuelle">Aktuelle <span class="teller" id="teller-aktuelle"></span></h2>
+        <label class="sortering">
+          Sorter etter:
+          <select id="sortering">
+            <option value="frist">Frist</option>
+            <option value="nyeste">Nyeste først</option>
+          </select>
+        </label>
+      </div>
+      <div id="liste-aktuelle" class="liste"></div>
+    </section>
+
+    <details class="seksjon sammenfoldet">
+      <summary><h2>Søkt <span class="teller" id="teller-sokt"></span></h2></summary>
+      <div id="liste-sokt" class="liste"></div>
+    </details>
+
+    <details class="seksjon sammenfoldet">
+      <summary><h2>Krysset ut <span class="teller" id="teller-krysset"></span></h2></summary>
+      <div id="liste-krysset" class="liste"></div>
+    </details>
+  </main>
+
+  <footer class="ramme fot">
+    <p>Avhukingene lagres foreløpig bare i denne nettleseren.</p>
+  </footer>
+
+  <script src="app.js?v=9"></script>
+</body>
+</html>

@@ -1,4 +1,10 @@
-"""Hovedprogrammet. Kjøres med:  python -m scraper.main
+"""Hovedprogrammet. Kjøres med:
+
+  python -m scraper.main             alle byene
+  python -m scraper.main oslo        bare én by
+
+Hver by (scraper/byer.py) har egne kilder, egne stedsregler (config/byer/<by>.yaml)
+og egne datafiler (docs/jobs_<by>.json, data/forst_sett_<by>.json).
 
 Løpet for hver kilde:
   hent lista -> forfilter (tittel, sted, utløpt) -> hent annonsesiden (med cache)
@@ -23,23 +29,37 @@ from pathlib import Path
 
 from scraper import lagring
 from scraper.behandling import dedup, sett_forst_sett, sorter
+from scraper.byer import BYER
 from scraper.datoer import er_utlopt, naa_oslo, vis_frist
 from scraper.filtrering import anvend, forfilter, last_regler, vurder
 from scraper.modell import Annonse
 from scraper.nett import Klient
-from scraper.sources import internshipnorge, nav, nhhs, nnucbs
-
-# Kildene som skal kjøres. Nye kilder legges til her.
-KILDER = [nnucbs, internshipnorge, nhhs, nav]
 
 
-def kjor(kilder=KILDER, naa: datetime | None = None,
-         jobs_sti: Path = lagring.JOBS_STI, logg_sti: Path = lagring.FILTERLOGG_STI,
+def kjor(kilder=None, naa: datetime | None = None,
+         jobs_sti: Path | None = None, logg_sti: Path | None = None,
          cache_sti: Path = lagring.CACHE_STI,
-         forst_sett_sti: Path = lagring.FORST_SETT_STI) -> list[Annonse]:
-    """Kjører hele løpet og returnerer annonsene som ble lagret."""
+         forst_sett_sti: Path | None = None, by: str = "oslo") -> list[Annonse]:
+    """Kjører hele løpet for én by og returnerer annonsene som ble lagret.
+
+    Det som ikke oppgis, hentes fra byens oppsett i scraper/byer.py
+    (testene sender inn egne kilder og midlertidige filer).
+    """
+    b = BYER[by]
+    kilder = b.kilder if kilder is None else kilder
+    jobs_sti = jobs_sti or b.jobs_sti
+    logg_sti = logg_sti or b.filterlogg_sti
+    forst_sett_sti = forst_sett_sti or b.forst_sett_sti
     naa = naa or naa_oslo()
-    regler = last_regler()
+
+    print(f"\n########## {b.navn} ##########")
+    if not kilder:
+        # Byen er under arbeid: skriv en tom datafil, så nettsiden har noe å lese.
+        print(f"Ingen kilder for {b.navn} ennå. Skriver tom {jobs_sti.name}.")
+        lagring.skriv_jobs([], naa, jobs_sti)
+        return []
+
+    regler = last_regler(by=by)
     klient = Klient()
     cache = lagring.Detaljcache(naa, cache_sti)
     med: list[Annonse] = []
@@ -77,7 +97,7 @@ def kjor(kilder=KILDER, naa: datetime | None = None,
     cache.skriv()
     if totalt_hentet == 0:
         # Alle kildene feilet eller var tomme – trolig en feil hos oss. Behold forrige jobs.json.
-        print("Ingen annonser hentet fra noen kilde. docs/jobs.json er IKKE endret.")
+        print(f"Ingen annonser hentet fra noen kilde. {jobs_sti.name} er IKKE endret.")
         return med
 
     # Kilder som feilet: behold annonsene deres fra forrige kjøring (hvis ikke utløpt).
@@ -175,4 +195,11 @@ def skriv_topp(annonser: list[Annonse], antall: int = 10) -> None:
 if __name__ == "__main__":
     # Skriv æøå riktig også når utskriften sendes videre (f.eks. til en fil).
     sys.stdout.reconfigure(encoding="utf-8")
-    skriv_topp(kjor())
+    # sys.argv[1:] er ordene etter «python -m scraper.main», f.eks. ["oslo"].
+    valgte = sys.argv[1:] or list(BYER)
+    for ukjent in [v for v in valgte if v not in BYER]:
+        sys.exit(f"Ukjent by: {ukjent}. Velg blant: {', '.join(BYER)}")
+    for by in valgte:
+        resultat = kjor(by=by)
+        if resultat:
+            skriv_topp(resultat)
