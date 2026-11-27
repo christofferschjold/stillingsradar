@@ -42,51 +42,74 @@ body {
   padding-inline: 16px;
 }
 
-/* ---------- Toppen ---------- */
-.topp {
-  background: var(--kort);
-  border-bottom: 1px solid var(--linje);
-  padding-block: 22px 16px;
+/* ---------- Toppbanner ----------
+   Bildet og teksten ligger i samme rutenettcelle (grid-area 1 / 1), oppå hverandre.
+   Bildet har width: 100 % og height: auto, så banneret følger sidens bredde og får
+   bildets eget høyde-bredde-forhold – hele bildet vises, ingenting beskjæres.
+   Trenger teksten mer plass enn bildet (smal mobil), vokser banneret nedover med
+   mørk bakgrunn under bildet i stedet for at bildet beskjæres. */
+.banner {
+  display: grid;
+  background: #142026;            /* mørk farge under bildet hvis teksten trenger mer høyde */
+  color: #fff;
   margin-bottom: 20px;
 }
+.banner > * { grid-area: 1 / 1; }
+.banner-bilde {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: start;
+}
+.banner-innhold {
+  display: flex;
+  align-items: flex-end;           /* tittelen nederst, der gradienten er mørkest */
+  padding-block: 20px 18px;
+  /* Mørk, gjennomsiktig gradient: lett øverst, mørkere nederst, så hvit tekst er lett å lese. */
+  background: linear-gradient(to top,
+    rgb(8 16 20 / 0.78) 0%, rgb(8 16 20 / 0.45) 45%, rgb(8 16 20 / 0.12) 100%);
+}
 .topp-innhold {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 12px;
 }
-.topp h1 {
+.banner h1 {
   margin: 0 0 2px;
-  font-size: 1.5rem;
+  font-size: clamp(1.15rem, 2.6vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
 }
+.topp-meta { margin: 0; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
+.skille { margin-inline: 6px; }
 
-/* Byvalg: to knapper ved siden av hverandre. */
+/* Byvalg: to knapper ved siden av hverandre, laget for mørk bakgrunn. */
 .byvalg {
   display: inline-flex;
-  background: var(--bakgrunn);
-  border: 1px solid var(--linje);
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.35);
   border-radius: 9px;
   padding: 3px;
   gap: 2px;
+  backdrop-filter: blur(4px);
 }
 .by-knapp {
   font: inherit;
   font-weight: 600;
   border: 0;
   background: transparent;
-  color: var(--dempet);
+  color: rgb(255 255 255 / 0.9);
   padding: 6px 14px;
   border-radius: 7px;
   cursor: pointer;
 }
-.by-knapp:hover { color: var(--tekst); }
-.by-knapp[aria-pressed="true"] { background: var(--kort); color: var(--aksent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
-.by-knapp:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
-.topp-meta { margin: 0; color: var(--dempet); }
-.skille { margin-inline: 6px; }
+.by-knapp:hover { color: #fff; background: rgb(255 255 255 / 0.12); }
+.by-knapp[aria-pressed="true"] { background: #fff; color: var(--aksent); }
+.by-knapp:focus-visible { outline: 3px solid rgb(255 255 255 / 0.7); outline-offset: 1px; }
 
 .melding {
   background: var(--rod-lys);
@@ -269,7 +292,17 @@ body {
 @media (max-width: 760px) {
   .liste { grid-template-columns: 1fr; }
 }
+/* Smale skjermer: banneret er lavt, så teksten havner også over lyse deler av bildet.
+   Da trengs en jevnt mørkere gradient for at den hvite teksten skal være lett å lese. */
+@media (max-width: 640px) {
+  .banner-innhold {
+    background: linear-gradient(to top,
+      rgb(8 16 20 / 0.85) 0%, rgb(8 16 20 / 0.62) 55%, rgb(8 16 20 / 0.5) 100%);
+  }
+}
 @media (max-width: 420px) {
+  .banner-innhold { padding-block: 12px 12px; }
+  .by-knapp { padding: 5px 12px; }
   .kort { padding: 12px 14px; }
   .se-annonse { flex: 1; text-align: center; }
 }

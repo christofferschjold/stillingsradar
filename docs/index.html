@@ -9,22 +9,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
-  <header class="topp">
-    <div class="ramme topp-innhold">
-      <div>
-        <h1>Christoffer Schjolds stillingsradar</h1>
-        <p class="topp-meta">
-          <span id="sist-oppdatert">Laster annonser …</span>
-          <span class="skille" aria-hidden="true">·</span>
-          <span id="antall-aktuelle"></span>
-        </p>
-      </div>
-      <div class="byvalg" role="group" aria-label="Velg by">
-        <button type="button" class="by-knapp" data-by="oslo">Oslo</button>
-        <button type="button" class="by-knapp" data-by="kobenhavn">København</button>
+  <!-- Toppbanner: bildet bestemmer høyden (hele bildet vises), teksten ligger oppå. -->
+  <header class="banner">
+    <img id="banner-bilde" class="banner-bilde" src="img/oslo.png" width="2172" height="724" alt="">
+    <div class="banner-innhold">
+      <div class="ramme topp-innhold">
+        <div class="topp-tekst">
+          <h1>Christoffer Schjolds stillingsradar</h1>
+          <p class="topp-meta">
+            <span id="sist-oppdatert">Laster annonser …</span>
+            <span class="skille" aria-hidden="true">·</span>
+            <span id="antall-aktuelle"></span>
+          </p>
+        </div>
+        <div class="byvalg" role="group" aria-label="Velg by">
+          <button type="button" class="by-knapp" data-by="oslo">Oslo</button>
+          <button type="button" class="by-knapp" data-by="kobenhavn">København</button>
+        </div>
       </div>
     </div>
   </header>
@@ -61,6 +65,6 @@
     <p>Avhukingene lagres foreløpig bare i denne nettleseren.</p>
   </footer>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

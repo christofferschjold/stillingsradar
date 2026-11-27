@@ -334,13 +334,33 @@ function visMelding(tekst, type = "feil") {
 // ================================================================ Byer
 // Samme oppsett som scraper/byer.py. Hver by har sin egen datafil.
 
+// bilde: bannerbildet i docs/img/. bredde/hoyde er bildets egne mål, så banneret får
+// riktig høyde-bredde-forhold allerede før bildet er lastet (ingen hopp på siden).
+// encodeURI: filnavnet «københavn.jpg» har ø, som må kodes i en nettadresse.
 const BYER = {
-  oslo: { navn: "Oslo", fil: "jobs_oslo.json" },
+  oslo: { navn: "Oslo", fil: "jobs_oslo.json",
+          bilde: { src: "img/oslo.png", bredde: 2172, hoyde: 724 } },
   kobenhavn: {
     navn: "København", fil: "jobs_kobenhavn.json",
+    bilde: { src: encodeURI("img/københavn.jpg"), bredde: 2231, hoyde: 464 },
     underArbeid: "København-delen er under arbeid. Kildene legges til senere.",
   },
 };
+
+/** Bytter bannerbildet til byens bilde. */
+function visBannerbilde(by) {
+  const { src, bredde, hoyde } = BYER[by].bilde;
+  const bilde = document.getElementById("banner-bilde");
+  if (bilde.getAttribute("src") === src) return;
+  bilde.width = bredde;            // settes før src, så høyden stemmer med en gang
+  bilde.height = hoyde;
+  bilde.src = src;
+}
+
+/** Laster de andre byenes bilder i bakgrunnen, så byttet går raskt. */
+function forhandslastBilder() {
+  for (const { bilde } of Object.values(BYER)) new Image().src = bilde.src;
+}
 const BY_NOKKEL = "stillingsradar.by.v1";
 
 /** Byen i adressen (#oslo / #kobenhavn), ellers null. */
@@ -364,6 +384,7 @@ async function velgBy(by) {
   for (const k of document.querySelectorAll(".by-knapp")) {
     k.setAttribute("aria-pressed", String(k.dataset.by === by));
   }
+  visBannerbilde(by);
   tilstand.forrige = forrigeBesok(Date.now(), by);
   await lastAnnonser(by);
   tegn();
@@ -416,6 +437,7 @@ async function start() {
 
   tilstand.statuser = await Lager.hentAlle();
   await velgBy(startBy());
+  forhandslastBilder();
   // Tegn på nytt hvert 5. minutt, så nedtellingen og «innen 7 dager» holder seg riktige.
   setInterval(tegn, 5 * 60 * 1000);
 }
