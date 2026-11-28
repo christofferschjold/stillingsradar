@@ -336,13 +336,12 @@ function visMelding(tekst, type = "feil") {
 
 // bilde: bannerbildet i docs/img/. bredde/hoyde er bildets egne mål, så banneret får
 // riktig høyde-bredde-forhold allerede før bildet er lastet (ingen hopp på siden).
-// encodeURI: filnavnet «københavn.jpg» har ø, som må kodes i en nettadresse.
 const BYER = {
   oslo: { navn: "Oslo", fil: "jobs_oslo.json",
-          bilde: { src: "img/oslo.png", bredde: 2172, hoyde: 724 } },
+          bilde: { src: "img/oslo.jpg", bredde: 2172, hoyde: 476 } },
   kobenhavn: {
     navn: "København", fil: "jobs_kobenhavn.json",
-    bilde: { src: encodeURI("img/københavn.jpg"), bredde: 2231, hoyde: 464 },
+    bilde: { src: "img/kobenhavn.jpg", bredde: 2170, hoyde: 476 },
     underArbeid: "København-delen er under arbeid. Kildene legges til senere.",
   },
 };
