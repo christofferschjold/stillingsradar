@@ -286,7 +286,45 @@ body {
 .firkant.hake[aria-pressed="true"] { background: var(--gronn-lys); border-color: var(--gronn-kant); color: var(--gronn); }
 .firkant.kryss[aria-pressed="true"] { background: var(--rosa-lys); border-color: var(--rosa-kant); color: var(--rod); }
 
-.fot { color: var(--dempet); font-size: 0.8rem; padding-block: 8px 40px; }
+.fot { color: var(--dempet); font-size: 0.85rem; padding-block: 8px 40px; }
+
+/* Innlogging nederst på siden */
+.innlogging { border-top: 1px solid var(--linje); padding-top: 14px; }
+.innlogging p { margin: 0 0 8px; }
+.innlogging label { display: block; margin-bottom: 6px; }
+.innlogging-rad { display: flex; flex-wrap: wrap; gap: 8px; }
+.innlogging input {
+  font: inherit;
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--linje);
+  border-radius: 7px;
+  background: var(--kort);
+  color: var(--tekst);
+}
+.innlogging button[type="submit"] {
+  font: inherit;
+  font-weight: 600;
+  background: var(--aksent);
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.innlogging button[type="submit"]:hover { background: var(--aksent-mork); }
+.innlogging button:disabled { opacity: 0.6; cursor: default; }
+.lenkeknapp {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--aksent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.innlogging input:focus-visible, .innlogging button:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
 
 /* ---------- Mobil og smale vinduer: ett kort i bredden ---------- */
 @media (max-width: 760px) {

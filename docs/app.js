@@ -122,11 +122,12 @@ function lagreSortering(maate) {
 
 
 // ================================================================ Lagring av ✓ og ✗
-// FASE 7: lagres i localStorage (bare denne nettleseren).
-// Formen er den samme som Supabase-tabellen job_status, så i fase 8 byttes bare
-// innholdet i Lager ut:  { <job_id>: { status: "sokt" | "krysset_ut", job: {...}, updated_at } }
+// To lagre med samme grensesnitt (hentAlle, sett, fjern):
+//   LokalLager    – localStorage, brukes når du ikke er innlogget (bare denne nettleseren)
+//   SupabaseLager – tabellen job_status, brukes når du er innlogget (synkes PC og mobil)
+// Begge gir { <job_id>: { status: "sokt" | "krysset_ut", job: {...}, updated_at } }.
 
-const Lager = {
+const LokalLager = {
   NOKKEL: "stillingsradar.status.v1",
 
   _les() {
@@ -151,6 +152,42 @@ const Lager = {
     delete alle[id];
     this._skriv(alle);
   },
+
+  tom() { this._skriv({}); },
+};
+
+// Innlogget bruker og Supabase-klienten (null når Supabase ikke er satt opp eller du er utlogget).
+let sb = null;
+let bruker = null;
+
+const SupabaseLager = {
+  async hentAlle() {
+    const { data, error } = await sb.from("job_status").select("job_id, status, job, updated_at");
+    if (error) throw error;
+    return Object.fromEntries(data.map((r) => [r.job_id, { status: r.status, job: r.job, updated_at: r.updated_at }]));
+  },
+
+  async sett(id, status, job) {
+    // upsert = sett inn, eller oppdater hvis raden (user_id, job_id) finnes fra før.
+    const { error } = await sb.from("job_status").upsert(
+      { user_id: bruker.id, job_id: id, status, job, updated_at: new Date().toISOString() },
+      { onConflict: "user_id,job_id" });
+    if (error) throw error;
+  },
+
+  async fjern(id) {
+    // RLS sørger for at bare dine egne rader kan slettes.
+    const { error } = await sb.from("job_status").delete().eq("job_id", id);
+    if (error) throw error;
+  },
+};
+
+/** Lageret som gjelder nå: Supabase når du er innlogget, ellers nettleseren. */
+const Lager = {
+  aktivt() { return bruker ? SupabaseLager : LokalLager; },
+  hentAlle() { return this.aktivt().hentAlle(); },
+  sett(id, status, job) { return this.aktivt().sett(id, status, job); },
+  fjern(id) { return this.aktivt().fjern(id); },
 };
 
 
@@ -277,7 +314,8 @@ function lagKort(a, status, { naa, forrige }) {
 
 // ================================================================ Tegning av siden
 
-let tilstand = { by: "oslo", annonser: [], statuser: {}, sistOppdatert: null, forrige: null, sortering: "frist" };
+let tilstand = { by: "oslo", annonser: [], statuser: {}, sistOppdatert: null, forrige: null,
+                 sortering: "frist", varsel: null };
 
 function tegn() {
   const naa = Date.now();
@@ -315,11 +353,162 @@ function fyll(navn, annonser, status, valg, tomTekst) {
 }
 
 async function endreStatus(annonse, nyStatus) {
-  // Byen lagres i øyeblikksbildet, så «Søkt» og «Krysset ut» kan vises per by.
-  if (nyStatus) await Lager.sett(annonse.id, nyStatus, { ...annonse, by: tilstand.by });
-  else await Lager.fjern(annonse.id);
-  tilstand.statuser = await Lager.hentAlle();
+  try {
+    // Byen lagres i øyeblikksbildet, så «Søkt» og «Krysset ut» kan vises per by.
+    if (nyStatus) await Lager.sett(annonse.id, nyStatus, { ...annonse, by: tilstand.by });
+    else await Lager.fjern(annonse.id);
+    tilstand.statuser = await Lager.hentAlle();
+  } catch (feil) {
+    console.error(feil);
+    visMelding("Kunne ikke lagre avhukingen. Sjekk nettforbindelsen og prøv igjen.");
+  }
   tegn();
+}
+
+/** Henter avhukingene fra det aktive lageret. Feiler Supabase, vises en melding. */
+async function hentStatuser() {
+  try {
+    return await Lager.hentAlle();
+  } catch (feil) {
+    console.error(feil);
+    visMelding("Kunne ikke hente avhukingene fra databasen. Prøv å laste siden på nytt.");
+    return {};
+  }
+}
+
+
+// ================================================================ Innlogging (Supabase)
+
+const CFG = window.STILLINGSRADAR_CONFIG || {};
+
+/** Sjekker at nøkkelen er den offentlige, ikke en hemmelig (service_role / sb_secret_). */
+function erOffentligNokkel(nokkel) {
+  if (nokkel.startsWith("sb_secret_")) return false;
+  if (nokkel.startsWith("eyJ")) {
+    try {
+      const nyttelast = JSON.parse(atob(nokkel.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      return nyttelast.role === "anon";
+    } catch { return false; }
+  }
+  return nokkel.startsWith("sb_publishable_");
+}
+
+/** Leser feil fra en innloggingslenke som ikke virket (#error=…&error_description=…). */
+function feilFraLenke() {
+  const deler = new URLSearchParams(location.hash.slice(1));
+  if (!deler.get("error")) return null;
+  return deler.get("error_code") === "otp_expired"
+    ? "Innloggingslenken er utløpt eller allerede brukt. Be om en ny nederst på siden."
+    : "Innloggingen mislyktes. Be om en ny lenke nederst på siden.";
+}
+
+async function startSupabase() {
+  const lenkefeil = feilFraLenke();
+  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return;        // ikke satt opp: bare localStorage
+  if (!erOffentligNokkel(CFG.supabaseAnonKey)) {
+    settVarsel("docs/config.js inneholder en hemmelig nøkkel. Bruk den offentlige (anon/publishable) nøkkelen.");
+    return;
+  }
+  if (!window.supabase) {
+    settVarsel("Kunne ikke laste innloggingen (Supabase). Avhukingene lagres bare i denne nettleseren.");
+    return;
+  }
+  sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
+    // implicit: lenken virker selv om den åpnes i en annen nettleser enn den som ba om den.
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" },
+  });
+  // getSession venter til en ev. innloggingslenke i adressen er lest.
+  const { data } = await sb.auth.getSession();
+  bruker = data.session?.user ?? null;
+  if (bruker) await flyttLokaleAvhukinger();
+  if (lenkefeil) settVarsel(lenkefeil);
+
+  // Når du logger inn eller ut (også i en annen fane), hentes avhukingene på nytt.
+  // setTimeout: Supabase anbefaler å ikke kalle databasen direkte inne i denne funksjonen.
+  sb.auth.onAuthStateChange((_hendelse, session) => {
+    const ny = session?.user ?? null;
+    if ((ny?.id ?? null) === (bruker?.id ?? null)) return;
+    setTimeout(async () => {
+      bruker = ny;
+      if (bruker) await flyttLokaleAvhukinger();
+      tilstand.statuser = await hentStatuser();
+      oppdaterInnlogging();
+      tegn();
+    }, 0);
+  });
+}
+
+/** Avhukinger gjort i nettleseren før innlogging flyttes til databasen (databasen vinner ved konflikt). */
+async function flyttLokaleAvhukinger() {
+  const lokale = LokalLager._les();
+  if (!Object.keys(lokale).length) return;
+  try {
+    const fjerne = await SupabaseLager.hentAlle();
+    for (const [id, rad] of Object.entries(lokale)) {
+      if (!fjerne[id]) await SupabaseLager.sett(id, rad.status, rad.job);
+    }
+    LokalLager.tom();
+  } catch (feil) {
+    console.error("Kunne ikke flytte lokale avhukinger:", feil);
+  }
+}
+
+function oppdaterInnlogging() {
+  const status = document.getElementById("innlogging-status");
+  const skjema = document.getElementById("innlogging-skjema");
+  const ut = document.getElementById("logg-ut");
+  if (!sb) {
+    status.textContent = "Avhukingene lagres bare i denne nettleseren.";
+    skjema.hidden = true; ut.hidden = true;
+  } else if (bruker) {
+    status.textContent = `Innlogget som ${bruker.email}. Avhukingene synkes mellom PC og mobil.`;
+    skjema.hidden = true; ut.hidden = false;
+  } else {
+    status.textContent = "Ikke innlogget. Avhukingene lagres bare i denne nettleseren.";
+    skjema.hidden = false; ut.hidden = true;
+  }
+}
+
+function koblInnlogging() {
+  const skjema = document.getElementById("innlogging-skjema");
+  const knapp = skjema.querySelector("button");
+  skjema.addEventListener("submit", async (hendelse) => {
+    hendelse.preventDefault();                  // ikke last siden på nytt
+    const epost = document.getElementById("epost").value.trim();
+    knapp.disabled = true;
+    const status = document.getElementById("innlogging-status");
+    try {
+      const { error } = await sb.auth.signInWithOtp({
+        email: epost,
+        options: {
+          // Lenken i e-posten sender deg tilbake hit (uten #by – den settes etter innlogging).
+          emailRedirectTo: location.origin + location.pathname,
+          shouldCreateUser: false,              // bare brukere som er lagt inn i Supabase
+        },
+      });
+      if (error) throw error;
+      status.textContent = `Innloggingslenke sendt til ${epost}. Åpne e-posten og trykk på lenken.`;
+    } catch (feil) {
+      console.error(feil);
+      const tekst = String(feil.message || feil).toLowerCase();
+      status.textContent = tekst.includes("rate") || tekst.includes("security purposes")
+        ? "For mange forsøk. Vent litt før du ber om en ny lenke."
+        : tekst.includes("signup") || tekst.includes("not allowed")
+          ? "Denne e-postadressen har ikke tilgang."
+          : "Kunne ikke sende innloggingslenke. Prøv igjen.";
+    } finally {
+      knapp.disabled = false;
+    }
+  });
+  document.getElementById("logg-ut").addEventListener("click", async () => {
+    await sb.auth.signOut();                    // onAuthStateChange tar resten
+  });
+}
+
+/** Varsel fra oppstarten (f.eks. utløpt innloggingslenke). Blir stående når du bytter by. */
+function settVarsel(tekst) {
+  tilstand.varsel = tekst;
+  visMelding(tekst);
 }
 
 /** Melding over lista. type «feil» (rød) eller «info» (blågrønn). Tom tekst skjuler den. */
@@ -393,7 +582,9 @@ async function lastAnnonser(by) {
   const oppsett = BYER[by];
   tilstand.annonser = [];
   tilstand.sistOppdatert = null;
-  visMelding(oppsett.underArbeid || "", "info");
+  // Et varsel fra oppstarten går foran meldingen om at byen er under arbeid.
+  if (tilstand.varsel) visMelding(tilstand.varsel);
+  else visMelding(oppsett.underArbeid || "", "info");
   try {
     // no-cache: spør alltid serveren om fila er endret, så vi ikke viser gamle annonser.
     const svar = await fetch(oppsett.fil, { cache: "no-cache" });
@@ -434,7 +625,13 @@ async function start() {
     if (by && by !== tilstand.by) velgBy(by);
   });
 
-  tilstand.statuser = await Lager.hentAlle();
+  // Supabase først: en innloggingslenke legger nøkler i adressen (#access_token=…),
+  // som må leses før byen settes i adressen.
+  await startSupabase();
+  koblInnlogging();
+  oppdaterInnlogging();
+
+  tilstand.statuser = await hentStatuser();
   await velgBy(startBy());
   forhandslastBilder();
   // Tegn på nytt hvert 5. minutt, så nedtellingen og «innen 7 dager» holder seg riktige.

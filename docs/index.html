@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <!-- Toppbanner: bildet bestemmer høyden (hele bildet vises), teksten ligger oppå. -->
@@ -62,9 +62,22 @@
   </main>
 
   <footer class="ramme fot">
-    <p>Avhukingene lagres foreløpig bare i denne nettleseren.</p>
+    <div class="innlogging">
+      <p id="innlogging-status">Avhukingene lagres bare i denne nettleseren.</p>
+      <form id="innlogging-skjema" hidden>
+        <label for="epost">Logg inn for å synke avhukingene mellom PC og mobil:</label>
+        <div class="innlogging-rad">
+          <input id="epost" type="email" required autocomplete="email" placeholder="E-postadresse">
+          <button type="submit">Send innloggingslenke</button>
+        </div>
+      </form>
+      <button id="logg-ut" type="button" class="lenkeknapp" hidden>Logg ut</button>
+    </div>
   </footer>
 
-  <script src="app.js?v=12"></script>
+  <!-- Supabase-biblioteket (fast versjon), så oppsettet, så selve siden. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
