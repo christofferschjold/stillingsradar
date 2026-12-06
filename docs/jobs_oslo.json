@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-06T10:57:45+01:00",
+  "sist_oppdatert": "2026-12-06T11:38:02+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -115,26 +115,6 @@
       "relevans": 6
     },
     {
-      "id": "8c217baceda6",
-      "tittel": "Rådgiver/seniorrådgiver mobilitet og samfunn - Vikariat",
-      "selskap": "Jernbanedirektoratet",
-      "stillingstype": "Vikariat",
-      "omrade": "Rådgivning og strategi",
-      "sted": "Oslo",
-      "oppstart": null,
-      "frist": "2027-01-03",
-      "lopende_frist": false,
-      "kilde": "NAV / arbeidsplassen.no",
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/f885da75-6aef-435a-8522-7897acf83136",
-      "forst_sett": "2026-12-06T10:57:45+01:00",
-      "publisert": "2026-12-02",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Arbeidsperiode ikke oppgitt"
-      ],
-      "relevans": 6
-    },
-    {
       "id": "99a596629307",
       "tittel": "Studentmedarbeider(konsulent)",
       "selskap": "Justis- og beredskapsdepartementet ",
@@ -176,7 +156,7 @@
       "relevans": 19
     },
     {
-      "id": "d8a750acd55a",
+      "id": "4fa2ba9cf490",
       "tittel": "Summer Internship 2027",
       "selskap": "Oslo kommune, Oslobygg KF",
       "stillingstype": "Internship",
@@ -187,7 +167,7 @@
       "lopende_frist": false,
       "kilde": "NAV / arbeidsplassen.no",
       "url": "https://arbeidsplassen.nav.no/stillinger/stilling/018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb",
-      "forst_sett": "2026-11-27T04:37:00+01:00",
+      "forst_sett": "2026-12-06T11:38:02+01:00",
       "publisert": "2026-10-13",
       "sjekk_krav": true,
       "sjekk_krav_forklaring": [
