@@ -41,19 +41,20 @@ def test_forste_kort(liste):
 def test_tenix(liste):
     a = next(a for a in liste if a.url == TENIX)
     assert a.trinn == [3, 4]
-    assert a.stillingstype == "Sommerinternship"        # «Sommerjobb» + «Internship» i tittelen
+    assert a.stillingstype == "Internship"              # «Internship» i tittelen
     assert a.oppstart == "Sommeren 2027"                 # fra «Summer Internship i Tenix 2027»
 
 
 @pytest.mark.parametrize("kildetype, tittel, forventet", [
-    ("Sommerjobb", "Summer Internship i Tenix 2027", "Sommerinternship"),
-    ("Sommerjobb", "Sommerintern i DNB", "Sommerinternship"),
-    ("Sommerjobb", "QHSE Interns", "Sommerinternship"),
+    ("Sommerjobb", "Summer Internship i Tenix 2027", "Internship"),
+    ("Sommerjobb", "Sommerintern i DNB", "Internship"),
+    ("Sommerjobb", "QHSE Interns", "Internship"),
     ("Sommerjobb", "Internasjonal kundeservice", "Sommerjobb"),   # ikke «intern»
     ("Sommerjobb", "E24 søker sommervikarer", "Sommerjobb"),
     ("Winternship", "Analyst", "Vinterinternship"),
     ("Praksis", "Winternship i PwC", "Vinterinternship"),
-    ("Praksis", "QHSE Intern", "Praksis"),                         # bare Sommerjobb presiseres
+    ("Praksis", "QHSE Intern", "Internship"),                      # «intern» som eget ord
+    ("Praksis", "Praktikant", "Praksis"),                          # ingen internship-ord
     ("Trainee", "Business Trainees", "Trainee"),
 ])
 def test_presiser_type(kildetype, tittel, forventet):
@@ -71,6 +72,14 @@ def test_detaljer_fast_frist():
     assert d["bransje"] == "Ingeniør"
     assert d["fakta"] == {"Søknadsfrist": "29. november 2026", "Passer for": "3.–4. trinn"}
     assert d["beskrivelse"].startswith("Elektriske busser")
+
+
+def test_publiseringsdato_fra_annonsesiden(liste):
+    d = tolk_detaljer(les("annonse_dato.html"))
+    assert d["publisert"] == "2026-11-21"                # "datePosted" i JSON-LD
+    a = next(a for a in liste if a.url == TENIX)
+    berik(a, d)
+    assert a.publisert == "2026-11-21"
 
 
 def test_detaljer_lopende():

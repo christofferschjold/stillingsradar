@@ -21,7 +21,7 @@ def test_capgemini(annonser):
     a = annonser["Capgemini Invent"]
     assert a.tittel == "Capgemini Invent Summer Internship 2027"
     assert a.kilde == "NNU CBS"
-    assert a.stillingstype == "Sommerinternship"
+    assert a.stillingstype == "Internship"
     assert a.sted == "Oslo/Stavanger"            # fra linjen «Sted: Oslo/Stavanger»
     assert a.kildemerknader == []                # sikkert sted -> ingen merknad
     assert a.oppstart == "Sommeren 2027"         # fra tittelen
@@ -32,7 +32,7 @@ def test_capgemini(annonser):
 
 def test_ey_frist_uten_aarstall(annonser):
     a = annonser["EY"]
-    assert a.stillingstype == "Vinterinternship"
+    assert a.stillingstype == "Internship"
     assert a.sted == "Oslo, Trondheim, Stavanger, Drammen, Hønefoss"   # byer nevnt i teksten
     assert a.kildemerknader == ["Sted gjettet fra byer i teksten"]   # -> «Sjekk krav»
     assert a.oppstart == "Januar 2027"           # «Oppstart er januar 2027»
@@ -52,8 +52,8 @@ def test_gjett_selskap(tittel, selskap):
 
 
 @pytest.mark.parametrize("tittel, type_", [
-    ("PwC søker Winter Interns", "Vinterinternship"),
-    ("Summer Internship 2027", "Sommerinternship"),
+    ("PwC søker Winter Interns", "Internship"),
+    ("Summer Internship 2027", "Internship"),
     ("Sommerjobb i DNB", "Sommerjobb"),
     ("Sommerstudent 2027", "Sommerstudent"),
     ("Internship i Equinor", "Internship"),

@@ -39,7 +39,11 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
 
 - Annonsen er bare åpen for studenter på et bestemt studieår.
 - Graduate-, nyutdannet- og traineestillinger (ofte med fast oppstart etter endt utdanning). De utelukkes ikke, men merkes, slik config/filters.yaml gjør.
-- Vikariater og midlertidige stillinger (ikke sommer- eller vinterinternship) der ingen dato for arbeidsperioden er oppgitt.- Stedet er usikkert eller mangler.
+- Vikariater og midlertidige stillinger (ikke sommer- eller vinterinternship) der ingen dato for arbeidsperioden er oppgitt.
+- Stedet er usikkert eller mangler.
+- Brede sommerinternships uten fagord i tittelen, hos selskaper som ikke står i `relevante_selskaper` (f.eks. BAMA, Statsbygg). De slipper gjennom når annonseteksten nevner minst tre ulike fagord (økonomi, innkjøp, analyse, forretningsutvikling …) og flere fagord enn tekniske ord. Rene IT-, ingeniør- og laboratorieinternships faller fortsatt ut.
+
+Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved trykk på mobil), f.eks. «Nevner utdanningskrav eller studieår: «master»». Forklaringene er gruppenavnene i `sjekk_krav` i config/filters.yaml.
 
 ## Kilder
 
@@ -52,7 +56,9 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
 
 **Utelatt:**
 
-- FINN Jobb. Vilkårene tillater ikke automatisk innhenting. Dekkes i stedet av lagrede søk med e-postvarsel på FINN.
+- FINN Jobb. Vilkårene forbyr automatisk innhenting uten skriftlig tillatelse, så FINN skal ikke scrapes. Dekkes i stedet av lagrede søk med e-postvarsel på FINN, og av knappen «+ Legg til stilling» på nettsiden (se under).
+
+**Legg til stilling selv:** Når jeg er innlogget, vises knappen «+ Legg til stilling». Skjemaet har tittel, selskap, lenke, stillingstype, frist (dato eller «løpende»), sted (standard byen som vises) og oppstart (valgfri). Stillingene lagres i Supabase-tabellen `manuelle_jobber` (supabase/manuelle_jobber.sql, bare egne rader). De blandes inn i lista og sorteres som de andre, får merket «Lagt til selv», ✓ og ✗ virker på dem, og de forsvinner når fristen har gått ut.
 - Bindeleddet. Siden kan ikke leses automatisk (krever JavaScript, og /jobs/ gir feilmelding), og den er rettet mot Indøk-studenter ved NTNU.
 
 ## Oppdatering
@@ -64,7 +70,9 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
   3. Vurder om jeg er kvalifisert med nøkkelordregler (config/filters.yaml), ut fra profilen og reglene over.
   4. Fjern duplikater (samme selskap og tittel på tvers av kilder, etter normalisering).
   5. Fjern utløpte annonser og annonser som ikke lenger finnes hos kilden. Annonser jeg har huket av som søkt eller krysset ut, vises fortsatt i sine seksjoner fra et lagret øyeblikksbilde.
-  6. Lagre og vis «Sist oppdatert: dato, kl.» øverst på siden.
+  6. Lagre og vis «Sist oppdatert: dato, kl.» øverst på siden. jobs-fila får `meta.alle_kilder_ok` (true bare når alle kildene svarte).
+  7. Skriv docs/nye_<by>.json med annonsene som er sett første gang de siste 24 timene (tittel, selskap, frist og lenke, og et generert-tidspunkt). Den skal senere brukes til en daglig varsling på mobilen.
+  8. Skriv data/forkastet_<by>.md (gitignorert) med alle forkastede annonser: tittel, selskap, kilde, lenke og regelen som stoppet dem. «Nesten kvalifiserte» (stoppet av bare én regel) står øverst, så jeg kan se hva filteret misser.
 
 ## Sortering
 
@@ -86,15 +94,19 @@ Hver annonse vises som et kort med:
 
 - **Tittel** (stor skrift)
 - **Selskap**
-- **Stillingstype** (sommerinternship, vinterinternship, sommerjobb, vikariat osv.)
+- **«Lagt ut i dag»**, **«Lagt ut i går»** eller **«Lagt ut for X dager siden»**: kildens publiseringsdato når den finnes (Internship Norge, NAV, NNU CBS), ellers når annonsen ble sett første gang. For stillinger jeg har lagt til selv: datoen jeg la dem inn.
+- **Stillingstype** (internship, sommerjobb, vikariat osv.). «Internship» når tittelen inneholder internship, summer intern, sommerintern eller «intern» som eget ord, men ikke internrevisor, internrevisjon, internkontroll, internasjonal eller «intern revisjon/IT».
 - **Område** (f.eks. Revisjon, Økonomi og regnskap, Finans og investering, Bank og risiko, Rådgivning og strategi, Analyse, Forretningsutvikling, Logistikk og innkjøp, Energi). Hentes fra fagordet i tittelen, ellers fra selskapet i `relevante_selskaper`, ellers fra kildens bransje, men aldri fra annonseteksten. Finnes ingenting, står det «Ikke oppgitt».
 - **Sted**
 - **Oppstart**
 - **Søknadsfrist**, skrevet som «21. desember 2026, kl. 12:00» (uten klokkeslett vises bare datoen)
 - **Nedtelling:** Er det under 24 timer igjen, vises «I dag, kl. 12:00» eller «I morgen, kl. 12:00». Ellers vises kalenderdager, for eksempel «3 dager igjen». Fargen viser hvor mye det haster: rød ved 2 dager eller mindre, oransje ved 7 dager eller mindre, ellers nøytral.
 - **«Ny»-merke** på annonser som har kommet siden mitt forrige besøk (huskes per enhet)
-- **«Sjekk krav»-merke** der det er relevant
-- **Knapp: «Se annonse»**, som åpner den originale annonsen
+- **«Sjekk krav»-merke** der det er relevant, med forklaring i et tooltip
+- **«Lagt til selv»-merke** på stillinger jeg har lagt til
+- **Knapp: «Se annonse»**, som alltid åpner den originale annonsen i en ny fane
+
+Feltnavnene (Stillingstype, Område, Sted, Oppstart, Søknadsfrist) står i fet skrift. Ingenting står i kursiv.
 
 Informasjon som mangler, vises som «Ikke oppgitt».
 
@@ -103,13 +115,15 @@ Informasjon som mangler, vises som «Ikke oppgitt».
 - **Hake (✓):** Lyser lysegrønt når musepekeren holdes over. Klikk flytter annonsen til seksjonen «Søkt».
 - **Kryss (✗):** Lyser lyserødt når musepekeren holdes over. Klikk flytter annonsen til seksjonen «Krysset ut», og den kommer ikke tilbake i hovedlisten.
 
-Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de samme på PC og mobil. Sammen med avhukingen lagres et øyeblikksbilde av annonsen, så den vises selv etter at den er borte fra kilden.
+Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de samme på PC og mobil. Sammen med avhukingen lagres et øyeblikksbilde av annonsen, så «Søkt» vises selv etter at annonsen er borte fra kilden.
+
+**Krysset ut viser bare aktuelle annonser:** annonser som fortsatt finnes (i jobs-fila eller blant mine egne) og der fristen ikke har gått ut. Nettsiden sletter selv gamle krysset_ut-rader: når fristen har gått ut, eller når annonsen er borte og siste kjøring var vellykket for alle kilder (`meta.alle_kilder_ok`), så en kilde som feiler én natt ikke sletter kryssene. «Søkt»-rader slettes aldri.
 
 ## Layout
 
 - Rent og ryddig: lys bakgrunn, god luft, én dempet aksentfarge, moderne skrift.
-- Toppen: tittelen «Christoffer Schjolds stillingsradar», «Sist oppdatert», antall aktuelle annonser og et byvalg med to knapper: **Oslo** (standard) og **København**. Byen bytter uten at siden lastes på nytt, adressen får #oslo eller #kobenhavn (så bokmerker virker), og siste valg huskes på enheten.
-- Over annonsene, til høyre: «Sorter etter: Frist» (standard) eller «Nyeste først» (etter når annonsen ble sett første gang). Valget huskes på enheten.
+- Toppen: tittelen «Schjolds stillingsradar» (også i fanen, med et radarikon som favicon), «Sist oppdatert», antall aktuelle annonser og et byvalg med to knapper: **Oslo** (standard) og **København**. Byen bytter uten at siden lastes på nytt, adressen får #oslo eller #kobenhavn (så bokmerker virker), og siste valg huskes på enheten.
+- Over annonsene, til høyre: «Sorter etter: Frist» (standard) eller «Nyeste først» (etter samme dato som «Lagt ut …»; samme dag sorteres etter frist). Valget huskes på enheten.
 - Tre seksjoner: **Aktuelle** (hovedlisten), **Søkt** og **Krysset ut** (sammenfoldet nederst). Søkt og Krysset ut viser bare annonser fra byen som er valgt.
 - Kortene ligger to i bredden på PC og ett på mobil. Kortene i samme rad er like høye. Kilden vises ikke på kortet.
 - Fungerer på både PC og mobil.

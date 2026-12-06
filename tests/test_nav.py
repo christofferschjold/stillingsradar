@@ -147,6 +147,13 @@ def test_fast_ignoreres_naar_tittelen_sier_midlertidig(detaljer, tittel, fast):
     assert a.fast_stilling is fast
 
 
+def test_publiseringsdato(detaljer):
+    assert detaljer["publisert"] == "2026-11-20T00:56:47+01:00"
+    a = Annonse("Sommerjobb i regnskap", nav.KILDE, "https://arbeidsplassen.nav.no/stillinger/stilling/x")
+    nav.berik(a, detaljer)
+    assert a.publisert == "2026-11-20"
+
+
 def test_bransje_er_bare_forste_yrkeskategori(detaljer):
     d = dict(detaljer, yrke=["Bygg og anlegg / Andre ingeniører",
                              "Kontor og økonomi / Økonomi, statistikk og regnskap"])
@@ -168,8 +175,8 @@ def test_gamle_kandidater_ryddes_bort(tmp_path):
 
 
 @pytest.mark.parametrize("nav_type, tittel, forventet", [
-    ("Sesong", "Summer Internship 2027", "Sommerinternship"),
-    ("Engasjement", "Winter Interns", "Vinterinternship"),
+    ("Sesong", "Summer Internship 2027", "Internship"),
+    ("Engasjement", "Winter Interns", "Internship"),
     ("Annet", "Internship i Oslo kommune", "Internship"),
     ("Sesong", "Sommervikar i barnehage", "Sommerjobb"),
     ("Vikariat", "Vikar resepsjon", "Vikariat"),

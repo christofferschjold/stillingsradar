@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christoffer Schjolds stillingsradar</title>
+  <title>Schjolds stillingsradar</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <!-- Toppbanner: bildet bestemmer høyden (hele bildet vises), teksten ligger oppå. -->
@@ -18,7 +19,7 @@
     <div class="banner-innhold">
       <div class="ramme topp-innhold">
         <div class="topp-tekst">
-          <h1>Christoffer Schjolds stillingsradar</h1>
+          <h1>Schjolds stillingsradar</h1>
           <p class="topp-meta">
             <span id="sist-oppdatert">Laster annonser …</span>
             <span class="skille" aria-hidden="true">·</span>
@@ -39,13 +40,17 @@
     <section class="seksjon" aria-labelledby="overskrift-aktuelle">
       <div class="seksjon-hode">
         <h2 id="overskrift-aktuelle">Aktuelle <span class="teller" id="teller-aktuelle"></span></h2>
-        <label class="sortering">
-          Sorter etter:
-          <select id="sortering">
-            <option value="frist">Frist</option>
-            <option value="nyeste">Nyeste først</option>
-          </select>
-        </label>
+        <div class="seksjon-verktoy">
+          <!-- Vises bare når du er innlogget (stillingene lagres i Supabase). -->
+          <button type="button" id="legg-til-knapp" class="legg-til-knapp" hidden>+ Legg til stilling</button>
+          <label class="sortering">
+            Sorter etter:
+            <select id="sortering">
+              <option value="frist">Frist</option>
+              <option value="nyeste">Nyeste først</option>
+            </select>
+          </label>
+        </div>
       </div>
       <div id="liste-aktuelle" class="liste"></div>
     </section>
@@ -60,6 +65,40 @@
       <div id="liste-krysset" class="liste"></div>
     </details>
   </main>
+
+  <!-- Skjema for å legge til en stilling selv (f.eks. fra FINN). -->
+  <dialog id="legg-til" class="legg-til" aria-labelledby="legg-til-tittel">
+    <form id="legg-til-skjema" method="dialog" novalidate>
+      <h2 id="legg-til-tittel">Legg til stilling</h2>
+      <label>Tittel <span class="pakrevd" aria-hidden="true">*</span>
+        <input name="tittel" required maxlength="300" autocomplete="off"></label>
+      <label>Selskap
+        <input name="selskap" maxlength="200" autocomplete="off"></label>
+      <label>Lenke til annonsen <span class="pakrevd" aria-hidden="true">*</span>
+        <input name="url" type="url" required placeholder="https://…" autocomplete="off"></label>
+      <label>Stillingstype
+        <input name="stillingstype" list="typeforslag" maxlength="80" autocomplete="off"></label>
+      <datalist id="typeforslag">
+        <option value="Internship"><option value="Sommerjobb"><option value="Vikariat">
+        <option value="Deltid"><option value="Engasjement"><option value="Trainee">
+      </datalist>
+      <fieldset class="frist-valg">
+        <legend>Søknadsfrist <span class="pakrevd" aria-hidden="true">*</span></legend>
+        <label class="inline"><input type="radio" name="fristtype" value="dato" checked> Dato</label>
+        <input name="frist" type="date" aria-label="Fristdato">
+        <label class="inline"><input type="radio" name="fristtype" value="lopende"> Løpende</label>
+      </fieldset>
+      <label>Sted
+        <input name="sted" value="Oslo" maxlength="100" autocomplete="off"></label>
+      <label>Oppstart (valgfri)
+        <input name="oppstart" maxlength="100" placeholder="F.eks. juni 2027" autocomplete="off"></label>
+      <p id="legg-til-feil" class="skjema-feil" role="alert" hidden></p>
+      <div class="skjema-knapper">
+        <button type="button" id="legg-til-avbryt" class="sekundar">Avbryt</button>
+        <button type="submit" id="legg-til-lagre">Lagre</button>
+      </div>
+    </form>
+  </dialog>
 
   <footer class="ramme fot">
     <div class="innlogging">
@@ -77,7 +116,7 @@
 
   <!-- Supabase-biblioteket (fast versjon), så oppsettet, så selve siden. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="config.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

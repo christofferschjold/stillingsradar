@@ -460,6 +460,72 @@ def test_kildemerknader_gir_sjekk_krav(regler):
     assert vurder(a, regler).sjekk_krav_grunner == v.sjekk_krav_grunner   # dobles ikke
 
 
+# --- Brede sommerinternships (punkt 2) ---
+
+BRED_TEKST = ("Som sommerstudent jobber du med prosjekter innen økonomi, innkjøp og logistikk, "
+              "forretningsutvikling og analyse. Noen prosjekter handler om IT.")
+
+
+def test_bredt_sommerinternship_slipper_gjennom_med_sjekk_krav(regler):
+    v = vurder(lag("Søk Summer Internship i BAMA!", selskap="BAMA Gruppen AS",
+                   bransje="Teknologi", tekst=BRED_TEKST), regler)
+    assert v.med
+    assert "Bredt sommerinternship – sjekk at prosjektene passer" in v.sjekk_krav_grunner
+    assert v.omrade is None                      # område aldri fra teksten
+
+
+def test_rent_teknisk_sommerinternship_faller_ut(regler):
+    tekst = ("Du jobber med software, maskinlæring og infrastruktur sammen med ingeniører. "
+             "Noe økonomi og analyse.")
+    v = vurder(lag("Summer Internship 2027", selskap="Tenix", bransje="Ingeniør", tekst=tekst), regler)
+    assert not v.med and v.grunn == "Internship uten relevant bransje eller selskap"
+
+
+def test_bredt_gjelder_bare_sommerinternships(regler):
+    v = vurder(lag("Product and go-to-market internship", bransje="Teknologi", tekst=BRED_TEKST), regler)
+    assert not v.med
+
+
+def test_for_faa_fagord_i_teksten(regler):
+    v = vurder(lag("Summer Internship 2027", bransje="Ingeniør", tekst="Litt økonomi og analyse."), regler)
+    assert not v.med
+
+
+# --- Forklaring av «Sjekk krav» (punkt 7) ---
+
+def test_forklar_sjekk_krav(regler):
+    from scraper.filtrering import forklar_sjekk_krav
+    grunner = ["Usikkert sted: Asker", "Tekst: «master»", "Tekst: «bachelorgrad»",
+               "Tittel: «trainee»", "Tekst: «python»", "Arbeidsperiode ikke oppgitt"]
+    assert forklar_sjekk_krav(grunner, regler) == [
+        "Usikkert sted: Asker",
+        "Arbeidsperiode ikke oppgitt",
+        "Nevner utdanningskrav eller studieår: «master», «bachelorgrad»",
+        "Tittelen tyder på trainee- eller graduateprogram: «trainee»",
+        "Nevner tekniske ferdigheter: «python»",
+    ]
+
+
+def test_sjekk_krav_grupper_leses_fra_yaml(regler):
+    assert regler.sjekk_forklaring["gpa"] == "Nevner utdanningskrav eller studieår"
+    assert regler.sjekk_forklaring["salg"] == "Tittelen tyder på kommunikasjon eller salg"
+    assert {o for o, _ in regler.sjekk_tekst.monstre} >= {"master", "commission", "mandarin"}
+
+
+# --- Alle brudd (rapporten over forkastede, punkt 3) ---
+
+def test_alle_brudd_finner_alle_regler(regler):
+    from scraper.filtrering import alle_brudd
+    a = lag("Senior Sommerjobb", sted="Bergen")
+    assert alle_brudd(a, regler) == ["Ikke Oslo: Bergen", "Tittel: «senior»", "Ingen karriereord i tittelen"]
+
+
+def test_alle_brudd_nesten_kvalifisert(regler):
+    from scraper.filtrering import alle_brudd
+    assert alle_brudd(lag("Sommerjobb i regnskap", sted="Bergen"), regler) == ["Ikke Oslo: Bergen"]
+    assert alle_brudd(lag("Sommerjobb i regnskap"), regler) == []
+
+
 # --- Byer ---
 
 def test_kobenhavn_har_egne_stedsregler():
@@ -496,4 +562,6 @@ def test_anvend_skriver_til_annonsen(regler):
     assert a.sjekk_krav is True
     assert a.relevans == 3 + 2                         # finans + type_bonus
     assert a.omrade == "Finans og investering"
-    assert "sjekk_krav_grunner" not in a.til_dict()   # internt felt, ikke i jobs.json
+    assert "sjekk_krav_grunner" not in a.til_dict()   # interne koder, ikke i jobs.json
+    assert "sjekk_krav_forklaring" in a.til_dict()    # de lesbare grunnene er med
+    assert "publisert" in a.til_dict()

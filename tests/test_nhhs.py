@@ -39,7 +39,7 @@ def test_bcg_internship(liste):
 
 def test_bdo_sommerinternship(liste):
     a = liste["2129"]
-    assert a.stillingstype == "Sommerinternship"
+    assert a.stillingstype == "Internship"
     assert a.sted == "Møre og Romsdal"
     assert a.trinn == [3, 4, 5]                 # minyear 3, ingen maxyear
 
@@ -70,8 +70,8 @@ def test_lag_trinn(lav, hoy, trinn):
 
 
 @pytest.mark.parametrize("kildetype, tittel, forventet", [
-    ("internship", "Bli summer intern hos BDO", "Sommerinternship"),
-    ("internship", "Winter Internship", "Vinterinternship"),
+    ("internship", "Bli summer intern hos BDO", "Internship"),
+    ("internship", "Winter Internship", "Internship"),
     ("internship", "GTM - Internship hos Watchdog", "Internship"),
     ("full-time", "Associate", "Heltid"),
     ("part-time", "Økonomimedarbeider", "Deltid"),

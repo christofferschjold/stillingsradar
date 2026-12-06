@@ -16,7 +16,7 @@ from scraper.datoer import finn_frist_i_tekst
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.tekst import normaliser
-from scraper.tolking import finn_oppstart
+from scraper.tolking import er_internship_tittel, finn_oppstart
 
 KILDE = "NNU CBS"
 API = "https://nnu-cbs.dk/wp-json/wp/v2"
@@ -75,6 +75,7 @@ def tolk_post(post: dict) -> Annonse:
         tittel=tittel,
         kilde=KILDE,
         url=post["link"],
+        publisert=publisert.isoformat(),
         selskap=gjett_selskap(tittel),
         stillingstype=gjett_stillingstype(tittel),
         sted=sted,
@@ -113,11 +114,7 @@ def gjett_stillingstype(tittel: str) -> str | None:
         return "Sommerstudent"
     if re.search(r"sommerjobb|summer job", t):
         return "Sommerjobb"
-    if re.search(r"vinter|winter|jule", t) and "intern" in t:
-        return "Vinterinternship"
-    if re.search(r"sommer|summer", t) and "intern" in t:
-        return "Sommerinternship"
-    if "intern" in t:
+    if er_internship_tittel(tittel):
         return "Internship"
     if "trainee" in t:
         return "Trainee"

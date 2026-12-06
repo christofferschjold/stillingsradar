@@ -60,12 +60,83 @@ def _skriv_json(sti: Path, data) -> None:
     sti.write_text(tekst + "\n", encoding="utf-8", newline="\n")
 
 
-def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path) -> None:
-    """Skriver annonsene (bare de offentlige feltene) og tidspunktet for oppdateringen."""
+def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path,
+               kildestatus: dict[str, str] | None = None) -> None:
+    """Skriver annonsene (bare de offentlige feltene), tidspunktet og status for kildene.
+
+    meta.alle_kilder_ok er True bare når alle kildene svarte. Nettsiden sletter
+    gamle «krysset ut»-rader for annonser som er borte, bare når den er True –
+    så en kilde som feiler én natt, ikke sletter kryssene.
+    """
+    kildestatus = kildestatus or {}
     _skriv_json(sti, {
         "sist_oppdatert": tidspunkt.isoformat(timespec="seconds"),
+        "meta": {
+            "alle_kilder_ok": bool(kildestatus) and all(s == "ok" for s in kildestatus.values()),
+            "kilder": kildestatus,
+        },
         "annonser": [a.til_dict() for a in annonser],
     })
+
+
+def skriv_nye(annonser: list[Annonse], tidspunkt: datetime, sti: Path, timer: int = 24) -> list[Annonse]:
+    """Annonser sett første gang de siste `timer` timene (grunnlag for daglige varsler)."""
+    grense = tidspunkt - timedelta(hours=timer)
+    nye = [a for a in annonser if a.forst_sett and datetime.fromisoformat(a.forst_sett) >= grense]
+    _skriv_json(sti, {
+        "generert": tidspunkt.isoformat(timespec="seconds"),
+        "timer": timer,
+        "annonser": [{"tittel": a.tittel, "selskap": a.selskap, "frist": a.frist,
+                      "lopende_frist": a.lopende_frist, "url": a.url} for a in nye],
+    })
+    return nye
+
+
+def skriv_forkastet(rader: list[dict], tidspunkt: datetime, bynavn: str, sti: Path) -> None:
+    """Markdown-rapport over forkastede annonser. «Nesten kvalifiserte» (bare én regel) øverst.
+
+    rader: [{"tittel", "selskap", "kilde", "url", "brudd": [regel, ...]}]
+    """
+    def celle(tekst) -> str:
+        return str(tekst or "Ikke oppgitt").replace("|", "\\|").replace("\n", " ")
+
+    def tabell(liste: list[dict], vis_alle_brudd: bool) -> list[str]:
+        linjer = ["| Tittel | Selskap | Kilde | Regel | Lenke |", "|---|---|---|---|---|"]
+        for r in liste:
+            regel = "; ".join(r["brudd"]) if vis_alle_brudd else r["brudd"][0]
+            linjer.append(f"| {celle(r['tittel'])} | {celle(r['selskap'])} | {celle(r['kilde'])} "
+                          f"| {celle(regel)} | [Se annonse]({r['url']}) |")
+        return linjer
+
+    utlopt = [r for r in rader if "Utløpt" in r["brudd"]]
+    resten = [r for r in rader if "Utløpt" not in r["brudd"]]
+    nesten = sorted([r for r in resten if len(r["brudd"]) == 1], key=lambda r: (r["brudd"][0], r["tittel"]))
+    flere = sorted([r for r in resten if len(r["brudd"]) > 1], key=lambda r: (len(r["brudd"]), r["tittel"]))
+
+    linjer = [
+        f"# Forkastede annonser – {bynavn}",
+        "",
+        f"Generert {tidspunkt.strftime('%d.%m.%Y kl. %H:%M')}. {len(rader)} forkastet:",
+        f"{len(nesten)} nesten kvalifiserte, {len(flere)} som bryter flere regler, {len(utlopt)} utløpte.",
+        "",
+        "Annonser som ble forkastet før annonsesiden ble hentet, er bare vurdert på tittel og sted,",
+        "så tekstregler kan ha slått til i tillegg. Duplikater står ikke her.",
+        "",
+        f"## Nesten kvalifiserte – stoppet av bare én regel ({len(nesten)})",
+        "",
+        *tabell(nesten, vis_alle_brudd=False),
+        "",
+        f"## Bryter flere regler ({len(flere)})",
+        "",
+        *tabell(flere, vis_alle_brudd=True),
+        "",
+        f"## Utløpte ({len(utlopt)})",
+        "",
+        *tabell(utlopt, vis_alle_brudd=True),
+        "",
+    ]
+    sti.parent.mkdir(parents=True, exist_ok=True)
+    sti.write_text("\n".join(linjer), encoding="utf-8", newline="\n")
 
 
 def les_forst_sett(sti: Path) -> dict:

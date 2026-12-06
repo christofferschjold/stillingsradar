@@ -9,7 +9,8 @@ from dataclasses import dataclass, field
 # Feltene som skrives til docs/jobs.json, i fast rekkefølge (se CLAUDE.md).
 DATAMODELL_FELT = (
     "id", "tittel", "selskap", "stillingstype", "omrade", "sted", "oppstart",
-    "frist", "lopende_frist", "kilde", "url", "forst_sett", "sjekk_krav", "relevans",
+    "frist", "lopende_frist", "kilde", "url", "forst_sett", "publisert",
+    "sjekk_krav", "sjekk_krav_forklaring", "relevans",
 )
 
 
@@ -30,7 +31,10 @@ class Annonse:
     frist: str | None = None
     lopende_frist: bool = False
     forst_sett: str | None = None    # når vi så annonsen første gang (ISO 8601)
+    publisert: str | None = None     # kildens publiseringsdato «2026-11-21», hvis kilden oppgir den
     sjekk_krav: bool = False
+    # Lesbare grunner til «Sjekk krav», vises i tooltipet på nettsiden.
+    sjekk_krav_forklaring: list[str] = field(default_factory=list)
     relevans: int = 0
     id: str = ""                     # settes ved dedup (fase 6)
 

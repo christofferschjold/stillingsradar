@@ -141,11 +141,46 @@ def test_annonseside_som_feiler_gir_sjekk_krav(tmp_path):
     assert "Annonsesiden kunne ikke leses" in a.sjekk_krav_grunner
 
 
+def test_meta_nye_og_forkastet_rapport(tmp_path):
+    kilde, _ = falsk_kilde()
+    kjor([kilde, kilde_som_feiler()], NAA, **stier(tmp_path))
+
+    data = json.loads((tmp_path / "jobs.json").read_text(encoding="utf-8"))
+    assert data["meta"] == {"alle_kilder_ok": False, "kilder": {"Falsk": "ok", "Nede": "feil"}}
+
+    nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
+    assert nye["generert"] == "2026-11-27T13:00:00+01:00"
+    assert sorted(a["url"] for a in nye["annonser"]) == ["https://a", "https://e"]
+    assert set(nye["annonser"][0]) == {"tittel", "selskap", "frist", "lopende_frist", "url"}
+
+    rapport = (tmp_path / "forkastet_oslo.md").read_text(encoding="utf-8")
+    nesten = rapport.split("## Nesten kvalifiserte")[1].split("## Bryter flere regler")[0]
+    assert "https://c" in nesten                     # bare «Ikke Oslo: Bergen»
+    assert "https://b" in rapport.split("## Utløpte")[1]
+
+
+def test_alle_kilder_ok(tmp_path):
+    kilde, _ = falsk_kilde()
+    kjor([kilde], NAA, **stier(tmp_path))
+    data = json.loads((tmp_path / "jobs.json").read_text(encoding="utf-8"))
+    assert data["meta"]["alle_kilder_ok"] is True
+
+
+def test_nye_er_bare_siste_24_timer(tmp_path):
+    from datetime import timedelta
+    kilde, _ = falsk_kilde()
+    kjor([kilde], NAA, **stier(tmp_path))
+    kjor([kilde], NAA + timedelta(hours=25), **stier(tmp_path))
+    nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
+    assert nye["annonser"] == []                     # sett første gang for over 24 timer siden
+
+
 def test_by_uten_kilder_skriver_tom_datafil(tmp_path):
     jobs = tmp_path / "jobs_kobenhavn.json"
     assert kjor(naa=NAA, jobs_sti=jobs, by="kobenhavn") == []
     data = json.loads(jobs.read_text(encoding="utf-8"))
-    assert data == {"sist_oppdatert": "2026-11-27T13:00:00+01:00", "annonser": []}
+    assert data == {"sist_oppdatert": "2026-11-27T13:00:00+01:00",
+                    "meta": {"alle_kilder_ok": False, "kilder": {}}, "annonser": []}
 
 
 def test_byene_har_egne_datafiler():

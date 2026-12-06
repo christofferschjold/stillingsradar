@@ -101,11 +101,34 @@ function sammenlignFrist(x, y, naa) {
   return 0;
 }
 
-/** «frist» (standard) eller «nyeste» (sist funnet først; ved likhet etter frist). */
+/** Når annonsen ble lagt ut (ms): kildens publiseringsdato, ellers «først sett».
+ *  For stillinger du har lagt til selv: tidspunktet du la dem inn. */
+function lagtUtMs(a) {
+  if (!a.manuell && /^\d{4}-\d{2}-\d{2}/.test(a.publisert || "")) {
+    const [aar, mnd, dag] = a.publisert.slice(0, 10).split("-").map(Number);
+    return osloTilMs(aar, mnd, dag, 12, 0);       // midt på dagen: bare datoen er kjent
+  }
+  return Date.parse(a.forst_sett) || 0;
+}
+
+/** «Lagt ut i dag», «Lagt ut i går» eller «Lagt ut for 5 dager siden» (kalenderdager i Oslo). */
+function lagtUtTekst(a, naa) {
+  const ms = lagtUtMs(a);
+  if (!ms) return null;
+  const dager = Math.max(0, dagnummer(naa) - dagnummer(ms));
+  if (dager === 0) return "Lagt ut i dag";
+  if (dager === 1) return "Lagt ut i går";
+  return `Lagt ut for ${dager} dager siden`;
+}
+
+/** «frist» (standard) eller «nyeste» (sist lagt ut først; ved samme dag etter frist). */
 function sorter(annonser, naa, maate = "frist") {
-  const forstSett = (a) => Date.parse(a.forst_sett) || 0;
-  return [...annonser].sort((x, y) =>
-    (maate === "nyeste" ? forstSett(y) - forstSett(x) : 0) || sammenlignFrist(x, y, naa));
+  if (maate === "nyeste") {
+    return [...annonser].sort((x, y) =>
+      (dagnummer(lagtUtMs(y)) - dagnummer(lagtUtMs(x))) || (lagtUtMs(y) - lagtUtMs(x))
+      || sammenlignFrist(x, y, naa));
+  }
+  return [...annonser].sort((x, y) => sammenlignFrist(x, y, naa));
 }
 
 // Valget i «Sorter etter» huskes per enhet.
@@ -247,11 +270,41 @@ function ikon(navn) {
   return svg;
 }
 
-/** Ett faktafelt: liten etikett over verdien. */
+/** Ett faktafelt: etikett (fet) over verdien. */
 function fakt(navn, verdi) {
   const dd = el("dd", { text: verdi || IKKE_OPPGITT });
   if (!verdi) dd.classList.add("mangler");
   return el("div", { class: "fakt" }, el("dt", { text: navn }), dd);
+}
+
+/** «Sjekk krav»-merket med et eget tooltip som forklarer hvorfor.
+ *  Et eget element (ikke bare title=) så forklaringen også vises ved trykk på mobil. */
+let tooltipNr = 0;
+function sjekkKravMerke(a) {
+  const forklaring = (a.sjekk_krav_forklaring && a.sjekk_krav_forklaring.length)
+    ? a.sjekk_krav_forklaring : ["Les kravene i annonsen nøye."];
+  const id = `tips-${++tooltipNr}`;
+  const tips = el("span", { class: "tooltip", role: "tooltip", id });
+  if (forklaring.length === 1) tips.textContent = forklaring[0];
+  else tips.append(el("ul", {}, ...forklaring.map((f) => el("li", { text: f }))));
+  const knapp = el("button", { type: "button", class: "merke merke-sjekk", "aria-describedby": id,
+                               "aria-expanded": "false", text: "Sjekk krav" });
+  knapp.addEventListener("click", (hendelse) => {
+    hendelse.stopPropagation();                  // ikke lukk med en gang (se lukkTooltips)
+    const apen = !wrapper.classList.contains("apen");
+    lukkTooltips();
+    wrapper.classList.toggle("apen", apen);
+    knapp.setAttribute("aria-expanded", String(apen));
+  });
+  const wrapper = el("span", { class: "tips-wrapper" }, knapp, tips);
+  return wrapper;
+}
+
+function lukkTooltips() {
+  for (const w of document.querySelectorAll(".tips-wrapper.apen")) {
+    w.classList.remove("apen");
+    w.querySelector("button").setAttribute("aria-expanded", "false");
+  }
 }
 
 function fristTekst(a) {
@@ -265,8 +318,9 @@ function lagKort(a, status, { naa, forrige }) {
   if (forrige && a.forst_sett && Date.parse(a.forst_sett) > forrige) {
     merker.append(el("span", { class: "merke merke-ny", text: "Ny" }));
   }
+  if (a.manuell) merker.append(el("span", { class: "merke merke-manuell", text: "Lagt til selv" }));
   if (a.lopende_frist) merker.append(el("span", { class: "merke merke-snarest", text: "Søk snarest" }));
-  if (a.sjekk_krav) merker.append(el("span", { class: "merke merke-sjekk", text: "Sjekk krav" }));
+  if (a.sjekk_krav) merker.append(sjekkKravMerke(a));
 
   const hake = el("button", {
     class: "firkant hake", type: "button",
@@ -284,7 +338,7 @@ function lagKort(a, status, { naa, forrige }) {
   hake.addEventListener("click", () => endreStatus(a, status === "sokt" ? null : "sokt"));
   kryss.addEventListener("click", () => endreStatus(a, status === "krysset_ut" ? null : "krysset_ut"));
 
-  // Faktafeltene ligger i to små kolonner. Kilden står som liten tekst nederst.
+  // Faktafeltene ligger i to små kolonner.
   const fakta = el("dl", { class: "fakta" });
   for (const [navn, verdi] of [
     ["Stillingstype", a.stillingstype], ["Område", a.omrade], ["Sted", a.sted],
@@ -305,7 +359,8 @@ function lagKort(a, status, { naa, forrige }) {
       el("div", { class: "kort-hode" },
         merker,
         el("h3", { text: a.tittel }),
-        el("p", { class: "selskap", text: a.selskap || IKKE_OPPGITT })),
+        el("p", { class: "selskap", text: a.selskap || IKKE_OPPGITT }),
+        el("p", { class: "lagt-ut", text: lagtUtTekst(a, naa) || "" })),
       el("div", { class: "knapper" }, hake, kryss)),
     fakta,
     bunn);
@@ -314,24 +369,41 @@ function lagKort(a, status, { naa, forrige }) {
 
 // ================================================================ Tegning av siden
 
-let tilstand = { by: "oslo", annonser: [], statuser: {}, sistOppdatert: null, forrige: null,
-                 sortering: "frist", varsel: null };
+let tilstand = { by: "oslo", annonser: [], manuelle: [], meta: {}, statuser: {}, sistOppdatert: null,
+                 forrige: null, sortering: "frist", varsel: null };
+
+/** Er fristen passert? (Løpende frist eller ingen frist = ikke utløpt.) */
+function erUtlopt(a, naa) {
+  const f = a && !a.lopende_frist ? lesFrist(a.frist) : null;
+  return !!f && f.ms < naa;
+}
+
+/** Annonsene for byen nå: fra jobs-fila pluss de du har lagt til selv (uten utløpte). */
+function gjeldendeAnnonser(naa) {
+  const egne = tilstand.manuelle.filter((a) => a.by === tilstand.by && !erUtlopt(a, naa));
+  return [...tilstand.annonser, ...egne];
+}
 
 function tegn() {
   const naa = Date.now();
-  const iJobs = new Map(tilstand.annonser.map((a) => [a.id, a]));
+  const alle = gjeldendeAnnonser(naa);
+  const iListen = new Map(alle.map((a) => [a.id, a]));
   const aktuelle = [], sokt = [], krysset = [];
 
-  for (const a of tilstand.annonser) {
+  for (const a of alle) {
     if (!tilstand.statuser[a.id]) aktuelle.push(a);
   }
-  // Søkt og krysset ut: nyeste data fra jobs.json hvis annonsen fortsatt finnes,
-  // ellers øyeblikksbildet som ble lagret ved avhukingen. Bare den valgte byen vises.
+  // Søkt: nyeste data hvis annonsen fortsatt finnes, ellers øyeblikksbildet fra avhukingen.
+  // Krysset ut: bare annonser som fortsatt finnes og ikke har utløpt.
+  // Bare den valgte byen vises.
   for (const [id, rad] of Object.entries(tilstand.statuser)) {
     if ((rad.job?.by || "oslo") !== tilstand.by) continue;
-    const a = iJobs.get(id) || rad.job;
-    if (!a) continue;
-    (rad.status === "sokt" ? sokt : krysset).push(a);
+    if (rad.status === "sokt") {
+      const a = iListen.get(id) || rad.job;
+      if (a) sokt.push(a);
+    } else if (iListen.has(id) && !erUtlopt(iListen.get(id), naa)) {
+      krysset.push(iListen.get(id));
+    }
   }
 
   const valg = { naa, forrige: tilstand.forrige };
@@ -363,6 +435,141 @@ async function endreStatus(annonse, nyStatus) {
     visMelding("Kunne ikke lagre avhukingen. Sjekk nettforbindelsen og prøv igjen.");
   }
   tegn();
+}
+
+/** Sletter gamle «krysset ut»-rader for byen som vises (punkt 4). «Søkt»-rader slettes aldri.
+ *
+ *  En krysset_ut-rad slettes når
+ *   - fristen har gått ut, eller
+ *   - annonsen ikke finnes lenger OG siste kjøring var vellykket for alle kilder
+ *     (meta.alle_kilder_ok), så en kilde som feiler én natt ikke sletter kryssene.
+ *  Egne stillinger (m-…) slettes når de er borte fra lista over egne stillinger.
+ */
+async function ryddKryss() {
+  const naa = Date.now();
+  const iListen = new Map(gjeldendeAnnonser(naa).map((a) => [a.id, a]));
+  const egneIder = new Set(tilstand.manuelle.map((a) => a.id));
+  const slettes = [];
+  for (const [id, rad] of Object.entries(tilstand.statuser)) {
+    if (rad.status !== "krysset_ut" || (rad.job?.by || "oslo") !== tilstand.by) continue;
+    const annonse = iListen.get(id) || rad.job;
+    const borte = !iListen.has(id);
+    const egen = id.startsWith("m-");
+    if (erUtlopt(annonse, naa)
+        || (borte && egen && tilstand.manuelleLastet && !egneIder.has(id))
+        || (borte && !egen && tilstand.meta.alle_kilder_ok === true)) {
+      slettes.push(id);
+    }
+  }
+  if (!slettes.length) return;
+  try {
+    for (const id of slettes) await Lager.fjern(id);
+    console.info(`Slettet ${slettes.length} gamle «krysset ut»-rader.`);
+  } catch (feil) {
+    console.error("Kunne ikke slette gamle kryss:", feil);
+  }
+  tilstand.statuser = await hentStatuser();
+}
+
+
+// ================================================================ Stillinger du legger til selv
+
+/** Gjør en rad i manuelle_jobber om til en annonse med samme felt som i jobs-fila. */
+function manuellTilAnnonse(r) {
+  return {
+    id: `m-${r.id}`, rad_id: r.id, manuell: true, by: r.by || "oslo",
+    tittel: r.tittel, selskap: r.selskap, stillingstype: r.stillingstype, omrade: null,
+    sted: r.sted, oppstart: r.oppstart, frist: r.lopende_frist ? null : r.frist,
+    lopende_frist: !!r.lopende_frist, kilde: "Lagt til selv", url: r.url,
+    forst_sett: r.opprettet, publisert: null, sjekk_krav: false, sjekk_krav_forklaring: [], relevans: 0,
+  };
+}
+
+const ManuelleJobber = {
+  /** Henter dine egne stillinger. Uten innlogging (eller før tabellen finnes): tom liste. */
+  async hent() {
+    if (!sb || !bruker) { tilstand.manuelleLastet = false; return []; }
+    const { data, error } = await sb.from("manuelle_jobber").select("*").order("opprettet");
+    if (error) {
+      tilstand.manuelleLastet = false;
+      if (!erManglendeTabell(error)) throw error;
+      console.warn("Tabellen manuelle_jobber finnes ikke ennå (kjør supabase/manuelle_jobber.sql).");
+      return [];
+    }
+    tilstand.manuelleLastet = true;
+    return data.map(manuellTilAnnonse);
+  },
+
+  async leggTil(felt) {
+    const { error } = await sb.from("manuelle_jobber").insert({ ...felt, user_id: bruker.id });
+    if (error) throw error;
+  },
+};
+
+function erManglendeTabell(feil) {
+  return feil?.code === "42P01" || feil?.code === "PGRST205"
+    || /does not exist|could not find the table/i.test(feil?.message || "");
+}
+
+async function lastManuelle() {
+  try {
+    tilstand.manuelle = await ManuelleJobber.hent();
+  } catch (feil) {
+    console.error(feil);
+    tilstand.manuelle = [];
+  }
+  document.getElementById("legg-til-knapp").hidden = !bruker;
+}
+
+function koblLeggTil() {
+  const dialog = document.getElementById("legg-til");
+  const skjema = document.getElementById("legg-til-skjema");
+  const feilfelt = document.getElementById("legg-til-feil");
+  const lagre = document.getElementById("legg-til-lagre");
+  const visFeil = (tekst) => { feilfelt.textContent = tekst; feilfelt.hidden = !tekst; };
+
+  document.getElementById("legg-til-knapp").addEventListener("click", () => {
+    skjema.reset();
+    skjema.elements.sted.value = BYER[tilstand.by].navn;   // standard: byen som vises
+    visFeil("");
+    dialog.showModal();
+    skjema.elements.tittel.focus();
+  });
+  document.getElementById("legg-til-avbryt").addEventListener("click", () => dialog.close());
+
+  skjema.addEventListener("submit", async (hendelse) => {
+    hendelse.preventDefault();
+    const f = skjema.elements;
+    const lopende = f.fristtype.value === "lopende";
+    const url = f.url.value.trim();
+    if (!f.tittel.value.trim()) return visFeil("Skriv inn en tittel.");
+    if (!/^https?:\/\/\S+$/i.test(url)) return visFeil("Lenken må begynne med https:// eller http://.");
+    if (!lopende && !f.frist.value) return visFeil("Velg en fristdato, eller kryss av for «Løpende».");
+    lagre.disabled = true;
+    try {
+      await ManuelleJobber.leggTil({
+        by: tilstand.by,
+        tittel: f.tittel.value.trim(),
+        selskap: f.selskap.value.trim() || null,
+        url,
+        stillingstype: f.stillingstype.value.trim() || null,
+        frist: lopende ? null : f.frist.value,      // «2026-12-21» fra datofeltet
+        lopende_frist: lopende,
+        sted: f.sted.value.trim() || null,
+        oppstart: f.oppstart.value.trim() || null,
+      });
+      dialog.close();
+      await lastManuelle();
+      tegn();
+    } catch (feil) {
+      console.error(feil);
+      visFeil(erManglendeTabell(feil)
+        ? "Tabellen manuelle_jobber finnes ikke ennå. Kjør supabase/manuelle_jobber.sql i Supabase."
+        : "Kunne ikke lagre stillingen. Prøv igjen.");
+    } finally {
+      lagre.disabled = false;
+    }
+  });
 }
 
 /** Henter avhukingene fra det aktive lageret. Feiler Supabase, vises en melding. */
@@ -432,6 +639,8 @@ async function startSupabase() {
       bruker = ny;
       if (bruker) await flyttLokaleAvhukinger();
       tilstand.statuser = await hentStatuser();
+      await lastManuelle();
+      await ryddKryss();
       oppdaterInnlogging();
       tegn();
     }, 0);
@@ -575,12 +784,14 @@ async function velgBy(by) {
   visBannerbilde(by);
   tilstand.forrige = forrigeBesok(Date.now(), by);
   await lastAnnonser(by);
+  await ryddKryss();
   tegn();
 }
 
 async function lastAnnonser(by) {
   const oppsett = BYER[by];
   tilstand.annonser = [];
+  tilstand.meta = {};                         // ukjent kildestatus -> ingenting slettes
   tilstand.sistOppdatert = null;
   // Et varsel fra oppstarten går foran meldingen om at byen er under arbeid.
   if (tilstand.varsel) visMelding(tilstand.varsel);
@@ -592,6 +803,7 @@ async function lastAnnonser(by) {
     const data = await svar.json();
     if (tilstand.by !== by) return;          // brukeren har byttet by mens vi ventet
     tilstand.annonser = data.annonser || [];
+    tilstand.meta = data.meta || {};
     tilstand.sistOppdatert = data.sist_oppdatert;
   } catch (feil) {
     if (!oppsett.underArbeid) visMelding("Kunne ikke laste annonsene. Prøv å laste siden på nytt.");
@@ -629,9 +841,15 @@ async function start() {
   // som må leses før byen settes i adressen.
   await startSupabase();
   koblInnlogging();
+  koblLeggTil();
   oppdaterInnlogging();
 
+  // Tooltips («Sjekk krav») lukkes ved klikk utenfor og med Escape.
+  document.addEventListener("click", lukkTooltips);
+  document.addEventListener("keydown", (h) => { if (h.key === "Escape") lukkTooltips(); });
+
   tilstand.statuser = await hentStatuser();
+  await lastManuelle();
   await velgBy(startBy());
   forhandslastBilder();
   // Tegn på nytt hvert 5. minutt, så nedtellingen og «innen 7 dager» holder seg riktige.

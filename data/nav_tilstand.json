@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/cfd972d6-4de8-4a20-ac31-a517f205de8f",
+ "neste_url": "/api/v1/feed/c450d291-864f-4581-997a-b55ca4ec067c",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -25,35 +25,59 @@
    "kommune": "OSLO",
    "sist_endret": "2026-11-05T10:54:43.150768+01:00"
   },
-  "61ea258f-9bcb-40ad-a54d-f5d73ccb6452": {
-   "tittel": "Forretningsutvikler (vikariat)",
-   "selskap": "Generasjon M",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-13T09:59:19.453882+01:00"
-  },
-  "f7b7da68-7bda-49e8-9b04-5c7e81e85bcc": {
-   "tittel": "Toårig engasjement rådgiver/spesialrådgiver energi og grønn næringstransport i Osloregionen",
-   "selskap": "Osloregionen, Oslo kommune, Byrådsavdelingene",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-13T08:00:02.750674+01:00"
-  },
   "498094ba-6064-4359-82cd-4ddc1f06e75f": {
    "tittel": "Summer internship 2027",
    "selskap": "Forsvarsbygg",
    "kommune": "OSLO",
    "sist_endret": "2026-11-19T13:46:34.295977+01:00"
   },
-  "229f7c2e-8ba3-4eb3-9085-4b316d798cf6": {
-   "tittel": "Konsulent/førstekonsulent (50 % midlertidig stilling)",
-   "selskap": "Kunsthøgskolen i Oslo ",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-24T10:57:24.68903+01:00"
-  },
   "245c9cae-6ded-4e8a-a694-6a3b1bdbd94d": {
    "tittel": "Vil du lede strategiske anbudsprosesser og bidra til det grønne skiftet i praksis!",
    "selskap": "NG Nordic",
    "kommune": "OSLO",
    "sist_endret": "2026-11-26T10:09:16.400189+01:00"
+  },
+  "22f02ef5-713c-4dc5-a3d5-f6a3ca8229fa": {
+   "tittel": "Product Designer Intern, Summer 2027",
+   "selskap": "Ardoq",
+   "kommune": "OSLO",
+   "sist_endret": "2026-11-30T08:18:57.130298+01:00"
+  },
+  "68b4878f-645b-441a-a452-aafdf07b88d0": {
+   "tittel": "Leder konsolidering og intern kontroll",
+   "selskap": "Bane NOR SF",
+   "kommune": "OSLO",
+   "sist_endret": "2026-11-30T09:04:47.259874+01:00"
+  },
+  "a5177c27-0748-4ee7-8b30-26deaaa9bab2": {
+   "tittel": "Business Development Intern - Jan-Apr 2027",
+   "selskap": "Livity",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-01T10:50:20.353104+01:00"
+  },
+  "f885da75-6aef-435a-8522-7897acf83136": {
+   "tittel": "Rådgiver/seniorrådgiver mobilitet og samfunn - Vikariat",
+   "selskap": "Jernbanedirektoratet",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-03T09:31:52.550109+01:00"
+  },
+  "912744ce-5125-40bc-94a0-fdd1906aff33": {
+   "tittel": "Studentmedarbeider(konsulent)",
+   "selskap": "Justis- og beredskapsdepartementet ",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-04T08:17:53.430742+01:00"
+  },
+  "ad01bc87-e8f2-4831-ade8-f7117d6c71fa": {
+   "tittel": "Forretningsutvikler (midlertidig)",
+   "selskap": "TV 2",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-04T12:08:45.783802+01:00"
+  },
+  "b45828cd-2937-41e7-8109-90909f43f9b5": {
+   "tittel": "Rådgiver intern kontroll over finansiell rapportering",
+   "selskap": "Bane NOR SF",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-04T17:06:09.882491+01:00"
   }
  }
 }

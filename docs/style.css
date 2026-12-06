@@ -136,6 +136,53 @@ body {
   margin-bottom: 10px;
 }
 .seksjon-hode h2 { margin: 0; }
+.seksjon-verktoy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
+.legg-til-knapp {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--aksent);
+  background: var(--aksent-lys);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.legg-til-knapp:hover { border-color: var(--aksent); }
+
+/* Skjemaet «Legg til stilling» */
+.legg-til {
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  width: min(460px, calc(100vw - 32px));
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+}
+.legg-til::backdrop { background: rgb(20 32 38 / 0.45); }
+.legg-til form { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; }
+.legg-til h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.legg-til label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 0.85rem; }
+.legg-til label.inline { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; }
+.legg-til input:not([type="radio"]) {
+  font: inherit;
+  font-weight: 400;
+  padding: 7px 10px;
+  border: 1px solid var(--linje);
+  border-radius: 7px;
+}
+.legg-til input:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
+.frist-valg { border: 1px solid var(--linje); border-radius: 8px; padding: 8px 10px 10px;
+              display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.frist-valg legend { font-weight: 600; font-size: 0.85rem; padding: 0 4px; }
+.pakrevd { color: var(--rod); }
+.skjema-feil { margin: 0; color: var(--rod); font-size: 0.85rem; }
+.skjema-knapper { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.skjema-knapper button {
+  font: inherit; font-weight: 600; border-radius: 7px; padding: 7px 16px; cursor: pointer;
+  border: 1px solid var(--aksent); background: var(--aksent); color: #fff;
+}
+.skjema-knapper button.sekundar { background: var(--kort); color: var(--aksent); }
+.skjema-knapper button:disabled { opacity: 0.6; cursor: default; }
 .sortering { color: var(--dempet); font-size: 0.85rem; }
 .sortering select {
   margin-left: 4px;
@@ -214,6 +261,43 @@ body {
 .merke-ny { background: var(--aksent); color: #fff; }
 .merke-snarest { background: var(--aksent-lys); color: var(--aksent); }
 .merke-sjekk { background: var(--sjekk-lys); color: var(--sjekk); }
+.merke-manuell { background: #ece9f5; color: #4b3f78; }
+
+/* «Sjekk krav» er en knapp med et tooltip under (hover, tastaturfokus eller trykk). */
+button.merke {
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 0;
+  cursor: help;
+  line-height: inherit;
+}
+.tips-wrapper { position: relative; display: inline-flex; }
+.tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(300px, 78vw);
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1f2328;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.tooltip ul { margin: 0; padding-left: 16px; }
+.tooltip li + li { margin-top: 3px; }
+.tips-wrapper:hover .tooltip,
+.tips-wrapper:focus-within .tooltip,
+.tips-wrapper.apen .tooltip { visibility: visible; opacity: 1; }
+button.merke:focus-visible { outline: 2px solid var(--sjekk); outline-offset: 1px; }
 
 /* Faktafelt i to små kolonner: etikett over verdi. */
 .fakta {
@@ -224,13 +308,16 @@ body {
 }
 .fakt { min-width: 0; }
 .fakta dt {
-  color: var(--dempet);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--tekst);
+  font-size: 0.78rem;
+  font-weight: 700;              /* feltnavnene i fet skrift */
 }
 .fakta dd { margin: 0; font-size: 0.85rem; overflow-wrap: anywhere; }
-.fakta .mangler { color: var(--dempet); font-style: italic; }
+.fakta .mangler { color: var(--dempet); }          /* «Ikke oppgitt»: dempet, men ikke kursiv */
+
+/* «Lagt ut i dag» under selskapet */
+.lagt-ut { margin: 2px 0 0; font-size: 0.78rem; color: var(--dempet); }
+.lagt-ut:empty { display: none; }
 
 .kort-bunn {
   display: flex;

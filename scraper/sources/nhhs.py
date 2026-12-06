@@ -16,7 +16,7 @@ from scraper.datoer import parse_frist
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.tekst import normaliser
-from scraper.tolking import finn_oppstart
+from scraper.tolking import er_internship_tittel, finn_oppstart
 
 KILDE = "Næringslivsutvalget NHHS"
 BASE = "https://www.nu.nhhs.no"
@@ -89,15 +89,10 @@ def lag_trinn(minimum: str, maksimum: str) -> list[int]:
 
 
 def presiser_type(kildetype: str, tittel: str) -> str | None:
-    """«internship» + sommer/summer i tittelen -> «Sommerinternship» osv."""
-    navn = TYPER.get(kildetype.lower(), kildetype or None)
-    t = normaliser(tittel)
-    if navn == "Internship":
-        if re.search(r"sommer|summer", t):
-            return "Sommerinternship"
-        if re.search(r"vinter|winter", t):
-            return "Vinterinternship"
-    return navn
+    """Kildens type på norsk, men «Internship» når tittelen sier internship (se tolking.py)."""
+    if er_internship_tittel(tittel):
+        return "Internship"
+    return TYPER.get(kildetype.lower(), kildetype or None)
 
 
 # ---------------------------------------------------------------- Annonsesiden

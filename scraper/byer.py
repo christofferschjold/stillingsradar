@@ -34,6 +34,14 @@ class By:
     def filterlogg_sti(self) -> Path:    # gitignorert
         return ROT / "data" / f"filterlogg_{self.nokkel}.json"
 
+    @property
+    def forkastet_sti(self) -> Path:     # gitignorert: rapport over forkastede annonser
+        return ROT / "data" / f"forkastet_{self.nokkel}.md"
+
+    @property
+    def nye_sti(self) -> Path:           # annonser sett første gang siste 24 timer (til varsler)
+        return ROT / "docs" / f"nye_{self.nokkel}.json"
+
 
 BYER: dict[str, By] = {
     "oslo": By("oslo", "Oslo", [nnucbs, internshipnorge, nhhs, nav]),

@@ -17,12 +17,13 @@ from scraper.datoer import parse_frist
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.tekst import normaliser
-from scraper.tolking import finn_oppstart
+from scraper.tolking import er_internship_tittel, finn_oppstart, iso_dato
 
 KILDE = "Internship Norge"
 BASE = "https://internshipnorge.no"
 # Øk tallet når tolk_detaljer() endres, så gamle cacheoppføringer hentes på nytt.
-DETALJ_VERSJON = 1
+# 2: publiseringsdato (datePosted) fra annonsesiden.
+DETALJ_VERSJON = 2
 
 
 def _klasse(navn: str) -> str:
@@ -82,16 +83,15 @@ def tolk_liste(soup: BeautifulSoup) -> list[Annonse]:
 
 
 def presiser_type(kildetype: str | None, tittel: str) -> str | None:
-    """Kilden bruker grove typer. Gjør dem mer presise ut fra tittelen:
-    «Winternship» eller «winternship» i tittelen -> «Vinterinternship»,
-    «Sommerjobb» med intern/internship i tittelen -> «Sommerinternship».
+    """Kilden bruker grove typer («Praksis», «Sommerjobb»). Gjør dem mer presise ut fra tittelen:
+    internship/summer intern/sommerintern/«intern» i tittelen -> «Internship»,
+    «Winternship» eller «winternship» i tittelen -> «Vinterinternship».
     """
+    if er_internship_tittel(tittel):
+        return "Internship"
     t = normaliser(tittel)
     if (kildetype or "").lower() == "winternship" or re.search(r"winternship|vinterintern", t):
         return "Vinterinternship"
-    # intern, interns, internship(s) – også inne i «sommerintern», men ikke «internasjonal».
-    if kildetype == "Sommerjobb" and re.search(r"intern(?:s|ship|ships)?(?!\w)", t):
-        return "Sommerinternship"
     return kildetype
 
 
@@ -108,16 +108,20 @@ def tolk_detaljer(soup: BeautifulSoup) -> dict:
     merkelapper = [p.get_text(" ", strip=True) for p in soup.select(_klasse("ListingDetails_pill"))]
     etiketter = [e.get_text(" ", strip=True) for e in soup.select(_klasse("ListingDetails_factLabel"))]
     verdier = [v.get_text(" ", strip=True) for v in soup.select(_klasse("ListingDetails_factValue"))]
+    # Publiseringsdatoen står i strukturerte data (JSON-LD) på siden: "datePosted":"2026-11-21".
+    publisert = re.search(r'"datePosted"\s*:\s*"(\d{4}-\d{2}-\d{2})', str(soup))
     return {
         "beskrivelse": beskrivelse.get_text("\n", strip=True) if beskrivelse else "",
         "bransje": merkelapper[-2] if len(merkelapper) >= 2 else None,
         "fakta": dict(zip(etiketter, verdier)),    # {"Søknadsfrist": "...", "Passer for": "..."}
+        "publisert": publisert[1] if publisert else None,
     }
 
 
 def berik(a: Annonse, detaljer: dict) -> None:
     """Legger detaljene fra annonsesiden inn i annonsen."""
     a.bransje = detaljer.get("bransje")
+    a.publisert = iso_dato(detaljer.get("publisert"))
     deler = [detaljer["beskrivelse"]]
     if detaljer.get("bransje"):
         deler.append(f"Bransje: {detaljer['bransje']}")

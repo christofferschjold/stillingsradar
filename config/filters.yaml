@@ -185,114 +185,37 @@ stillingstype_tittel:
   - praksis
 
 sjekk_krav:
+  # Gruppenavnet er forklaringen som vises i tooltipet på «Sjekk krav»-merket.
+  # Ord som treffer i samme gruppe slås sammen: «Nevner utdanningskrav eller studieår: «master», «gpa»».
   # Sjekkes bare mot tittelen (for vanlige i annonsetekster)
   tittel:
-    - trainee
-    - traineeprogram
-    - nyutdannet
-    - graduate
-    - leder
-    - sjef
-    - teamleder
-    - koordinator
-    - ansvarlig
-    - manager
-    - lead
-    - coordinator
-    - kommunikasjon
-    - communications
-    - pr
-    - salg
-    - telefonsalg
-    - sales
+    "Tittelen tyder på trainee- eller graduateprogram": [trainee, traineeprogram, nyutdannet, graduate]
+    "Tittelen tyder på lederansvar": [leder, sjef, teamleder, koordinator, ansvarlig, manager, lead,
+                                      coordinator]
+    "Tittelen tyder på kommunikasjon eller salg": [kommunikasjon, communications, pr, salg,
+                                                   telefonsalg, sales]
   # Sjekkes mot hele annonsen
   tekst:
-    # Utdanning og nivå
-    - master
-    - masterstudent
-    - masterstudier
-    - masterløp
-    - "fullført master"
-    - "fullført mastergrad"
-    - "siste studieår"
-    - avgangsstudent
-    - "fullført bachelor"
-    - bachelorgrad
-    - siviløkonom
-    - siviløkonomstudent
-    - sivilingeniør
-    - nhh
-    - karakterkrav
-    - "gode karakterer"
-    - karakterutskrift
-    - "oppstart høsten 2027"
-    - "master's"
-    - msc
-    - "final year"
-    - "final-year student"
-    - "new graduate"
-    - "bachelor's degree"
-    - "completed master's degree"
-    - gpa
-    - transcript
-    - "start autumn 2027"
-    # Erfaring og autorisasjoner
-    - "1 års erfaring"
-    - "flere års erfaring"
-    - "lang erfaring"
-    - "1 year of experience"
-    - "several years of experience"
-    - "extensive experience"
-    - "proven track record"
-    - "statsautorisert revisor"
-    - "autorisert regnskapsfører"
-    - cpa
-    - "chartered accountant"
-    # Tekniske krav
-    - python
-    - sql
-    - vba
-    - "power bi"
-    - tableau
-    - sap
-    - visma
-    - erp
-    - programmering
-    - koding
-    - programming
-    - coding
-    # Praktiske krav (førerkort klasse B, politiattest, skift- og helgearbeid er ikke med:
-    # dem oppfyller jeg)
-    - "egen bil"
-    - truckførerbevis
-    - sikkerhetsklarering
-    - "driver's license"
-    - "driving licence"
-    - "own car"
-    - forklift
-    - "background check"
-    - "security clearance"
-    - "shift work"
-    - "weekend work"
-    # Språk
-    - svensk
-    - tysk
-    - fransk
-    - spansk
-    - kinesisk
-    - swedish
-    - german
-    - french
-    - spanish
-    - mandarin
-    # Stillingsform
-    - "fast stilling"
-    - "fast ansettelse"
-    - "100 % stilling"
-    - provisjon
-    - "permanent position"
-    - "full-time permanent"
-    - commission
+    "Nevner utdanningskrav eller studieår": [master, masterstudent, masterstudier, masterløp,
+        "fullført master", "fullført mastergrad", "siste studieår", avgangsstudent,
+        "fullført bachelor", bachelorgrad, siviløkonom, siviløkonomstudent, sivilingeniør, nhh,
+        karakterkrav, "gode karakterer", karakterutskrift, "oppstart høsten 2027", "master's",
+        msc, "final year", "final-year student", "new graduate", "bachelor's degree",
+        "completed master's degree", gpa, transcript, "start autumn 2027"]
+    "Nevner krav om erfaring eller autorisasjon": ["1 års erfaring", "flere års erfaring",
+        "lang erfaring", "1 year of experience", "several years of experience",
+        "extensive experience", "proven track record", "statsautorisert revisor",
+        "autorisert regnskapsfører", cpa, "chartered accountant"]
+    "Nevner tekniske ferdigheter": [python, sql, vba, "power bi", tableau, sap, visma, erp,
+        programmering, koding, programming, coding]
+    # Førerkort klasse B, politiattest, skift- og helgearbeid er ikke med: dem oppfyller jeg.
+    "Nevner praktiske krav": ["egen bil", truckførerbevis, sikkerhetsklarering, "driver's license",
+        "driving licence", "own car", forklift, "background check", "security clearance",
+        "shift work", "weekend work"]
+    "Nevner språkkrav": [svensk, tysk, fransk, spansk, kinesisk, swedish, german, french, spanish,
+        mandarin]
+    "Kan være fast stilling eller provisjon": ["fast stilling", "fast ansettelse", "100 % stilling",
+        provisjon, "permanent position", "full-time permanent", commission]
 
 mine_trinn:
   # Studieårene jeg regnes som. Kilder som oppgir hvilke trinn annonsen passer for
@@ -350,6 +273,19 @@ internship_unntak:
           praksis*, praktikant*, "summer intern*", "winter intern*"]
   bransjer: [Revisjon, Økonomi og regnskap, Finans og investering, Bank og risiko,
              Rådgivning og strategi]
+  # Brede sommerinternships (f.eks. BAMA, Statsbygg): prosjekter i mange fag, også
+  # økonomi, innkjøp, analyse og forretningsutvikling, men tittelen har ikke fagord.
+  # Slipper gjennom med «Sjekk krav» hvis tittel/type sier sommer/summer OG annonseteksten
+  # nevner minst min_fagord ULIKE ord fra karriereord OG flere fagord enn tekniske_ord.
+  # Rene IT-, ingeniør- og laboratorieinternships har få fagord og flere tekniske ord.
+  bredt_sommerinternship:
+    min_fagord: 3
+    tekniske_ord: [software, programvare*, programmering, koding, utvikler*, developer*,
+                   "*ingeniør*", engineer*, engineering, laboratori*, lab, kjemi*, biotek*,
+                   elektro*, maskin*, mekanikk, hardware, embedded, "machine learning",
+                   maskinlæring, "kunstig intelligens", "data science", backend, frontend,
+                   fullstack, geolog*, geofysikk, hydrologi, konstruksjon*, byggteknikk,
+                   vannbehandling, infrastruktur, automasjon, robotikk, fysikk]
 
 bransje_omrade:
   # Kildens bransje -> område. Brukes når tittelen ikke har et fagord.

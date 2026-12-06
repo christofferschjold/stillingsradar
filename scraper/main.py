@@ -31,7 +31,7 @@ from scraper import lagring
 from scraper.behandling import dedup, sett_forst_sett, sorter
 from scraper.byer import BYER
 from scraper.datoer import er_utlopt, naa_oslo, vis_frist
-from scraper.filtrering import anvend, forfilter, last_regler, vurder
+from scraper.filtrering import alle_brudd, anvend, forfilter, forklar_sjekk_krav, last_regler, vurder
 from scraper.modell import Annonse
 from scraper.nett import Klient
 
@@ -47,6 +47,10 @@ def kjor(kilder=None, naa: datetime | None = None,
     """
     b = BYER[by]
     kilder = b.kilder if kilder is None else kilder
+    # Oppgir kalleren egne stier (testene), legges de nye filene ved siden av dem,
+    # så en test aldri skriver over de ekte filene i docs/ og data/.
+    nye_sti = jobs_sti.parent / b.nye_sti.name if jobs_sti else b.nye_sti
+    forkastet_sti = logg_sti.parent / b.forkastet_sti.name if logg_sti else b.forkastet_sti
     jobs_sti = jobs_sti or b.jobs_sti
     logg_sti = logg_sti or b.filterlogg_sti
     forst_sett_sti = forst_sett_sti or b.forst_sett_sti
@@ -54,9 +58,10 @@ def kjor(kilder=None, naa: datetime | None = None,
 
     print(f"\n########## {b.navn} ##########")
     if not kilder:
-        # Byen er under arbeid: skriv en tom datafil, så nettsiden har noe å lese.
+        # Byen er under arbeid: skriv tomme datafiler, så nettsiden har noe å lese.
         print(f"Ingen kilder for {b.navn} ennå. Skriver tom {jobs_sti.name}.")
-        lagring.skriv_jobs([], naa, jobs_sti)
+        lagring.skriv_jobs([], naa, jobs_sti, {})
+        lagring.skriv_nye([], naa, nye_sti)
         return []
 
     regler = last_regler(by=by)
@@ -64,8 +69,10 @@ def kjor(kilder=None, naa: datetime | None = None,
     cache = lagring.Detaljcache(naa, cache_sti)
     med: list[Annonse] = []
     logg: list[dict] = []
+    forkastede: list[tuple[Annonse, str]] = []
     totalt_hentet = 0
     feilet: list[str] = []
+    kildestatus: dict[str, str] = {}
 
     for kilde in kilder:
         navn = kilde.KILDE
@@ -75,7 +82,9 @@ def kjor(kilder=None, naa: datetime | None = None,
         except Exception as feil:   # én kilde som feiler, skal ikke stoppe de andre
             print(f"  FEIL: {type(feil).__name__}: {feil}")
             feilet.append(navn)
+            kildestatus[navn] = "feil"
             continue
+        kildestatus[navn] = "ok"
         totalt_hentet += len(annonser)
         print(f"  Hentet fra lista: {len(annonser)}")
         grunner = Counter()
@@ -89,6 +98,8 @@ def kjor(kilder=None, naa: datetime | None = None,
             })
             if grunn is None:
                 med.append(a)
+            else:
+                forkastede.append((a, grunn))
         for g, antall in grunner.most_common():
             print(f"    {g}: {antall}")
 
@@ -124,10 +135,22 @@ def kjor(kilder=None, naa: datetime | None = None,
     historikk = sett_forst_sett(med, lagring.les_forst_sett(forst_sett_sti), naa)
     lagring.skriv_forst_sett(historikk, forst_sett_sti)
 
+    # Lesbare «Sjekk krav»-grunner til nettsiden (etter dedup, så alle versjonenes grunner er med).
+    for a in med:
+        if a.sjekk_krav_grunner:            # annonser fra forrige kjøring har allerede forklaringen
+            a.sjekk_krav_forklaring = forklar_sjekk_krav(a.sjekk_krav_grunner, regler)
+
     med = sorter(med, naa)
-    lagring.skriv_jobs(med, naa, jobs_sti)
+    lagring.skriv_jobs(med, naa, jobs_sti, kildestatus)
     lagring.skriv_filterlogg(logg, naa, logg_sti)
-    print(f"Lagret {len(med)} annonser i {jobs_sti}")
+    nye = lagring.skriv_nye(med, naa, nye_sti)
+    lagring.skriv_forkastet(
+        [{"tittel": a.tittel, "selskap": a.selskap, "kilde": a.kilde, "url": a.url,
+          "brudd": alle_brudd(a, regler, naa) or [grunn]} for a, grunn in forkastede],
+        naa, b.navn, forkastet_sti)
+    print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye siste 24 timer)")
+    if feilet:
+        print(f"OBS: {', '.join(feilet)} feilet – meta.alle_kilder_ok er False.")
     return med
 
 

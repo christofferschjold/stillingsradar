@@ -27,10 +27,11 @@ from scraper.filtrering import last_regler, tittel_kan_passe
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.tekst import Ordliste, normaliser
+from scraper.tolking import er_internship_tittel, iso_dato
 
 KILDE = "NAV / arbeidsplassen.no"
 BASE = "https://pam-stilling-feed.nav.no"
-DETALJ_VERSJON = 1
+DETALJ_VERSJON = 2          # 2: publiseringsdato (published) tas med
 TILSTAND_STI = Path(__file__).resolve().parent.parent.parent / "data" / "nav_tilstand.json"
 
 STARTDAGER = 60          # første kjøring: les så mange dager bakover
@@ -195,12 +196,14 @@ def tolk_detaljer(oppforing: dict) -> dict:
         "steder": steder,
         "yrke": yrker,
         "beskrivelse": beskrivelse,
+        "publisert": j.get("published"),
     }
 
 
 def berik(a: Annonse, d: dict) -> None:
     """Legger detaljene inn i annonsen."""
     a.selskap = d["arbeidsgiver"] or a.selskap
+    a.publisert = iso_dato(d.get("publisert"))
     a.sted = ", ".join(d["steder"]) or a.sted
     a.stillingstype = presiser_type(d["type"], a.tittel)
     a.oppstart = _ren_oppstart(d["oppstart"])
@@ -225,14 +228,10 @@ def berik(a: Annonse, d: dict) -> None:
 
 
 def presiser_type(nav_type: str | None, tittel: str) -> str | None:
-    """NAVs type («Vikariat», «Sesong» …), men sommer-/vinterinternship ut fra tittelen."""
-    t = normaliser(tittel)
-    if re.search(r"intern(?:s|ship|ships)?(?!\w)", t):
-        if re.search(r"sommer|summer", t):
-            return "Sommerinternship"
-        if re.search(r"vinter|winter", t):
-            return "Vinterinternship"
+    """NAVs type («Vikariat», «Sesong» …), men «Internship» eller «Sommerjobb» ut fra tittelen."""
+    if er_internship_tittel(tittel):
         return "Internship"
+    t = normaliser(tittel)
     if re.search(r"sommerjobb|sommervikar|sommerstudent", t):
         return "Sommerjobb"
     return nav_type or None

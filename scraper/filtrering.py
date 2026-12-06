@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from scraper.datoer import finn_datoer, frist_tidspunkt, norsk_dato
+from scraper.datoer import er_utlopt, finn_datoer, frist_tidspunkt, norsk_dato
 from scraper.modell import Annonse
 from scraper.tekst import Ordliste, normaliser
 
@@ -36,6 +36,7 @@ class Regler:
     stillingstype_tittel: Ordliste   # bare tittel og typefelt
     sjekk_tittel: Ordliste
     sjekk_tekst: Ordliste
+    sjekk_forklaring: dict[str, str]  # ord i sjekk_krav -> forklaringen (gruppenavnet)
     internship_typer: Ordliste       # avledet fra stillingstype (for arbeidsperiode)
     korttid_typer: Ordliste          # avledet fra stillingstype (for arbeidsperiode)
     mine_trinn: set[int]
@@ -46,6 +47,8 @@ class Regler:
     unntak_omrader: set[str]         # bransjer (som område) som gir unntaket
     bransje_omrade: Grupper
     relevante_selskaper: Grupper
+    bredt_min_fagord: int            # brede sommerinternships: minst så mange ulike fagord i teksten
+    bredt_tekniske_ord: Ordliste     # ... og flere fagord enn tekniske ord
     type_bonus: list[tuple[int, Ordliste]]
     vekt: list[tuple[int, Ordliste]]
 
@@ -61,6 +64,21 @@ class Vurdering:
 
 def _grupper(d: dict) -> Grupper:
     return [(str(navn), Ordliste(ord_)) for navn, ord_ in d.items()]
+
+
+def _sjekk_ord(verdi, forklaring: dict[str, str]) -> list[str]:
+    """sjekk_krav.tittel/tekst: enten en liste med ord, eller grupper {forklaring: [ord]}.
+
+    Fyller inn forklaring[ord] = gruppenavn, og returnerer alle ordene i én liste.
+    """
+    if isinstance(verdi, dict):
+        alle = []
+        for gruppe, ord_ in verdi.items():
+            for o in ord_:
+                forklaring[str(o)] = str(gruppe)
+                alle.append(str(o))
+        return alle
+    return [str(o) for o in verdi or []]
 
 
 def les_config(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = BYER_MAPPE) -> dict:
@@ -94,6 +112,10 @@ def last_regler(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = B
         sluttdato = date.fromisoformat(sluttdato)
 
     rel = c["relevans"]
+    forklaring: dict[str, str] = {}
+    sjekk_tittel = _sjekk_ord(c["sjekk_krav"]["tittel"], forklaring)
+    sjekk_tekst = _sjekk_ord(c["sjekk_krav"]["tekst"], forklaring)
+    bredt = c["internship_unntak"].get("bredt_sommerinternship") or {}
     return Regler(
         bynavn=str(c["navn"]),
         sted_by=Ordliste(c["sted"]["by"]),
@@ -102,8 +124,9 @@ def last_regler(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = B
         utelukk_tekst=Ordliste(c["utelukk_tekst"]),
         stillingstype=Ordliste([o for o in typer if o not in typer_tittel]),
         stillingstype_tittel=Ordliste(typer_tittel),
-        sjekk_tittel=Ordliste(c["sjekk_krav"]["tittel"]),
-        sjekk_tekst=Ordliste(c["sjekk_krav"]["tekst"]),
+        sjekk_tittel=Ordliste(sjekk_tittel),
+        sjekk_tekst=Ordliste(sjekk_tekst),
+        sjekk_forklaring=forklaring,
         internship_typer=Ordliste(internship),
         korttid_typer=Ordliste(korttid),
         mine_trinn={int(t) for t in c["mine_trinn"]},
@@ -114,6 +137,8 @@ def last_regler(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = B
         unntak_omrader={str(b) for b in c["internship_unntak"]["bransjer"]},
         bransje_omrade=_grupper(c["bransje_omrade"]),
         relevante_selskaper=_grupper(c["relevante_selskaper"]),
+        bredt_min_fagord=int(bredt.get("min_fagord", 0)),
+        bredt_tekniske_ord=Ordliste(bredt.get("tekniske_ord")),
         type_bonus=[(int(v), Ordliste(o)) for v, o in rel["type_bonus"].items()],
         vekt=[(int(v), Ordliste(o)) for v, o in rel["vekt"].items()],
     )
@@ -143,6 +168,33 @@ def omrade_fra_selskap(selskap: str | None, r: Regler) -> str | None:
 
 def er_internship(tittel: str | None, typefelt: str | None, r: Regler) -> bool:
     return bool(r.unntak_typer.forste_treff(normaliser(f"{tittel or ''} {typefelt or ''}")))
+
+
+BREDT_GRUNN = "Bredt sommerinternship – sjekk at prosjektene passer"
+
+
+def fagord_i_tekst(tekst: str | None, r: Regler) -> list[str]:
+    """Ulike fagord (fra karriereord) som faktisk står i teksten.
+
+    Teller ordene i teksten, ikke mønstrene: «analyse» treffer både «analyse*» og
+    «*analyse», men er bare ett fagord.
+    """
+    t = normaliser(tekst)
+    funnet = set()
+    for _, liste in r.karriereord:
+        for _, monster in liste.monstre:
+            funnet.update(m.group(0) for m in monster.finditer(t))
+    return sorted(funnet)
+
+
+def er_bredt_sommerinternship(a: Annonse, r: Regler) -> bool:
+    """Sommerinternship med prosjekter i mange fag: nok fagord, og flere fagord enn tekniske ord."""
+    tittel_og_type = normaliser(f"{a.tittel} {a.stillingstype or ''}")
+    if not r.bredt_min_fagord or not any(b in tittel_og_type for b in r.sommer_biter):
+        return False
+    fag = fagord_i_tekst(a.tekst, r)
+    tekniske = r.bredt_tekniske_ord.treff(normaliser(a.tekst))
+    return len(fag) >= r.bredt_min_fagord and len(fag) > len(tekniske)
 
 
 def tittel_kan_passe(tittel: str | None, typefelt: str | None, r: Regler) -> bool:
@@ -231,7 +283,9 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
         if not er_internship(a.tittel, a.stillingstype, r):
             return Vurdering(False, "Ingen karriereord i tittelen")
         if fra_bransje not in r.unntak_omrader and not fra_selskap:
-            return Vurdering(False, "Internship uten relevant bransje eller selskap")
+            if not er_bredt_sommerinternship(a, r):
+                return Vurdering(False, "Internship uten relevant bransje eller selskap")
+            sjekk.append(BREDT_GRUNN)
 
     # 6. Sjekk krav.
     sjekk += [f"Tittel: «{o}»" for o in r.sjekk_tittel.treff(tittel)]
@@ -286,6 +340,64 @@ def _regn_relevans(tekst: str, tittel_og_type: str, r: Regler) -> int:
     poeng = sum(vekt * len(liste.treff(tekst)) for vekt, liste in r.vekt)
     poeng += sum(bonus for bonus, liste in r.type_bonus if liste.forste_treff(tittel_og_type))
     return poeng
+
+
+def forklar_sjekk_krav(grunner: list[str], r: Regler) -> list[str]:
+    """Gjør de interne grunnene om til lesbare forklaringer for nettsiden.
+
+    «Tekst: «master»» og «Tekst: «gpa»» -> «Nevner utdanningskrav eller studieår: «master», «gpa»».
+    Andre grunner («Usikkert sted: Asker», «Arbeidsperiode ikke oppgitt») står som de er.
+    """
+    grupper: dict[str, list[str]] = {}       # forklaring -> ord, i den rekkefølgen de kom
+    andre: list[str] = []
+    for g in grunner:
+        if g.startswith(("Tittel: «", "Tekst: «")):
+            ord_ = g.split("«", 1)[1].rstrip("»")
+            forklaring = r.sjekk_forklaring.get(ord_) or (
+                "Tittelen inneholder" if g.startswith("Tittel") else "Annonsen nevner")
+            liste = grupper.setdefault(forklaring, [])
+            if ord_ not in liste:
+                liste.append(ord_)
+        elif g not in andre:
+            andre.append(g)
+    return andre + [f"{f}: " + ", ".join(f"«{o}»" for o in ord_) for f, ord_ in grupper.items()]
+
+
+def alle_brudd(a: Annonse, r: Regler, naa=None) -> list[str]:
+    """Alle reglene annonsen bryter (ikke bare den første). Brukes i rapporten over forkastede.
+
+    En annonse som bare bryter én regel, er «nesten kvalifisert».
+    Annonser som ble forkastet før annonsesiden ble hentet, har ingen tekst,
+    så tekstregler kan da ikke slå til – antallet er et minimum.
+    """
+    tittel = normaliser(a.tittel)
+    typefelt = normaliser(a.stillingstype)
+    tekst = normaliser(a.tekst)
+    alt = f"{tittel} {typefelt} {tekst}"
+    brudd = []
+    utfall, grunn = _vurder_sted(a.sted, r)
+    if utfall == "ut":
+        brudd.append(grunn)
+    if g := forfilter_tittel(a.tittel, r):
+        brudd.append(g)
+    if a.fast_stilling:
+        brudd.append("Fast stilling (oppgitt av kilden)")
+    if o := r.utelukk_tekst.forste_treff(f"{tittel} {tekst}"):
+        brudd.append(f"Tekst: «{o}»")
+    if not (r.stillingstype.forste_treff(alt) or r.stillingstype_tittel.forste_treff(f"{tittel} {typefelt}")):
+        brudd.append("Ingen aktuell stillingstype")
+    if not omrade_fra_tittel(a.tittel, r):
+        if not er_internship(a.tittel, a.stillingstype, r):
+            brudd.append("Ingen karriereord i tittelen")
+        elif (omrade_fra_bransje(a.bransje, r) not in r.unntak_omrader
+              and not omrade_fra_selskap(a.selskap, r) and not er_bredt_sommerinternship(a, r)):
+            brudd.append("Internship uten relevant bransje eller selskap")
+    utfall, grunn = _sjekk_arbeidsperiode(a, f"{tittel} {typefelt}", alt, r)
+    if utfall == "ut":
+        brudd.append(grunn)
+    if er_utlopt(a.frist, naa):
+        brudd.append("Utløpt")
+    return brudd
 
 
 def trinn_tekst(trinn: list[int]) -> str:
