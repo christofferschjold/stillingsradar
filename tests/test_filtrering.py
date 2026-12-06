@@ -307,8 +307,14 @@ def test_ingen_stillingstype(regler):
 
 
 def test_forfilter_tittel(regler):
-    assert forfilter_tittel("Senior Controller", regler) == "Tittel: «senior»"
+    assert forfilter_tittel("Senior Controller", regler) == "Tittel: «senior*»"
     assert forfilter_tittel("Sommerjobb", regler) is None
+
+
+@pytest.mark.parametrize("tittel", ["Rådgiver/seniorrådgiver mobilitet og samfunn - Vikariat",
+                                    "Seniorrådgiver økonomi", "Senior Analyst", "Seniorkonsulent"])
+def test_senior_utelukkes_ogsaa_i_sammensatte_ord(regler, tittel):
+    assert forfilter_tittel(tittel, regler) == "Tittel: «senior*»"
 
 
 def test_forfilter_karriereord(regler):
@@ -321,7 +327,7 @@ def test_forfilter_sted(regler):
     assert forfilter(lag("Analytiker", sted="Trondheim"), regler) == "Ikke Oslo: Trondheim"
     assert forfilter(lag("Analytiker", sted="Hele Norge"), regler) is None   # usikker -> videre
     assert forfilter(lag("Analytiker", sted=None), regler) is None           # ukjent -> videre
-    assert forfilter(lag("Senior Analyst"), regler) == "Tittel: «senior»"
+    assert forfilter(lag("Senior Analyst"), regler) == "Tittel: «senior*»"
 
 
 # --- Sjekk krav ---
@@ -517,7 +523,7 @@ def test_sjekk_krav_grupper_leses_fra_yaml(regler):
 def test_alle_brudd_finner_alle_regler(regler):
     from scraper.filtrering import alle_brudd
     a = lag("Senior Sommerjobb", sted="Bergen")
-    assert alle_brudd(a, regler) == ["Ikke Oslo: Bergen", "Tittel: «senior»", "Ingen karriereord i tittelen"]
+    assert alle_brudd(a, regler) == ["Ikke Oslo: Bergen", "Tittel: «senior*»", "Ingen karriereord i tittelen"]
 
 
 def test_alle_brudd_nesten_kvalifisert(regler):

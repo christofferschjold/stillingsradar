@@ -13,8 +13,10 @@ HASTER = timedelta(days=7)
 # En id som ikke er sett på så lenge, glemmes i forst_sett-historikken.
 HUSK_FORST_SETT = timedelta(days=30)
 
-# Selskapsformer som ikke skal skille «BDO AS» fra «BDO».
-_SELSKAPSFORMER = re.compile(r"\b(as|asa|ab|nuf|ans|da|sa|ltd|limited|plc|gmbh|inc|llc)\b")
+# Selskapsformer som ikke skal skille «BDO AS» fra «BDO» (norske, svenske, danske og engelske).
+# «a/s» står før «as», så hele «A/S» fjernes og ikke bare «a».
+_SELSKAPSFORMER = re.compile(
+    r"(?<!\w)(a/s|as|asa|ab|aps|nuf|ans|da|sa|sf|kf|ltd|limited|plc|gmbh|inc|llc)(?!\w)")
 # Feltene som teller når vi velger hvilken av to like annonser vi beholder.
 _INFOFELT = ("selskap", "stillingstype", "sted", "oppstart", "omrade")
 
@@ -22,7 +24,11 @@ _INFOFELT = ("selskap", "stillingstype", "sted", "oppstart", "omrade")
 # ---------------------------------------------------------------- Nøkkel og id
 
 def _rens(tekst: str | None) -> str:
-    """Små bokstaver, bare bokstaver/tall og enkle mellomrom."""
+    """Små bokstaver, bare bokstaver/tall og enkle mellomrom.
+
+    Alle tegn som ikke er bokstaver eller tall (bindestreker «-», «–», «—», kolon,
+    parenteser, utropstegn …) blir mellomrom, så «Jan-Apr» og «jan–apr» blir like.
+    """
     return re.sub(r"\s+", " ", re.sub(r"[^\w]+", " ", normaliser(tekst))).strip()
 
 

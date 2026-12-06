@@ -28,7 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 from scraper import lagring
-from scraper.behandling import dedup, sett_forst_sett, sorter
+from scraper.behandling import dedup, lag_nokkel, sett_forst_sett, sorter
 from scraper.byer import BYER
 from scraper.datoer import er_utlopt, naa_oslo, vis_frist
 from scraper.filtrering import alle_brudd, anvend, forfilter, forklar_sjekk_krav, last_regler, vurder
@@ -144,14 +144,26 @@ def kjor(kilder=None, naa: datetime | None = None,
     lagring.skriv_jobs(med, naa, jobs_sti, kildestatus)
     lagring.skriv_filterlogg(logg, naa, logg_sti)
     nye = lagring.skriv_nye(med, naa, nye_sti)
-    lagring.skriv_forkastet(
-        [{"tittel": a.tittel, "selskap": a.selskap, "kilde": a.kilde, "url": a.url,
-          "brudd": alle_brudd(a, regler, naa) or [grunn]} for a, grunn in forkastede],
-        naa, b.navn, forkastet_sti)
+    lagring.skriv_forkastet(_forkastet_rader(forkastede, regler, naa), naa, b.navn, forkastet_sti)
     print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye siste 24 timer)")
     if feilet:
         print(f"OBS: {', '.join(feilet)} feilet – meta.alle_kilder_ok er False.")
     return med
+
+
+def _forkastet_rader(forkastede: list[tuple[Annonse, str]], regler, naa: datetime) -> list[dict]:
+    """Rader til forkastet-rapporten. Samme annonse fra flere kilder (samme nøkkel som
+    dedup bruker) blir én rad, med alle kildene, så den ikke står flere ganger."""
+    rader: dict[str, dict] = {}
+    for a, grunn in forkastede:
+        nokkel = lag_nokkel(a)
+        if nokkel in rader:
+            if a.kilde not in rader[nokkel]["kilde"].split(", "):
+                rader[nokkel]["kilde"] += f", {a.kilde}"
+            continue
+        rader[nokkel] = {"tittel": a.tittel, "selskap": a.selskap, "kilde": a.kilde, "url": a.url,
+                         "brudd": alle_brudd(a, regler, naa) or [grunn]}
+    return list(rader.values())
 
 
 def _forrige_annonser(jobs_sti: Path, kilder: list[str], naa: datetime) -> list[Annonse]:

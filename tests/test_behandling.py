@@ -28,6 +28,37 @@ def test_lag_nokkel(selskap, tittel, nokkel):
     assert lag_nokkel(annonse(tittel, selskap)) == nokkel
 
 
+LIVITY = [
+    ("Business Development Intern - Jan-Apr 2027", "Livity"),          # Internship Norge
+    ("Business Development Intern - Jan-Apr 2027", "Livity"),          # NAV
+    ("Business Development Intern – jan–apr 2027", "Livity AS"),       # Internship Norge
+    ("Business Development Intern – jan–apr 2027", "Livity AS"),       # NHHS
+]
+
+
+def test_livity_varianter_far_samme_nokkel():
+    nokler = {lag_nokkel(annonse(t, s, kilde=f"K{i}")) for i, (t, s) in enumerate(LIVITY)}
+    assert nokler == {"livity|business development intern jan apr 2027"}
+
+
+def test_livity_varianter_slaas_sammen():
+    annonser = [annonse(t, s, kilde=f"K{i}", url=f"https://k{i}") for i, (t, s) in enumerate(LIVITY)]
+    unike, fjernet = dedup(annonser)
+    assert len(unike) == 1 and len(fjernet) == 3
+
+
+@pytest.mark.parametrize("selskap", ["Livity", "Livity AS", "Livity ASA", "Livity AB", "Livity ApS",
+                                     "Livity A/S", "LIVITY as", "Livity Ltd."])
+def test_selskapsformer_fjernes(selskap):
+    assert lag_nokkel(annonse("Analytiker", selskap)) == "livity|analytiker"
+
+
+@pytest.mark.parametrize("tittel", ["Analytiker – sommer 2027", "Analytiker - Sommer 2027",
+                                    "Analytiker — sommer 2027", "Analytiker: Sommer (2027)!"])
+def test_bindestreker_og_tegn_normaliseres(tittel):
+    assert lag_nokkel(annonse(tittel, "Firma")) == "firma|analytiker sommer 2027"
+
+
 def test_uten_selskap_brukes_url():
     assert lag_nokkel(annonse("Sommerjobb", None, url="https://x/1")) == "url|https://x/1"
 

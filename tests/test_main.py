@@ -70,7 +70,7 @@ def test_hele_lopet(tmp_path):
         "https://a": None,
         "https://b": "Utløpt",
         "https://c": "Ikke Oslo: Bergen",
-        "https://d": "Tittel: «senior»",
+        "https://d": "Tittel: «senior*»",
         "https://e": None,
     }
 
@@ -157,6 +157,20 @@ def test_meta_nye_og_forkastet_rapport(tmp_path):
     nesten = rapport.split("## Nesten kvalifiserte")[1].split("## Bryter flere regler")[0]
     assert "https://c" in nesten                     # bare «Ikke Oslo: Bergen»
     assert "https://b" in rapport.split("## Utløpte")[1]
+
+
+def test_forkastet_rapport_slaar_sammen_like_annonser(tmp_path):
+    def kilde(navn, selskap, tittel, url):
+        return SimpleNamespace(KILDE=navn, hent=lambda k: [
+            Annonse(tittel, navn, url, selskap=selskap, sted="Oslo",
+                    tekst="Internship fra januar til 30. april 2027.")])
+    kjor([kilde("Internship Norge", "Livity", "Business Development Intern - Jan-Apr 2027", "https://in"),
+          kilde("NAV", "Livity", "Business Development Intern - Jan-Apr 2027", "https://nav"),
+          kilde("NHHS", "Livity AS", "Business Development Intern – jan–apr 2027", "https://nhhs")],
+         NAA, **stier(tmp_path))
+    rapport = (tmp_path / "forkastet_oslo.md").read_text(encoding="utf-8")
+    assert rapport.count("Business Development Intern") == 1
+    assert "Internship Norge, NAV, NHHS" in rapport
 
 
 def test_alle_kilder_ok(tmp_path):

@@ -73,7 +73,7 @@ utelukk_tittel:
   - "*kokk"
   - bartender
   # Nivå og fagkrav jeg ikke oppfyller
-  - senior
+  - senior*            # også «seniorrådgiver», «Senior Analyst»
   - erfaren
   - experienced
   - direktør
