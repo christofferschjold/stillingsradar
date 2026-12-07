@@ -632,6 +632,7 @@ const INNLOGGINGSSKJEMAER = ["logg-inn-skjema", "glemt-skjema", "nytt-passord-sk
 function visInnlogging(skjemaId = "logg-inn-skjema", { info = "", feil = "" } = {}) {
   for (const d of document.querySelectorAll("dialog[open]")) d.close();
   document.getElementById("side").hidden = true;
+  settKontomeny(false);
   document.getElementById("innlogging").hidden = false;
   for (const id of INNLOGGINGSSKJEMAER) {
     const skjema = document.getElementById(id);
@@ -726,6 +727,30 @@ function koblSkjema(id, sjekk, send) {
 async function lagreNyttPassord(felter) {
   const { error } = await sb.auth.updateUser({ password: felter.passord.value });
   if (error) throw error;
+}
+
+/** Åpner eller lukker brukermenyen øverst til høyre. */
+function settKontomeny(apen) {
+  document.getElementById("konto-meny").hidden = !apen;
+  document.getElementById("konto-knapp").setAttribute("aria-expanded", String(apen));
+}
+
+function koblKontomeny() {
+  const konto = document.getElementById("konto");
+  const knapp = document.getElementById("konto-knapp");
+  const meny = document.getElementById("konto-meny");
+  knapp.addEventListener("click", () => settKontomeny(meny.hidden));
+  meny.addEventListener("click", (h) => { if (h.target.closest("button")) settKontomeny(false); });
+  // Lukkes ved klikk utenfor, når Tab flytter fokus ut av menyen, og med Escape.
+  document.addEventListener("click", (h) => { if (!konto.contains(h.target)) settKontomeny(false); });
+  konto.addEventListener("focusout", (h) => {
+    if (h.relatedTarget && !konto.contains(h.relatedTarget)) settKontomeny(false);
+  });
+  document.addEventListener("keydown", (h) => {
+    if (h.key !== "Escape" || meny.hidden) return;
+    settKontomeny(false);
+    knapp.focus();
+  });
 }
 
 function koblInnlogging() {
@@ -903,6 +928,7 @@ async function start() {
   });
 
   koblInnlogging();
+  koblKontomeny();
   koblLeggTil();
 
   // Tooltips («Sjekk krav») lukkes ved klikk utenfor og med Escape.

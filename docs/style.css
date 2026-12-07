@@ -66,7 +66,7 @@ body {
 .banner-innhold {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;  /* kontolinja øverst, tittelen nederst der gradienten er mørkest */
+  justify-content: space-between;  /* brukermenyen øverst, tittelen nederst der gradienten er mørkest */
   gap: 10px;
   padding-block: 10px 18px;
   /* Mørk, gjennomsiktig gradient: lett øverst, mørkere nederst, så hvit tekst er lett å lese. */
@@ -90,21 +90,63 @@ body {
 }
 .topp-meta { margin: 0; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
 
-/* «Innlogget som … · Bytt passord · Logg ut», diskret øverst til høyre. */
-.konto {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  column-gap: 6px;
-  font-size: 0.8rem;
-  color: rgb(255 255 255 / 0.9);
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+/* Brukermeny øverst til høyre: rund knapp med initialen, og en nedtrekksmeny under. */
+.konto-rad { width: 100%; display: flex; justify-content: flex-end; }
+.konto { position: relative; z-index: 30; }      /* menyen skal ligge over byvalget og kortene */
+.konto-knapp {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--aksent);
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+  transition: background 0.12s, box-shadow 0.12s;
+}
+.konto-knapp:hover, .konto-knapp[aria-expanded="true"] { background: var(--aksent-lys); box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
+.konto-knapp:focus-visible { outline: 3px solid rgb(255 255 255 / 0.7); outline-offset: 2px; }
+.konto-meny {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 6px;
+  background: var(--kort);
+  color: var(--tekst);
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+}
+.konto-epost {
+  margin: 0 -6px 6px;                            /* skillelinja går helt ut til kanten */
+  padding: 6px 16px 10px;
+  border-bottom: 1px solid var(--linje);
+  color: var(--dempet);
+  font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
-.kontoknapp { font: inherit; color: inherit; text-shadow: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.kontoknapp:hover { text-decoration: underline; }
-.kontoknapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.konto-meny button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.konto-meny button:hover { background: var(--bakgrunn); }
+.konto-meny button:focus-visible { outline: 2px solid var(--aksent); outline-offset: -2px; }
 
 /* Byvalg: to knapper ved siden av hverandre, laget for mørk bakgrunn. */
 .byvalg {

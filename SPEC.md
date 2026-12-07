@@ -123,7 +123,7 @@ Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de sam
 
 - Siden åpner med en innloggingsskjerm (e-post og passord). Annonselista vises først etter innlogging. Økten huskes i nettleseren.
 - «Glemt passord / sett passord» sender en e-post. Lenken i den åpner et skjema for nytt passord (to like felter, minst 8 tegn).
-- Øverst til høyre: «Innlogget som … · Bytt passord · Logg ut». Utlogging gjelder bare nettleseren jeg bruker.
+- Øverst til høyre: en rund knapp med initialen «C» som åpner en brukermeny med e-postadressen, «Bytt passord» og «Logg ut». Utlogging gjelder bare nettleseren jeg bruker.
 - Registrering av nye brukere er slått av i Supabase.
 - Innloggingen beskytter avhukingene og mine egne stillinger. Annonsefilene i docs/ er fortsatt offentlige, siden GitHub Pages ikke har tilgangskontroll.
 

@@ -65,7 +65,7 @@ const bilde = () => ({
   feil: [...document.querySelectorAll(".skjema-feil")].filter(synlig).map((f) => f.textContent).join(),
   info: synlig($("innlogging-info")) ? $("innlogging-info").textContent : "",
   melding: synlig($("melding")) ? $("melding").textContent : "",
-  konto: synlig($("side")) ? document.querySelector(".konto").innerText.replace(/\\s+/g, " ").trim() : "",
+  meny: synlig($("konto-meny")) ? $("konto-meny").innerText.split("\\n").map((l) => l.trim()).filter(Boolean) : null,
   kort: [...document.querySelectorAll(".kort")].filter(synlig).length,
 });
 window.addEventListener("load", async () => {
@@ -149,12 +149,12 @@ def test_innlogging_feil_passord_riktig_passord_og_utlogging(kjor_i_chrome):
         ut.push(bilde());
         await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "galt" }); ut.push(bilde());
         await fyll("logg-inn-skjema", { passord: "riktig-passord" }); ut.push(bilde());
-        $("logg-ut").click(); await vent(); ut.push(bilde());
+        $("konto-knapp").click(); $("logg-ut").click(); await vent(); ut.push(bilde());
     """)
     assert start["skjema"] == ["logg-inn-skjema"] and not start["side"] and start["feil"] == ""
     assert feil["feil"] == "Feil e-post eller passord. Prøv igjen." and not feil["side"]
     assert inne["side"] and inne["skjema"] == [] and inne["kort"] == 1
-    assert inne["konto"] == "Innlogget som test@example.com · Bytt passord · Logg ut"
+    assert inne["meny"] is None                                  # menyen er lukket til den åpnes
     assert not ute["side"] and ute["skjema"] == ["logg-inn-skjema"]
     assert ["signOut", {"scope": "local"}] in kall              # mobilen forblir innlogget
     assert kall[0][0] == "signIn"                                # ingen databasekall før innlogging
@@ -208,12 +208,29 @@ def test_utlopt_lenke_gir_forklaring(kjor_i_chrome):
 def test_bytt_passord_fra_menyen(kjor_i_chrome):
     (apen, byttet), kall = kjor_i_chrome("""
         await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
-        $("bytt-passord-knapp").click(); ut.push(bilde());
+        $("konto-knapp").click(); $("bytt-passord-knapp").click(); ut.push(bilde());
         await fyll("bytt-passord-skjema", { passord: "oppdiktet-1", gjenta: "oppdiktet-1" }); ut.push(bilde());
     """)
-    assert apen["skjema"] == ["bytt-passord-skjema"]
+    assert apen["skjema"] == ["bytt-passord-skjema"] and apen["meny"] is None
     assert byttet["skjema"] == [] and byttet["melding"] == "Passordet er byttet."
     assert ["updateUser", {"password": "oppdiktet-1"}] in kall
+
+
+def test_brukermenyen_aapnes_og_lukkes(kjor_i_chrome):
+    (apen, utenfor, igjen, escape, fokus, knapp), _ = kjor_i_chrome("""
+        await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
+        const meny = () => [bilde().meny, $("konto-knapp").getAttribute("aria-expanded")];
+        $("konto-knapp").click(); ut.push(meny());
+        document.querySelector("h2").click(); ut.push(meny());
+        $("konto-knapp").click(); ut.push(meny());
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); ut.push(meny());
+        ut.push(document.activeElement.id);
+        $("konto-knapp").click(); $("konto-knapp").click(); ut.push(meny());
+    """)
+    innhold = ["test@example.com", "Bytt passord", "Logg ut"]
+    assert apen == igjen == [innhold, "true"]
+    assert utenfor == escape == knapp == [None, "false"]
+    assert fokus == "konto-knapp"                                # Escape gir fokus tilbake til knappen
 
 
 def test_bare_offentlig_nokkel_og_ingen_epostlenke():
