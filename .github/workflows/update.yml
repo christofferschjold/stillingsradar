@@ -1,0 +1,155 @@
+# Henter nye annonser to ganger i døgnet og publiserer nettsiden på GitHub Pages.
+#
+#   planlagt kl. 00:30 og 13:00 norsk tid -> hent, commit data, publiser
+#   startet manuelt (workflow_dispatch)   -> hent, commit data, publiser
+#   push som endrer docs/                 -> bare publiser (kildene spørres ikke)
+name: Oppdater stillingsradar
+
+on:
+  schedule:
+    # Cron går i UTC og kjenner ikke sommertid. Derfor to linjer per klokkeslett;
+    # jobben «plan» slipper bare gjennom den som passer med Oslo-tid akkurat nå.
+    - cron: "30 22 * * *"   # 00:30 sommertid (UTC+2)
+    - cron: "30 23 * * *"   # 00:30 vintertid (UTC+1)
+    - cron: "0 11 * * *"    # 13:00 sommertid
+    - cron: "0 12 * * *"    # 13:00 vintertid
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+
+# Aldri to kjøringer samtidig. En kjøring som er i gang, får bli ferdig.
+concurrency:
+  group: stillingsradar
+  cancel-in-progress: false
+
+# Ingen rettigheter som standard. Hver jobb får bare det den trenger.
+permissions: {}
+
+jobs:
+  plan:
+    name: Skal vi hente nå?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      hent: ${{ steps.valg.outputs.hent }}
+      publiser: ${{ steps.valg.outputs.publiser }}
+    steps:
+      - id: valg
+        env:
+          HENDELSE: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          # Vi ser på hvilken cron-linje som startet kjøringen, ikke på klokka,
+          # så det virker også når GitHub starter kjøringen for sent.
+          offset=$(TZ=Europe/Oslo date +%z)
+          hent=false; publiser=false
+          case "$HENDELSE" in
+            workflow_dispatch) hent=true; publiser=true ;;
+            push)              publiser=true ;;
+            schedule)
+              case "$offset $CRON" in
+                "+0200 30 22 * * *"|"+0200 0 11 * * *") hent=true; publiser=true ;;
+                "+0100 30 23 * * *"|"+0100 0 12 * * *") hent=true; publiser=true ;;
+              esac ;;
+          esac
+          echo "Hendelse: $HENDELSE, cron: ${CRON:-ingen}, Oslo-offset: $offset -> hent=$hent, publiser=$publiser"
+          echo "hent=$hent" >> "$GITHUB_OUTPUT"
+          echo "publiser=$publiser" >> "$GITHUB_OUTPUT"
+
+  hent:
+    name: Hent annonser
+    needs: plan
+    if: needs.plan.outputs.hent == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write            # for å pushe datafilene
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Kjør skriptet for Oslo
+        env:
+          PYTHONUNBUFFERED: "1"
+          NAV_TOKEN: ${{ secrets.NAV_TOKEN }}   # tom til jeg får eget token; da brukes det offentlige
+        run: python -m scraper.main oslo
+
+      - name: Kontroller resultatet
+        run: |
+          # «sist_oppdatert» endres alltid når skriptet lykkes. Er fila uendret, svarte ingen kilder.
+          if git diff --quiet -- docs/jobs_oslo.json; then
+            echo "::error::jobs_oslo.json ble ikke oppdatert. Ingen av kildene svarte."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          meta = json.load(open("docs/jobs_oslo.json", encoding="utf-8"))["meta"]
+          for kilde, status in meta["kilder"].items():
+              if status != "ok":
+                  print(f"::warning::Kilden {kilde} svarte ikke. Forrige annonser derfra er beholdt.")
+          PY
+
+      - name: Lagre datafilene i repoet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Alt som må huskes til neste kjøring.
+          git add docs/jobs_*.json docs/nye_*.json data/forst_sett_*.json data/detaljcache.json data/nav_tilstand.json
+          git commit -m "Oppdater annonser $(TZ=Europe/Oslo date '+%d.%m.%Y kl. %H:%M')"
+          git pull --rebase origin main      # i tilfelle noe ble pushet mens skriptet kjørte
+          git push origin HEAD:main
+
+      - name: Last opp rapporten over forkastede annonser
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: forkastet_oslo
+          path: data/forkastet_oslo.md
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Hold Supabase-prosjektet i gang
+        if: always()
+        run: |
+          # Gratisprosjekter settes på pause etter en stund uten bruk. Et lite oppslag holder.
+          # Adressen og den offentlige nøkkelen leses fra docs/config.js. RLS gjør at svaret er tomt.
+          url=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' docs/config.js | tail -1)
+          nokkel=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]{20,}' docs/config.js | tail -1)
+          kode=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 \
+                 -H "apikey: $nokkel" "$url/rest/v1/job_status?select=job_id&limit=1" || true)
+          echo "Supabase svarte: $kode"
+          [ "$kode" = "200" ] || echo "::warning::Supabase svarte $kode. Sjekk at prosjektet ikke er satt på pause."
+
+  publiser:
+    name: Publiser nettsiden
+    needs: [plan, hent]
+    # Etter en vellykket henting, eller alene når bare docs/ er endret.
+    # (Commits fra GITHUB_TOKEN starter ikke nye workflows, så vi publiserer i samme kjøring.)
+    if: ${{ !cancelled() && needs.plan.outputs.publiser == 'true' && (needs.hent.result == 'success' || needs.hent.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main                # nyeste versjon, med datafilene fra jobben over
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -690,8 +690,9 @@ function koblInnlogging() {
       const { error } = await sb.auth.signInWithOtp({
         email: epost,
         options: {
-          // Lenken i e-posten sender deg tilbake hit (uten #by – den settes etter innlogging).
-          emailRedirectTo: location.origin + location.pathname,
+          // Lenken i e-posten sender deg tilbake til mappa siden ligger i, uten #by og filnavn:
+          // http://localhost:8000/ lokalt, https://<bruker>.github.io/stillingsradar/ på GitHub Pages.
+          emailRedirectTo: new URL(".", location.href).href,
           shouldCreateUser: false,              // bare brukere som er lagt inn i Supabase
         },
       });
