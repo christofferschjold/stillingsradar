@@ -71,7 +71,7 @@ Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved try
   4. Fjern duplikater (samme selskap og tittel på tvers av kilder, etter normalisering).
   5. Fjern utløpte annonser og annonser som ikke lenger finnes hos kilden. Annonser jeg har huket av som søkt eller krysset ut, vises fortsatt i sine seksjoner fra et lagret øyeblikksbilde.
   6. Lagre og vis «Sist oppdatert: dato, kl.» øverst på siden. jobs-fila får `meta.alle_kilder_ok` (true bare når alle kildene svarte).
-  7. Skriv docs/nye_<by>.json med annonsene som er sett første gang de siste 12 timene (tittel, selskap, frist, lenke og når den ble sett første gang, og et generert-tidspunkt). Den brukes til et varsel på mobilen etter hver oppdatering (kl. 00:30 og 13:00).
+  7. Skriv docs/nye_<by>.json med annonsene som er sett første gang de siste 12 timene (tittel, selskap, stillingstype, område, sted, frist, lenke, når den ble sett første gang og en kort beskrivelse, og et generert-tidspunkt). Den korte beskrivelsen er maks 300 tegn fra annonseteksten, helst om arbeidsoppgavene, uten navn, e-postadresser og telefonnumre (scraper/beskrivelse.py). Den brukes til et varsel på mobilen etter hver oppdatering (kl. 00:30 og 13:00).
   8. Skriv data/forkastet_<by>.md (gitignorert) med alle forkastede annonser: tittel, selskap, kilde, lenke og regelen som stoppet dem. «Nesten kvalifiserte» (stoppet av bare én regel) står øverst, så jeg kan se hva filteret misser.
 
 ## Sortering
@@ -122,7 +122,7 @@ Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de sam
 ## Layout
 
 - Rent og ryddig: lys bakgrunn, god luft, én dempet aksentfarge, moderne skrift.
-- Toppen: tittelen «Schjolds stillingsradar» (også i fanen, med et radarikon som favicon), «Sist oppdatert», antall aktuelle annonser og et byvalg med to knapper: **Oslo** (standard) og **København**. Byen bytter uten at siden lastes på nytt, adressen får #oslo eller #kobenhavn (så bokmerker virker), og siste valg huskes på enheten.
+- Toppen: tittelen «Schjolds stillingsradar» (også i fanen, med et radarikon som favicon), «Sist oppdatert» og et byvalg med to knapper: **Oslo** (standard) og **København**. Byen bytter uten at siden lastes på nytt, adressen får #oslo eller #kobenhavn (så bokmerker virker), og siste valg huskes på enheten.
 - Over annonsene, til høyre: «Sorter etter: Frist» (standard) eller «Nyeste først» (etter samme dato som «Lagt ut …»; samme dag sorteres etter frist). Valget huskes på enheten.
 - Tre seksjoner: **Aktuelle** (hovedlisten), **Søkt** og **Krysset ut** (sammenfoldet nederst). Søkt og Krysset ut viser bare annonser fra byen som er valgt.
 - Kortene ligger to i bredden på PC og ett på mobil. Kortene i samme rad er like høye. Kilden vises ikke på kortet.

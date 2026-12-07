@@ -99,6 +99,7 @@ def _fyll_hull(beholdt: Annonse, annen: Annonse) -> None:
     for felt in _INFOFELT:
         if getattr(beholdt, felt) is None and getattr(annen, felt) is not None:
             setattr(beholdt, felt, getattr(annen, felt))
+    beholdt.tekst = beholdt.tekst or annen.tekst          # til kort_beskrivelse
     if beholdt.frist is None and not beholdt.lopende_frist:
         beholdt.frist, beholdt.lopende_frist = annen.frist, annen.lopende_frist
 

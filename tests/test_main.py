@@ -162,7 +162,11 @@ def test_meta_nye_og_forkastet_rapport(tmp_path):
     nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
     assert nye["generert"] == "2026-11-27T13:00:00+01:00"
     assert sorted(a["url"] for a in nye["annonser"]) == ["https://a", "https://e"]
-    assert set(nye["annonser"][0]) == {"tittel", "selskap", "frist", "lopende_frist", "url", "forst_sett"}
+    assert set(nye["annonser"][0]) == {
+        "tittel", "selskap", "stillingstype", "omrade", "sted", "frist", "lopende_frist",
+        "url", "forst_sett", "kort_beskrivelse"}
+    beskrivelser = {a["url"]: a["kort_beskrivelse"] for a in nye["annonser"]}
+    assert beskrivelser == {"https://a": "", "https://e": "Internship i finans."}
     assert all(a["forst_sett"] == "2026-11-27T13:00:00+01:00" for a in nye["annonser"])
 
     rapport = (tmp_path / "forkastet_oslo.md").read_text(encoding="utf-8")

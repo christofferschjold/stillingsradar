@@ -411,9 +411,6 @@ function tegn() {
   fyll("aktuelle", sorter(aktuelle, naa, maate), null, valg, "Ingen aktuelle annonser akkurat nå.");
   fyll("sokt", sorter(sokt, naa, maate), "sokt", valg, "Du har ikke huket av noen annonser som søkt ennå.");
   fyll("krysset", sorter(krysset, naa, maate), "krysset_ut", valg, "Ingen annonser er krysset ut.");
-
-  document.getElementById("antall-aktuelle").textContent =
-    `${aktuelle.length} aktuelle ${aktuelle.length === 1 ? "annonse" : "annonser"}`;
 }
 
 function fyll(navn, annonser, status, valg, tomTekst) {

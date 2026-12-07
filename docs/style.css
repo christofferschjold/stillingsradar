@@ -85,7 +85,6 @@ body {
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
 }
 .topp-meta { margin: 0; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
-.skille { margin-inline: 6px; }
 
 /* Byvalg: to knapper ved siden av hverandre, laget for mørk bakgrunn. */
 .byvalg {

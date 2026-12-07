@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from scraper.beskrivelse import kort_beskrivelse
 from scraper.modell import Annonse
 from scraper.tekst import masker_kontakt
 
@@ -17,6 +18,8 @@ CACHE_LEVETID = timedelta(days=14)
 # nye_<by>.json: annonser sett første gang de siste så mange timene.
 # Det sendes ett varsel etter hver oppdatering (kl. 00:30 og 13:00).
 NYE_TIMER = 12
+# Feltene fra annonsen som tas med der (i tillegg til kort_beskrivelse).
+NYE_FELT = ("tittel", "selskap", "stillingstype", "omrade", "sted", "frist", "lopende_frist", "url", "forst_sett")
 
 
 class Detaljcache:
@@ -93,8 +96,9 @@ def skriv_nye(annonser: list[Annonse], tidspunkt: datetime, sti: Path, timer: in
     _skriv_json(sti, {
         "generert": tidspunkt.isoformat(timespec="seconds"),
         "timer": timer,
-        "annonser": [{"tittel": a.tittel, "selskap": a.selskap, "frist": a.frist,
-                      "lopende_frist": a.lopende_frist, "url": a.url, "forst_sett": a.forst_sett} for a in nye],
+        # ** pakker ut ordboka med feltene, så kort_beskrivelse kommer til slutt i samme ordbok.
+        "annonser": [{**{felt: getattr(a, felt) for felt in NYE_FELT},
+                      "kort_beskrivelse": kort_beskrivelse(a)} for a in nye],
     })
     return nye
 
