@@ -12,13 +12,62 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
+  <!-- Vises når du ikke er innlogget. app.js viser ett av skjemaene om gangen. -->
+  <main id="innlogging" class="innlogging" hidden>
+    <div class="innlogging-kort">
+      <h1>Schjolds stillingsradar</h1>
+      <p id="innlogging-info" class="innlogging-info" role="status" hidden></p>
+
+      <form id="logg-inn-skjema" novalidate hidden>
+        <label>E-post
+          <input name="epost" type="email" autocomplete="username" required></label>
+        <label>Passord
+          <input name="passord" type="password" autocomplete="current-password" required></label>
+        <p class="skjema-feil" role="alert" hidden></p>
+        <button type="submit" class="hovedknapp">Logg inn</button>
+        <button type="button" id="til-glemt" class="lenkeknapp">Glemt passord / sett passord</button>
+      </form>
+
+      <form id="glemt-skjema" novalidate hidden>
+        <p>Skriv inn e-postadressen din, så får du en lenke der du kan velge passord.</p>
+        <label>E-post
+          <input name="epost" type="email" autocomplete="username" required></label>
+        <p class="skjema-feil" role="alert" hidden></p>
+        <button type="submit" class="hovedknapp">Send lenke</button>
+        <button type="button" id="til-logg-inn" class="lenkeknapp">Tilbake til innlogging</button>
+      </form>
+
+      <!-- Etter lenken i e-posten. -->
+      <form id="nytt-passord-skjema" novalidate hidden>
+        <p>Velg et passord på minst 8 tegn.</p>
+        <!-- Skjult brukernavn: da vet passordbehandleren hvilken konto passordet hører til. -->
+        <input name="epost" type="email" autocomplete="username" hidden>
+        <label>Nytt passord
+          <input name="passord" type="password" autocomplete="new-password" required></label>
+        <label>Gjenta passordet
+          <input name="gjenta" type="password" autocomplete="new-password" required></label>
+        <p class="skjema-feil" role="alert" hidden></p>
+        <button type="submit" class="hovedknapp">Lagre passord</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Selve siden, vises bare når du er innlogget. -->
+  <div id="side" hidden>
   <!-- Toppbanner: bildet bestemmer høyden (hele bildet vises), teksten ligger oppå. -->
   <header class="banner">
     <img id="banner-bilde" class="banner-bilde" src="img/oslo.jpg" width="2172" height="476" alt="">
     <div class="banner-innhold">
+      <p class="ramme konto">
+        <span>Innlogget som <span id="konto-epost"></span></span>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="bytt-passord-knapp" class="kontoknapp">Bytt passord</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="logg-ut" class="kontoknapp">Logg ut</button>
+      </p>
       <div class="ramme topp-innhold">
         <div class="topp-tekst">
           <h1>Schjolds stillingsradar</h1>
@@ -41,8 +90,7 @@
       <div class="seksjon-hode">
         <h2 id="overskrift-aktuelle">Aktuelle <span class="teller" id="teller-aktuelle"></span></h2>
         <div class="seksjon-verktoy">
-          <!-- Vises bare når du er innlogget (stillingene lagres i Supabase). -->
-          <button type="button" id="legg-til-knapp" class="legg-til-knapp" hidden>+ Legg til stilling</button>
+          <button type="button" id="legg-til-knapp" class="legg-til-knapp">+ Legg til stilling</button>
           <label class="sortering">
             Sorter etter:
             <select id="sortering">
@@ -100,23 +148,28 @@
     </form>
   </dialog>
 
-  <footer class="ramme fot">
-    <div class="innlogging">
-      <p id="innlogging-status">Avhukingene lagres bare i denne nettleseren.</p>
-      <form id="innlogging-skjema" hidden>
-        <label for="epost">Logg inn for å synke avhukingene mellom PC og mobil:</label>
-        <div class="innlogging-rad">
-          <input id="epost" type="email" required autocomplete="email" placeholder="E-postadresse">
-          <button type="submit">Send innloggingslenke</button>
-        </div>
-      </form>
-      <button id="logg-ut" type="button" class="lenkeknapp" hidden>Logg ut</button>
-    </div>
-  </footer>
+  <dialog id="bytt-passord" class="legg-til" aria-labelledby="bytt-passord-tittel">
+    <form id="bytt-passord-skjema" method="dialog" novalidate>
+      <h2 id="bytt-passord-tittel">Bytt passord</h2>
+      <input name="epost" type="email" autocomplete="username" hidden>
+      <label>Nytt passord (minst 8 tegn)
+        <input name="passord" type="password" autocomplete="new-password" required></label>
+      <label>Gjenta passordet
+        <input name="gjenta" type="password" autocomplete="new-password" required></label>
+      <p class="skjema-feil" role="alert" hidden></p>
+      <div class="skjema-knapper">
+        <button type="button" id="bytt-passord-avbryt" class="sekundar">Avbryt</button>
+        <button type="submit">Lagre</button>
+      </div>
+    </form>
+  </dialog>
+  </div>
+
+  <noscript>Siden trenger JavaScript.</noscript>
 
   <!-- Supabase-biblioteket (fast versjon), så oppsettet, så selve siden. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js?v=16"></script>
-  <script src="app.js?v=16"></script>
+  <script src="config.js?v=17"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

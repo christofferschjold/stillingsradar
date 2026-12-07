@@ -1,0 +1,223 @@
+"""Nettlesertest av innloggingen: ekte docs/-filer i Chrome, men med en falsk Supabase.
+
+Ingen ekte konto, passord eller nettkall. Hoppes over hvis Chrome ikke er installert.
+Testserveren bytter ut Supabase-biblioteket med FALSK_SUPABASE og legger til et lite
+skript (handlingene i testen) som fyller ut skjemaene og rapporterer hva som vises.
+"""
+
+import json
+import queue
+import re
+import shutil
+import subprocess
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+DOCS = Path(__file__).resolve().parent.parent / "docs"
+CHROME = next((c for c in (shutil.which("chrome"), shutil.which("google-chrome"),
+                           r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+               if c and Path(c).exists()), None)
+
+# Brukeren og passordene er oppdiktet. «kall» er loggen over hva siden ba Supabase om.
+FALSK_SUPABASE = """
+window.kall = [];
+window.supabase = { createClient() {
+  const bruker = { id: "u1", email: "test@example.com" };
+  let lyttere = [];
+  let okt = (localStorage.getItem("falsk-okt") || location.hash.includes("access_token")) ? { user: bruker } : null;
+  if (location.hash.includes("access_token")) location.hash = "";
+  const meld = (h) => lyttere.forEach((f) => f(h, okt));
+  const svar = (data) => { const p = Promise.resolve({ data, error: null });
+    for (const n of ["select", "order", "eq", "upsert", "delete", "insert"]) p[n] = () => svar(data); return p; };
+  return {
+    from: (tabell) => { kall.push(["from", tabell]); return svar([]); },
+    auth: {
+      getSession: async () => ({ data: { session: okt } }),
+      onAuthStateChange: (f) => { lyttere.push(f); },
+      signInWithPassword: async ({ email, password }) => {
+        kall.push(["signIn", email]);
+        if (password !== "riktig-passord") return { error: { code: "invalid_credentials" } };
+        okt = { user: bruker }; localStorage.setItem("falsk-okt", "1"); meld("SIGNED_IN"); return { error: null };
+      },
+      signOut: async (valg) => { kall.push(["signOut", valg]); okt = null; localStorage.clear(); meld("SIGNED_OUT"); return { error: null }; },
+      resetPasswordForEmail: async (epost, valg) => { kall.push(["reset", epost, valg]); return { error: null }; },
+      updateUser: async (felt) => { kall.push(["updateUser", felt]); return { error: null }; },
+    } };
+} };
+"""
+
+# Klammene { } rundt gjør at navnene ikke kolliderer med funksjonene i app.js (f.eks. fyll).
+HJELPERE = """
+{
+const $ = (id) => document.getElementById(id);
+const vent = (ms = 300) => new Promise((r) => setTimeout(r, ms));
+const synlig = (e) => e.getClientRects().length > 0;
+const fyll = async (skjema, felter) => {
+  for (const [n, v] of Object.entries(felter)) $(skjema).elements[n].value = v;
+  $(skjema).requestSubmit(); await vent();
+};
+const bilde = () => ({
+  side: synlig($("side")),
+  skjema: [...document.querySelectorAll("form")].filter(synlig).map((f) => f.id),
+  feil: [...document.querySelectorAll(".skjema-feil")].filter(synlig).map((f) => f.textContent).join(),
+  info: synlig($("innlogging-info")) ? $("innlogging-info").textContent : "",
+  melding: synlig($("melding")) ? $("melding").textContent : "",
+  konto: synlig($("side")) ? document.querySelector(".konto").innerText.replace(/\\s+/g, " ").trim() : "",
+  kort: [...document.querySelectorAll(".kort")].filter(synlig).length,
+});
+window.addEventListener("load", async () => {
+  if (window !== window.top) return;            // siden i rammen (iframe) skal ikke kjøre testen
+  const ut = [];
+  try { await vent(); await (async () => { HANDLINGER })(); } catch (f) { ut.push("FEIL: " + f); }
+  await fetch("/resultat", { method: "POST", body: JSON.stringify({ ut, kall }) });
+});
+}
+"""
+
+ANNONSER = {"sist_oppdatert": "2026-12-07T13:00:00+01:00", "meta": {}, "annonser": [
+    {"id": "a", "tittel": "Internship", "url": "https://a", "lopende_frist": True}]}
+
+
+@pytest.fixture
+def kjor_i_chrome(tmp_path):
+    """Gir en funksjon som åpner siden, kjører handlingene og returnerer det de rapporterte."""
+    if CHROME is None:
+        pytest.skip("Chrome er ikke installert")
+    handlinger = {"js": ""}
+    resultater = queue.Queue()
+
+    class Server(SimpleHTTPRequestHandler):
+        def do_GET(self):
+            sti = self.path.split("?")[0].lstrip("/") or "index.html"
+            if sti == "index.html":
+                html = (DOCS / sti).read_text(encoding="utf-8")
+                html = re.sub(r'<script src="https://[^"]*supabase[^"]*">', '<script src="falsk.js">', html)
+                html = re.sub(r'<link[^>]*https://fonts[^>]*>', "", html)
+                data = html.replace("</body>", '<script src="handlinger.js"></script></body>')
+            elif sti == "falsk.js":
+                data = FALSK_SUPABASE
+            elif sti == "handlinger.js":
+                data = HJELPERE.replace("HANDLINGER", handlinger["js"])
+            elif sti.startswith("jobs_"):
+                data = json.dumps(ANNONSER)
+            elif (DOCS / sti).is_file():
+                data = (DOCS / sti).read_bytes()
+            else:
+                return self.send_error(404)
+            data = data.encode("utf-8") if isinstance(data, str) else data
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(sti))
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_POST(self):
+            resultater.put(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            self.send_response(204)
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Server)        # port 0 = en ledig port
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    adresse = f"http://127.0.0.1:{server.server_port}/"
+
+    def kjor(js, hash_=""):
+        handlinger["js"] = js
+        chrome = subprocess.Popen(
+            [CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--remote-debugging-port=0",
+             f"--user-data-dir={tmp_path / 'chrome'}", adresse + hash_],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            svar = resultater.get(timeout=40)
+        finally:
+            chrome.kill()
+            chrome.wait()
+        return svar["ut"], svar["kall"]
+
+    kjor.adresse = adresse
+    yield kjor
+    server.shutdown()
+
+
+def test_innlogging_feil_passord_riktig_passord_og_utlogging(kjor_i_chrome):
+    (start, feil, inne, ute), kall = kjor_i_chrome("""
+        ut.push(bilde());
+        await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "galt" }); ut.push(bilde());
+        await fyll("logg-inn-skjema", { passord: "riktig-passord" }); ut.push(bilde());
+        $("logg-ut").click(); await vent(); ut.push(bilde());
+    """)
+    assert start["skjema"] == ["logg-inn-skjema"] and not start["side"] and start["feil"] == ""
+    assert feil["feil"] == "Feil e-post eller passord. Prøv igjen." and not feil["side"]
+    assert inne["side"] and inne["skjema"] == [] and inne["kort"] == 1
+    assert inne["konto"] == "Innlogget som test@example.com · Bytt passord · Logg ut"
+    assert not ute["side"] and ute["skjema"] == ["logg-inn-skjema"]
+    assert ["signOut", {"scope": "local"}] in kall              # mobilen forblir innlogget
+    assert kall[0][0] == "signIn"                                # ingen databasekall før innlogging
+
+
+def test_okten_huskes_og_passordet_lagres_ikke(kjor_i_chrome):
+    # Siden åpnes på nytt i en ramme (iframe), som deler localStorage med den første.
+    (lagret, paa_nytt), _ = kjor_i_chrome("""
+        await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
+        ut.push(JSON.stringify({ ...localStorage }) + $("logg-inn-skjema").elements.passord.value);
+        const ramme = document.createElement("iframe"); ramme.src = "/"; document.body.append(ramme);
+        await new Promise((r) => { ramme.onload = r; }); await vent(800);
+        const d = ramme.contentDocument;
+        ut.push({ side: !d.getElementById("side").hidden, innlogging: !d.getElementById("innlogging").hidden });
+    """)
+    assert "riktig-passord" not in lagret
+    assert paa_nytt == {"side": True, "innlogging": False}
+
+
+def test_glemt_passord_sender_lenke_tilbake_til_siden(kjor_i_chrome):
+    (glemt, sendt), kall = kjor_i_chrome("""
+        $("til-glemt").click(); ut.push(bilde());
+        await fyll("glemt-skjema", { epost: "test@example.com" }); ut.push(bilde());
+    """, "#kobenhavn")
+    assert glemt["skjema"] == ["glemt-skjema"]
+    assert "test@example.com" in sendt["info"] and sendt["skjema"] == ["logg-inn-skjema"]
+    assert kall == [["reset", "test@example.com", {"redirectTo": kjor_i_chrome.adresse}]]
+
+
+def test_lenken_i_eposten_viser_skjema_for_nytt_passord(kjor_i_chrome):
+    (start, kort, ulike, lagret), kall = kjor_i_chrome("""
+        ut.push(bilde());
+        await fyll("nytt-passord-skjema", { passord: "kort", gjenta: "kort" }); ut.push(bilde());
+        await fyll("nytt-passord-skjema", { passord: "oppdiktet-1", gjenta: "oppdiktet-2" }); ut.push(bilde());
+        await fyll("nytt-passord-skjema", { passord: "oppdiktet-1", gjenta: "oppdiktet-1" }); ut.push(bilde());
+    """, "#access_token=x&type=recovery")
+    assert start["skjema"] == ["nytt-passord-skjema"] and not start["side"]
+    assert kort["feil"] == "Passordet må ha minst 8 tegn."
+    assert ulike["feil"] == "Passordene er ikke like."
+    assert lagret["side"] and lagret["melding"] == "Passordet er lagret."
+    assert [k for k in kall if k[0] == "updateUser"] == [["updateUser", {"password": "oppdiktet-1"}]]
+
+
+def test_utlopt_lenke_gir_forklaring(kjor_i_chrome):
+    (start, adresse), _ = kjor_i_chrome("ut.push(bilde(), location.hash);",
+                                        "#error=access_denied&error_code=otp_expired")
+    assert start["skjema"] == ["logg-inn-skjema"] and "utløpt" in start["feil"]
+    assert adresse == ""
+
+
+def test_bytt_passord_fra_menyen(kjor_i_chrome):
+    (apen, byttet), kall = kjor_i_chrome("""
+        await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
+        $("bytt-passord-knapp").click(); ut.push(bilde());
+        await fyll("bytt-passord-skjema", { passord: "oppdiktet-1", gjenta: "oppdiktet-1" }); ut.push(bilde());
+    """)
+    assert apen["skjema"] == ["bytt-passord-skjema"]
+    assert byttet["skjema"] == [] and byttet["melding"] == "Passordet er byttet."
+    assert ["updateUser", {"password": "oppdiktet-1"}] in kall
+
+
+def test_bare_offentlig_nokkel_og_ingen_epostlenke():
+    config = (DOCS / "config.js").read_text(encoding="utf-8")
+    assert re.search(r'supabaseAnonKey: "sb_publishable_', config)
+    assert "signInWithOtp" not in (DOCS / "app.js").read_text(encoding="utf-8")
+    assert "signUp(" not in (DOCS / "app.js").read_text(encoding="utf-8")

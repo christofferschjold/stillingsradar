@@ -58,7 +58,7 @@ Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved try
 
 - FINN Jobb. Vilkårene forbyr automatisk innhenting uten skriftlig tillatelse, så FINN skal ikke scrapes. Dekkes i stedet av lagrede søk med e-postvarsel på FINN, og av knappen «+ Legg til stilling» på nettsiden (se under).
 
-**Legg til stilling selv:** Når jeg er innlogget, vises knappen «+ Legg til stilling». Skjemaet har tittel, selskap, lenke, stillingstype, frist (dato eller «løpende»), sted (standard byen som vises) og oppstart (valgfri). Stillingene lagres i Supabase-tabellen `manuelle_jobber` (supabase/manuelle_jobber.sql, bare egne rader). De blandes inn i lista og sorteres som de andre, får merket «Lagt til selv», ✓ og ✗ virker på dem, og de forsvinner når fristen har gått ut.
+**Legg til stilling selv:** Over lista vises knappen «+ Legg til stilling». Skjemaet har tittel, selskap, lenke, stillingstype, frist (dato eller «løpende»), sted (standard byen som vises) og oppstart (valgfri). Stillingene lagres i Supabase-tabellen `manuelle_jobber` (supabase/manuelle_jobber.sql, bare egne rader). De blandes inn i lista og sorteres som de andre, får merket «Lagt til selv», ✓ og ✗ virker på dem, og de forsvinner når fristen har gått ut.
 - Bindeleddet. Siden kan ikke leses automatisk (krever JavaScript, og /jobs/ gir feilmelding), og den er rettet mot Indøk-studenter ved NTNU.
 
 ## Oppdatering
@@ -118,6 +118,14 @@ Informasjon som mangler, vises som «Ikke oppgitt».
 Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de samme på PC og mobil. Sammen med avhukingen lagres et øyeblikksbilde av annonsen, så «Søkt» vises selv etter at annonsen er borte fra kilden.
 
 **Krysset ut viser bare aktuelle annonser:** annonser som fortsatt finnes (i jobs-fila eller blant mine egne) og der fristen ikke har gått ut. Nettsiden sletter selv gamle krysset_ut-rader: når fristen har gått ut, eller når annonsen er borte og siste kjøring var vellykket for alle kilder (`meta.alle_kilder_ok`), så en kilde som feiler én natt ikke sletter kryssene. «Søkt»-rader slettes aldri.
+
+## Innlogging
+
+- Siden åpner med en innloggingsskjerm (e-post og passord). Annonselista vises først etter innlogging. Økten huskes i nettleseren.
+- «Glemt passord / sett passord» sender en e-post. Lenken i den åpner et skjema for nytt passord (to like felter, minst 8 tegn).
+- Øverst til høyre: «Innlogget som … · Bytt passord · Logg ut». Utlogging gjelder bare nettleseren jeg bruker.
+- Registrering av nye brukere er slått av i Supabase.
+- Innloggingen beskytter avhukingene og mine egne stillinger. Annonsefilene i docs/ er fortsatt offentlige, siden GitHub Pages ikke har tilgangskontroll.
 
 ## Layout
 

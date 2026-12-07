@@ -145,45 +145,27 @@ function lagreSortering(maate) {
 
 
 // ================================================================ Lagring av ✓ og ✗
-// To lagre med samme grensesnitt (hentAlle, sett, fjern):
-//   LokalLager    – localStorage, brukes når du ikke er innlogget (bare denne nettleseren)
-//   SupabaseLager – tabellen job_status, brukes når du er innlogget (synkes PC og mobil)
-// Begge gir { <job_id>: { status: "sokt" | "krysset_ut", job: {...}, updated_at } }.
+// Lagres i Supabase-tabellen job_status, så de synkes mellom PC og mobil.
+// hentAlle() gir { <job_id>: { status: "sokt" | "krysset_ut", job: {...}, updated_at } }.
 
-const LokalLager = {
+// Avhukinger fra før innlogging ble påkrevd kan ligge i nettleseren.
+// De flyttes til databasen ved innlogging (flyttLokaleAvhukinger).
+const GamleAvhukinger = {
   NOKKEL: "stillingsradar.status.v1",
-
-  _les() {
+  les() {
     try { return JSON.parse(localStorage.getItem(this.NOKKEL)) || {}; }
     catch { return {}; }
   },
-  _skriv(alle) {
-    try { localStorage.setItem(this.NOKKEL, JSON.stringify(alle)); }
-    catch { /* f.eks. privat vindu: avhukingen huskes da ikke */ }
+  slett() {
+    try { localStorage.removeItem(this.NOKKEL); } catch { /* ignoreres */ }
   },
-
-  async hentAlle() { return this._les(); },
-
-  async sett(id, status, job) {
-    const alle = this._les();
-    alle[id] = { status, job, updated_at: new Date().toISOString() };
-    this._skriv(alle);
-  },
-
-  async fjern(id) {
-    const alle = this._les();
-    delete alle[id];
-    this._skriv(alle);
-  },
-
-  tom() { this._skriv({}); },
 };
 
-// Innlogget bruker og Supabase-klienten (null når Supabase ikke er satt opp eller du er utlogget).
+// Supabase-klienten (null hvis den ikke kunne startes) og innlogget bruker (null når du er utlogget).
 let sb = null;
 let bruker = null;
 
-const SupabaseLager = {
+const Lager = {
   async hentAlle() {
     const { data, error } = await sb.from("job_status").select("job_id, status, job, updated_at");
     if (error) throw error;
@@ -203,14 +185,6 @@ const SupabaseLager = {
     const { error } = await sb.from("job_status").delete().eq("job_id", id);
     if (error) throw error;
   },
-};
-
-/** Lageret som gjelder nå: Supabase når du er innlogget, ellers nettleseren. */
-const Lager = {
-  aktivt() { return bruker ? SupabaseLager : LokalLager; },
-  hentAlle() { return this.aktivt().hentAlle(); },
-  sett(id, status, job) { return this.aktivt().sett(id, status, job); },
-  fjern(id) { return this.aktivt().fjern(id); },
 };
 
 
@@ -370,7 +344,7 @@ function lagKort(a, status, { naa, forrige }) {
 // ================================================================ Tegning av siden
 
 let tilstand = { by: "oslo", annonser: [], manuelle: [], meta: {}, statuser: {}, sistOppdatert: null,
-                 forrige: null, sortering: "frist", varsel: null };
+                 forrige: null, sortering: "frist" };
 
 /** Er fristen passert? (Løpende frist eller ingen frist = ikke utløpt.) */
 function erUtlopt(a, naa) {
@@ -515,7 +489,6 @@ async function lastManuelle() {
     console.error(feil);
     tilstand.manuelle = [];
   }
-  document.getElementById("legg-til-knapp").hidden = !bruker;
 }
 
 function koblLeggTil() {
@@ -569,7 +542,7 @@ function koblLeggTil() {
   });
 }
 
-/** Henter avhukingene fra det aktive lageret. Feiler Supabase, vises en melding. */
+/** Henter avhukingene. Feiler Supabase, vises en melding. */
 async function hentStatuser() {
   try {
     return await Lager.hentAlle();
@@ -597,125 +570,221 @@ function erOffentligNokkel(nokkel) {
   return nokkel.startsWith("sb_publishable_");
 }
 
-/** Leser feil fra en innloggingslenke som ikke virket (#error=…&error_description=…). */
-function feilFraLenke() {
+/** Leser det Supabase legger i adressen når du kommer fra en lenke i en e-post. */
+function lesLenke() {
   const deler = new URLSearchParams(location.hash.slice(1));
-  if (!deler.get("error")) return null;
-  return deler.get("error_code") === "otp_expired"
-    ? "Innloggingslenken er utløpt eller allerede brukt. Be om en ny nederst på siden."
-    : "Innloggingen mislyktes. Be om en ny lenke nederst på siden.";
+  if (deler.get("error")) {
+    history.replaceState(null, "", location.pathname);   // så feilen ikke vises igjen ved ny lasting
+    return { feil: deler.get("error_code") === "otp_expired"
+      ? "Lenken er utløpt eller allerede brukt. Be om en ny med «Glemt passord / sett passord»."
+      : "Lenken virket ikke. Be om en ny med «Glemt passord / sett passord»." };
+  }
+  // recovery = «glemt passord» (hendelsen PASSWORD_RECOVERY), invite = invitasjon.
+  // Vi leser adressen og ikke hendelsen, for hendelsen sendes også til andre åpne faner.
+  return { settPassord: deler.has("access_token") && ["recovery", "invite"].includes(deler.get("type")) };
 }
 
+/** Starter Supabase og leser en lagret økt. Returnerer en feilmelding, eller null når alt er i orden. */
 async function startSupabase() {
-  const lenkefeil = feilFraLenke();
-  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return;        // ikke satt opp: bare localStorage
+  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return "Supabase er ikke satt opp i docs/config.js.";
   if (!erOffentligNokkel(CFG.supabaseAnonKey)) {
-    settVarsel("docs/config.js inneholder en hemmelig nøkkel. Bruk den offentlige (anon/publishable) nøkkelen.");
-    return;
+    return "docs/config.js inneholder en hemmelig nøkkel. Bruk den offentlige (anon/publishable) nøkkelen.";
   }
-  if (!window.supabase) {
-    settVarsel("Kunne ikke laste innloggingen (Supabase). Avhukingene lagres bare i denne nettleseren.");
-    return;
-  }
+  if (!window.supabase) return "Kunne ikke laste innloggingen. Sjekk nettforbindelsen og last siden på nytt.";
   sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
-    // implicit: lenken virker selv om den åpnes i en annen nettleser enn den som ba om den.
+    // persistSession: økten huskes i nettleseren, så du slipper å logge inn hver gang.
+    // implicit: lenken i e-posten virker også i en annen nettleser enn den som ba om den.
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" },
   });
-  // getSession venter til en ev. innloggingslenke i adressen er lest.
+  // getSession venter til en ev. lenke i adressen er lest.
   const { data } = await sb.auth.getSession();
   bruker = data.session?.user ?? null;
-  if (bruker) await flyttLokaleAvhukinger();
-  if (lenkefeil) settVarsel(lenkefeil);
 
-  // Når du logger inn eller ut (også i en annen fane), hentes avhukingene på nytt.
+  // Når du logger inn eller ut (også i en annen fane), byttes det mellom innlogging og siden.
   // setTimeout: Supabase anbefaler å ikke kalle databasen direkte inne i denne funksjonen.
   sb.auth.onAuthStateChange((_hendelse, session) => {
     const ny = session?.user ?? null;
     if ((ny?.id ?? null) === (bruker?.id ?? null)) return;
-    setTimeout(async () => {
-      bruker = ny;
-      if (bruker) await flyttLokaleAvhukinger();
-      tilstand.statuser = await hentStatuser();
-      await lastManuelle();
-      await ryddKryss();
-      oppdaterInnlogging();
-      tegn();
-    }, 0);
+    bruker = ny;
+    setTimeout(() => (bruker ? visSiden() : visInnlogging()), 0);
   });
+  return null;
 }
 
 /** Avhukinger gjort i nettleseren før innlogging flyttes til databasen (databasen vinner ved konflikt). */
 async function flyttLokaleAvhukinger() {
-  const lokale = LokalLager._les();
+  const lokale = GamleAvhukinger.les();
   if (!Object.keys(lokale).length) return;
   try {
-    const fjerne = await SupabaseLager.hentAlle();
+    const fjerne = await Lager.hentAlle();
     for (const [id, rad] of Object.entries(lokale)) {
-      if (!fjerne[id]) await SupabaseLager.sett(id, rad.status, rad.job);
+      if (!fjerne[id]) await Lager.sett(id, rad.status, rad.job);
     }
-    LokalLager.tom();
+    GamleAvhukinger.slett();
   } catch (feil) {
     console.error("Kunne ikke flytte lokale avhukinger:", feil);
   }
 }
 
-function oppdaterInnlogging() {
-  const status = document.getElementById("innlogging-status");
-  const skjema = document.getElementById("innlogging-skjema");
-  const ut = document.getElementById("logg-ut");
-  if (!sb) {
-    status.textContent = "Avhukingene lagres bare i denne nettleseren.";
-    skjema.hidden = true; ut.hidden = true;
-  } else if (bruker) {
-    status.textContent = `Innlogget som ${bruker.email}. Avhukingene synkes mellom PC og mobil.`;
-    skjema.hidden = true; ut.hidden = false;
-  } else {
-    status.textContent = "Ikke innlogget. Avhukingene lagres bare i denne nettleseren.";
-    skjema.hidden = false; ut.hidden = true;
+const INNLOGGINGSSKJEMAER = ["logg-inn-skjema", "glemt-skjema", "nytt-passord-skjema"];
+
+/** Viser innloggingsskjermen med ett av skjemaene, og skjuler selve siden. */
+function visInnlogging(skjemaId = "logg-inn-skjema", { info = "", feil = "" } = {}) {
+  for (const d of document.querySelectorAll("dialog[open]")) d.close();
+  document.getElementById("side").hidden = true;
+  document.getElementById("innlogging").hidden = false;
+  for (const id of INNLOGGINGSSKJEMAER) {
+    const skjema = document.getElementById(id);
+    skjema.hidden = id !== skjemaId;
+    tomPassord(skjema);
+    visSkjemafeil(skjema, id === skjemaId ? feil : "");
   }
+  const infofelt = document.getElementById("innlogging-info");
+  infofelt.textContent = info;
+  infofelt.hidden = !info;
+  if (!bruker) {                               // ikke la dine data ligge igjen etter utlogging
+    tilstand.statuser = {};
+    tilstand.manuelle = [];
+    tegn();
+  }
+  const skjema = document.getElementById(skjemaId);
+  if (bruker) skjema.elements.epost.value = bruker.email;
+  [...skjema.elements].find((f) => f.tagName === "INPUT" && !f.hidden && !f.value)?.focus();
 }
 
-function koblInnlogging() {
-  const skjema = document.getElementById("innlogging-skjema");
-  const knapp = skjema.querySelector("button");
+/** Viser selve siden og henter annonser, avhukinger og egne stillinger. */
+async function visSiden() {
+  document.getElementById("innlogging").hidden = true;
+  document.getElementById("side").hidden = false;
+  document.getElementById("konto-epost").textContent = bruker.email;
+  await flyttLokaleAvhukinger();
+  tilstand.statuser = await hentStatuser();
+  await lastManuelle();
+  if (!bruker) return;                         // logget ut mens vi ventet
+  await velgBy(startBy());
+  forhandslastBilder();
+}
+
+function visSkjemafeil(skjema, tekst) {
+  const felt = skjema.querySelector(".skjema-feil");
+  felt.textContent = tekst;
+  felt.hidden = !tekst;
+}
+
+function tomPassord(skjema) {
+  for (const felt of skjema.querySelectorAll('input[type="password"]')) felt.value = "";
+}
+
+/** Norsk forklaring på en feil fra Supabase sin innlogging. */
+function innloggingsfeil(feil) {
+  switch (feil?.code) {
+    case "invalid_credentials": return "Feil e-post eller passord. Prøv igjen.";
+    case "email_not_confirmed": return "E-postadressen er ikke bekreftet. Bruk «Glemt passord / sett passord».";
+    case "over_request_rate_limit":
+    case "over_email_send_rate_limit": return "For mange forsøk. Vent litt før du prøver igjen.";
+    case "same_password": return "Det nye passordet må være et annet enn det du har nå.";
+    case "weak_password": return "Passordet er for svakt. Velg et lengre passord med flere typer tegn.";
+    case "reauthentication_needed":
+    case "session_not_found": return "Det er for lenge siden du logget inn. Logg ut, og bruk «Glemt passord / sett passord».";
+    case "email_provider_disabled": return "Innlogging med e-post og passord er slått av i Supabase.";
+  }
+  if (feil?.status === 429) return "For mange forsøk. Vent litt før du prøver igjen.";
+  if (feil?.name === "AuthRetryableFetchError") return "Fikk ikke kontakt med innloggingen. Sjekk nettforbindelsen.";
+  return "Noe gikk galt. Prøv igjen.";
+}
+
+/** Sjekker det nye passordet. Returnerer en feilmelding, eller "" når det er i orden. */
+function sjekkNyttPassord(passord, gjenta) {
+  if (passord.length < 8) return "Passordet må ha minst 8 tegn.";
+  if (passord !== gjenta) return "Passordene er ikke like.";
+  return "";
+}
+
+/** Felles for skjemaene: stopper vanlig innsending, sperrer knappen og viser feil.
+ *  sjekk(felter) gir en feilmelding eller "". send(felter) snakker med Supabase og kaster ved feil. */
+function koblSkjema(id, sjekk, send) {
+  const skjema = document.getElementById(id);
+  const knapp = skjema.querySelector('button[type="submit"]');
   skjema.addEventListener("submit", async (hendelse) => {
     hendelse.preventDefault();                  // ikke last siden på nytt
-    const epost = document.getElementById("epost").value.trim();
+    const mangel = sjekk(skjema.elements);
+    visSkjemafeil(skjema, mangel);
+    if (mangel) return;
     knapp.disabled = true;
-    const status = document.getElementById("innlogging-status");
     try {
-      const { error } = await sb.auth.signInWithOtp({
-        email: epost,
-        options: {
-          // Lenken i e-posten sender deg tilbake til mappa siden ligger i, uten #by og filnavn:
-          // http://localhost:8000/ lokalt, https://<bruker>.github.io/stillingsradar/ på GitHub Pages.
-          emailRedirectTo: new URL(".", location.href).href,
-          shouldCreateUser: false,              // bare brukere som er lagt inn i Supabase
-        },
-      });
-      if (error) throw error;
-      status.textContent = `Innloggingslenke sendt til ${epost}. Åpne e-posten og trykk på lenken.`;
+      await send(skjema.elements);
+      tomPassord(skjema);
     } catch (feil) {
       console.error(feil);
-      const tekst = String(feil.message || feil).toLowerCase();
-      status.textContent = tekst.includes("rate") || tekst.includes("security purposes")
-        ? "For mange forsøk. Vent litt før du ber om en ny lenke."
-        : tekst.includes("signup") || tekst.includes("not allowed")
-          ? "Denne e-postadressen har ikke tilgang."
-          : "Kunne ikke sende innloggingslenke. Prøv igjen.";
+      visSkjemafeil(skjema, innloggingsfeil(feil));
     } finally {
       knapp.disabled = false;
     }
   });
-  document.getElementById("logg-ut").addEventListener("click", async () => {
-    await sb.auth.signOut();                    // onAuthStateChange tar resten
-  });
 }
 
-/** Varsel fra oppstarten (f.eks. utløpt innloggingslenke). Blir stående når du bytter by. */
-function settVarsel(tekst) {
-  tilstand.varsel = tekst;
-  visMelding(tekst);
+async function lagreNyttPassord(felter) {
+  const { error } = await sb.auth.updateUser({ password: felter.passord.value });
+  if (error) throw error;
+}
+
+function koblInnlogging() {
+  const epostMangler = (f) => (/^\S+@\S+$/.test(f.epost.value.trim()) ? "" : "Skriv inn e-postadressen din.");
+
+  koblSkjema("logg-inn-skjema",
+    (f) => epostMangler(f) || (f.passord.value ? "" : "Skriv inn passordet."),
+    async (f) => {
+      const { error } = await sb.auth.signInWithPassword({ email: f.epost.value.trim(), password: f.passord.value });
+      if (error) throw error;                   // onAuthStateChange viser siden
+    });
+
+  koblSkjema("glemt-skjema", epostMangler, async (f) => {
+    const epost = f.epost.value.trim();
+    const { error } = await sb.auth.resetPasswordForEmail(epost, {
+      // Tilbake til mappa siden ligger i, uten #by og filnavn:
+      // http://localhost:8000/ lokalt, https://<bruker>.github.io/stillingsradar/ på GitHub Pages.
+      redirectTo: new URL(".", location.href).href,
+    });
+    if (error) throw error;
+    visInnlogging("logg-inn-skjema", {
+      info: `Har ${epost} tilgang, kommer det straks en e-post. Trykk på lenken i den for å velge passord.` });
+  });
+
+  const sjekkPassord = (f) => sjekkNyttPassord(f.passord.value, f.gjenta.value);
+  koblSkjema("nytt-passord-skjema", sjekkPassord, async (f) => {
+    await lagreNyttPassord(f);
+    await visSiden();
+    visMelding("Passordet er lagret.", "info");
+  });
+
+  const dialog = document.getElementById("bytt-passord");
+  const byttSkjema = document.getElementById("bytt-passord-skjema");
+  koblSkjema("bytt-passord-skjema", sjekkPassord, async (f) => {
+    await lagreNyttPassord(f);
+    dialog.close();
+    visMelding("Passordet er byttet.", "info");
+  });
+  dialog.addEventListener("close", () => tomPassord(byttSkjema));
+  document.getElementById("bytt-passord-avbryt").addEventListener("click", () => dialog.close());
+  document.getElementById("bytt-passord-knapp").addEventListener("click", () => {
+    visSkjemafeil(byttSkjema, "");
+    byttSkjema.elements.epost.value = bruker.email;
+    dialog.showModal();
+    byttSkjema.elements.passord.focus();
+  });
+
+  document.getElementById("til-glemt").addEventListener("click", () => {
+    const epost = document.getElementById("logg-inn-skjema").elements.epost.value;
+    document.getElementById("glemt-skjema").elements.epost.value = epost;
+    visInnlogging("glemt-skjema");
+  });
+  document.getElementById("til-logg-inn").addEventListener("click", () => visInnlogging());
+
+  document.getElementById("logg-ut").addEventListener("click", async () => {
+    // local: bare denne nettleseren. Mobilen forblir innlogget når du logger ut på PC-en.
+    const { error } = await sb.auth.signOut({ scope: "local" });   // onAuthStateChange tar resten
+    if (error) visMelding("Kunne ikke logge ut. Sjekk nettforbindelsen og prøv igjen.");
+  });
 }
 
 /** Melding over lista. type «feil» (rød) eller «info» (blågrønn). Tom tekst skjuler den. */
@@ -791,9 +860,7 @@ async function lastAnnonser(by) {
   tilstand.annonser = [];
   tilstand.meta = {};                         // ukjent kildestatus -> ingenting slettes
   tilstand.sistOppdatert = null;
-  // Et varsel fra oppstarten går foran meldingen om at byen er under arbeid.
-  if (tilstand.varsel) visMelding(tilstand.varsel);
-  else visMelding(oppsett.underArbeid || "", "info");
+  visMelding(oppsett.underArbeid || "", "info");
   try {
     // no-cache: spør alltid serveren om fila er endret, så vi ikke viser gamle annonser.
     const svar = await fetch(oppsett.fil, { cache: "no-cache" });
@@ -832,26 +899,30 @@ async function start() {
   }
   window.addEventListener("hashchange", () => {
     const by = byFraAdresse();
-    if (by && by !== tilstand.by) velgBy(by);
+    if (bruker && by && by !== tilstand.by) velgBy(by);
   });
 
-  // Supabase først: en innloggingslenke legger nøkler i adressen (#access_token=…),
-  // som må leses før byen settes i adressen.
-  await startSupabase();
   koblInnlogging();
   koblLeggTil();
-  oppdaterInnlogging();
 
   // Tooltips («Sjekk krav») lukkes ved klikk utenfor og med Escape.
   document.addEventListener("click", lukkTooltips);
   document.addEventListener("keydown", (h) => { if (h.key === "Escape") lukkTooltips(); });
 
-  tilstand.statuser = await hentStatuser();
-  await lastManuelle();
-  await velgBy(startBy());
-  forhandslastBilder();
+  // Adressen må leses først: Supabase fjerner nøklene fra en e-postlenke (#access_token=…).
+  const lenke = lesLenke();
+  const oppstartsfeil = await startSupabase();
+  if (oppstartsfeil) {
+    visInnlogging("logg-inn-skjema", { feil: oppstartsfeil });
+    for (const k of document.querySelectorAll("#logg-inn-skjema button")) k.disabled = true;
+    return;
+  }
+  if (bruker && lenke.settPassord) visInnlogging("nytt-passord-skjema");
+  else if (bruker) await visSiden();
+  else visInnlogging("logg-inn-skjema", { feil: lenke.feil });
+
   // Tegn på nytt hvert 5. minutt, så nedtellingen og «innen 7 dager» holder seg riktige.
-  setInterval(tegn, 5 * 60 * 1000);
+  setInterval(() => { if (bruker) tegn(); }, 5 * 60 * 1000);
 }
 
 start();

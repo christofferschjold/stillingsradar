@@ -26,6 +26,8 @@
 }
 
 * { box-sizing: border-box; }
+/* hidden skal alltid skjule, også elementer som har display: flex eller grid. */
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -63,8 +65,10 @@ body {
 }
 .banner-innhold {
   display: flex;
-  align-items: flex-end;           /* tittelen nederst, der gradienten er mørkest */
-  padding-block: 20px 18px;
+  flex-direction: column;
+  justify-content: space-between;  /* kontolinja øverst, tittelen nederst der gradienten er mørkest */
+  gap: 10px;
+  padding-block: 10px 18px;
   /* Mørk, gjennomsiktig gradient: lett øverst, mørkere nederst, så hvit tekst er lett å lese. */
   background: linear-gradient(to top,
     rgb(8 16 20 / 0.78) 0%, rgb(8 16 20 / 0.45) 45%, rgb(8 16 20 / 0.12) 100%);
@@ -85,6 +89,22 @@ body {
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
 }
 .topp-meta { margin: 0; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
+
+/* «Innlogget som … · Bytt passord · Logg ut», diskret øverst til høyre. */
+.konto {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 6px;
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.9);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+  overflow-wrap: anywhere;
+}
+.kontoknapp { font: inherit; color: inherit; text-shadow: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.kontoknapp:hover { text-decoration: underline; }
+.kontoknapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Byvalg: to knapper ved siden av hverandre, laget for mørk bakgrunn. */
 .byvalg {
@@ -372,34 +392,43 @@ button.merke:focus-visible { outline: 2px solid var(--sjekk); outline-offset: 1p
 .firkant.hake[aria-pressed="true"] { background: var(--gronn-lys); border-color: var(--gronn-kant); color: var(--gronn); }
 .firkant.kryss[aria-pressed="true"] { background: var(--rosa-lys); border-color: var(--rosa-kant); color: var(--rod); }
 
-.fot { color: var(--dempet); font-size: 0.85rem; padding-block: 8px 40px; }
-
-/* Innlogging nederst på siden */
-.innlogging { border-top: 1px solid var(--linje); padding-top: 14px; }
-.innlogging p { margin: 0 0 8px; }
-.innlogging label { display: block; margin-bottom: 6px; }
-.innlogging-rad { display: flex; flex-wrap: wrap; gap: 8px; }
+/* ---------- Innloggingsskjermen ---------- */
+.innlogging { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.innlogging-kort {
+  width: min(380px, 100%);
+  background: var(--kort);
+  border: 1px solid var(--linje);
+  border-radius: 12px;
+  padding: 24px;
+}
+.innlogging h1 { margin: 0 0 16px; font-size: 1.3rem; letter-spacing: -0.02em; }
+.innlogging form { display: flex; flex-direction: column; gap: 12px; }
+.innlogging form p { margin: 0; }
+.innlogging label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.85rem; }
 .innlogging input {
   font: inherit;
-  flex: 1 1 220px;
-  min-width: 0;
-  padding: 7px 10px;
+  font-size: 16px;                 /* under 16px zoomer iPhone inn når du trykker i feltet */
+  font-weight: 400;
+  width: 100%;
+  padding: 8px 10px;
   border: 1px solid var(--linje);
   border-radius: 7px;
   background: var(--kort);
   color: var(--tekst);
 }
-.innlogging button[type="submit"] {
+.innlogging .skjema-feil { background: var(--rod-lys); padding: 8px 10px; border-radius: 7px; }
+.innlogging-info { margin: 0 0 14px; padding: 8px 10px; border-radius: 7px; background: var(--aksent-lys); color: var(--aksent-mork); }
+.hovedknapp {
   font: inherit;
   font-weight: 600;
   background: var(--aksent);
   color: #fff;
   border: 0;
   border-radius: 7px;
-  padding: 7px 14px;
+  padding: 9px 14px;
   cursor: pointer;
 }
-.innlogging button[type="submit"]:hover { background: var(--aksent-mork); }
+.hovedknapp:hover { background: var(--aksent-mork); }
 .innlogging button:disabled { opacity: 0.6; cursor: default; }
 .lenkeknapp {
   font: inherit;

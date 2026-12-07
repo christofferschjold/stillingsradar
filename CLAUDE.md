@@ -10,7 +10,7 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 - Data: docs/jobs_<by>.json (én fil per by, f.eks. jobs_oslo.json), skrevet av skriptet
 - Byer: scraper/byer.py (kilder per by), config/byer/<by>.yaml (stedsregler og overstyringer)
 - Nettside: docs/ (ren HTML, CSS og JavaScript, ingen byggesteg), publisert med GitHub Pages
-- Avhukinger: Supabase (tabellen job_status), innlogging med e-postlenke
+- Avhukinger: Supabase (tabellen job_status), innlogging med e-post og passord (påkrevd for å se siden; passordet setter jeg selv)
 - Tidsstyring: GitHub Actions, .github/workflows/update.yml (kl. 00:30 og 13:00 norsk tid, og manuelt med `gh workflow run update.yml`)
 - Nettadresse: https://christofferschjold.github.io/stillingsradar/ (repo: christofferschjold/stillingsradar, offentlig)
 
