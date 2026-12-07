@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-06T11:38:02+01:00",
+  "sist_oppdatert": "2026-12-07T10:38:35+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -10,28 +10,6 @@
     }
   },
   "annonser": [
-    {
-      "id": "7c5c0ede0f65",
-      "tittel": "Søk Summer Internship i BAMA!",
-      "selskap": "BAMA Gruppen AS",
-      "stillingstype": "Internship",
-      "omrade": null,
-      "sted": "Oslo",
-      "oppstart": "21.06.2027",
-      "frist": "2026-12-06",
-      "lopende_frist": false,
-      "kilde": "NAV / arbeidsplassen.no",
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/3996dc5e-1571-47c8-b23d-33bf44a1ca1e",
-      "forst_sett": "2026-11-27T04:37:00+01:00",
-      "publisert": "2026-11-05",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Bredt sommerinternship – sjekk at prosjektene passer",
-        "Nevner utdanningskrav eller studieår: «karakterutskrift»",
-        "Nevner tekniske ferdigheter: «erp»"
-      ],
-      "relevans": 25
-    },
     {
       "id": "e215fe577d1a",
       "tittel": "Internships",

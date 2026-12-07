@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/a8d3511f-bb9b-46e2-a29a-1fb56aba148e",
+ "neste_url": "/api/v1/feed/090877de-496f-4d83-8702-15a6ab130d0c",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -19,23 +19,11 @@
    "kommune": "OSLO",
    "sist_endret": "2026-10-30T14:36:57.262335+01:00"
   },
-  "3996dc5e-1571-47c8-b23d-33bf44a1ca1e": {
-   "tittel": "Søk Summer Internship i BAMA!",
-   "selskap": "BAMA Gruppen AS",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-05T10:54:43.150768+01:00"
-  },
   "498094ba-6064-4359-82cd-4ddc1f06e75f": {
    "tittel": "Summer internship 2027",
    "selskap": "Forsvarsbygg",
    "kommune": "OSLO",
    "sist_endret": "2026-11-19T13:46:34.295977+01:00"
-  },
-  "245c9cae-6ded-4e8a-a694-6a3b1bdbd94d": {
-   "tittel": "Vil du lede strategiske anbudsprosesser og bidra til det grønne skiftet i praksis!",
-   "selskap": "NG Nordic",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-26T10:09:16.400189+01:00"
   },
   "22f02ef5-713c-4dc5-a3d5-f6a3ca8229fa": {
    "tittel": "Product Designer Intern, Summer 2027",
@@ -71,13 +59,13 @@
    "tittel": "Forretningsutvikler (midlertidig)",
    "selskap": "TV 2",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-04T12:08:45.783802+01:00"
+   "sist_endret": "2026-12-07T07:52:30.071349+01:00"
   },
   "b45828cd-2937-41e7-8109-90909f43f9b5": {
    "tittel": "Rådgiver intern kontroll over finansiell rapportering",
    "selskap": "Bane NOR SF",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-04T17:06:09.882491+01:00"
+   "sist_endret": "2026-12-07T08:39:55.3394+01:00"
   }
  }
 }
