@@ -90,6 +90,38 @@ body {
 }
 .topp-meta { margin: 0; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
 
+/* ---------- Glass-stilen ----------
+   Felles for byvalget og profilknappen: gjennomsiktig flate som gjør det bak uskarpt.
+   Fargene er variabler, så en variant bare trenger å bytte dem ut. */
+.glass {
+  --glass-solid: #4a5a63;                        /* nettlesere uten backdrop-filter */
+  --glass-flate: rgb(255 255 255 / 0.16);
+  --glass-hover: rgb(255 255 255 / 0.12);        /* legges oppå flaten */
+  --glass-lysstyrke: 0.55;                       /* demper bildet bak, så hvit tekst er lesbar over skyer */
+  --glass-kant: rgb(255 255 255 / 0.35);
+  --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 2px 8px rgb(0 0 0 / 0.18);
+  --glass-tekst: rgb(255 255 255 / 0.9);
+  --glass-tekst-hover: #fff;
+  --glass-fokus: rgb(255 255 255 / 0.7);
+  background-color: var(--glass-solid);
+  border: 1px solid var(--glass-kant);
+  box-shadow: var(--glass-skygge);
+  color: var(--glass-tekst);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass {
+    background-color: var(--glass-flate);
+    -webkit-backdrop-filter: blur(6px) saturate(1.4) brightness(var(--glass-lysstyrke));
+    backdrop-filter: blur(6px) saturate(1.4) brightness(var(--glass-lysstyrke));
+  }
+}
+/* Knapper som selv er av glass. Samme hover og fokus som knappene i byvalget. */
+button.glass:hover, button.glass[aria-expanded="true"] {
+  color: var(--glass-tekst-hover);
+  background-image: linear-gradient(var(--glass-hover), var(--glass-hover));
+}
+button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offset: 1px; }
+
 /* Brukermeny øverst til høyre: rund knapp med initialen, og en nedtrekksmeny under. */
 .konto-rad { width: 100%; display: flex; justify-content: flex-end; }
 .konto { position: relative; z-index: 30; }      /* menyen skal ligge over byvalget og kortene */
@@ -101,16 +133,11 @@ body {
   padding: 0;
   font: inherit;
   font-weight: 600;
-  color: var(--aksent);
-  background: #fff;
-  border: 0;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);       /* lesbar også over lyse skyer */
+  --glass-tekst: #fff;
   border-radius: 50%;
-  box-shadow: 0 1px 5px rgb(0 0 0 / 0.3);
   cursor: pointer;
-  transition: background 0.12s, box-shadow 0.12s;
 }
-.konto-knapp:hover, .konto-knapp[aria-expanded="true"] { background: var(--aksent-lys); box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
-.konto-knapp:focus-visible { outline: 3px solid rgb(255 255 255 / 0.7); outline-offset: 2px; }
 .konto-meny {
   position: absolute;
   top: calc(100% + 8px);
@@ -151,12 +178,9 @@ body {
 /* Byvalg: to knapper ved siden av hverandre, laget for mørk bakgrunn. */
 .byvalg {
   display: inline-flex;
-  background: rgb(255 255 255 / 0.16);
-  border: 1px solid rgb(255 255 255 / 0.35);
   border-radius: 9px;
   padding: 3px;
   gap: 2px;
-  backdrop-filter: blur(4px);
 }
 .by-knapp {
   font: inherit;
@@ -168,9 +192,9 @@ body {
   border-radius: 7px;
   cursor: pointer;
 }
-.by-knapp:hover { color: #fff; background: rgb(255 255 255 / 0.12); }
+.by-knapp:hover { color: var(--glass-tekst-hover); background: var(--glass-hover); }
 .by-knapp[aria-pressed="true"] { background: #fff; color: var(--aksent); }
-.by-knapp:focus-visible { outline: 3px solid rgb(255 255 255 / 0.7); outline-offset: 1px; }
+.by-knapp:focus-visible { outline: 3px solid var(--glass-fokus); outline-offset: 1px; }
 
 .melding {
   background: var(--rod-lys);

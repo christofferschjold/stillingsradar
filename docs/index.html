@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <!-- Vises når du ikke er innlogget. app.js viser ett av skjemaene om gangen. -->
@@ -64,7 +64,7 @@
       <!-- Brukermeny: rund knapp øverst til høyre som åpner en liten nedtrekksmeny. -->
       <div class="ramme konto-rad">
         <div id="konto" class="konto">
-          <button type="button" id="konto-knapp" class="konto-knapp" aria-label="Brukermeny"
+          <button type="button" id="konto-knapp" class="konto-knapp glass" aria-label="Brukermeny"
                   aria-expanded="false" aria-controls="konto-meny">C</button>
           <div id="konto-meny" class="konto-meny" hidden>
             <p id="konto-epost" class="konto-epost"></p>
@@ -80,7 +80,7 @@
             <span id="sist-oppdatert">Laster annonser …</span>
           </p>
         </div>
-        <div class="byvalg" role="group" aria-label="Velg by">
+        <div class="byvalg glass" role="group" aria-label="Velg by">
           <button type="button" class="by-knapp" data-by="oslo">Oslo</button>
           <button type="button" class="by-knapp" data-by="kobenhavn">København</button>
         </div>
@@ -174,7 +174,7 @@
 
   <!-- Supabase-biblioteket (fast versjon), så oppsettet, så selve siden. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="config.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>
