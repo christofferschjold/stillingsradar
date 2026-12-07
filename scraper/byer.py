@@ -39,7 +39,7 @@ class By:
         return ROT / "data" / f"forkastet_{self.nokkel}.md"
 
     @property
-    def nye_sti(self) -> Path:           # annonser sett første gang siste 12 timer (til varsler)
+    def nye_sti(self) -> Path:           # annonser som er nye i siste kjøring (til varsler)
         return ROT / "docs" / f"nye_{self.nokkel}.json"
 
 

@@ -4,8 +4,6 @@ import json
 from datetime import datetime
 from types import SimpleNamespace
 
-import pytest
-
 from scraper.datoer import OSLO
 from scraper.main import kjor
 from scraper.modell import Annonse
@@ -196,14 +194,32 @@ def test_alle_kilder_ok(tmp_path):
     assert data["meta"]["alle_kilder_ok"] is True
 
 
-@pytest.mark.parametrize("timer_senere, antall", [(11, 2), (12, 2), (13, 0)])
-def test_nye_er_bare_siste_12_timer(tmp_path, timer_senere, antall):
+def test_nye_er_bare_fra_denne_kjoringen(tmp_path):
+    from datetime import timedelta
+
+    def nye_etter(kilder, naa):
+        kjor(kilder, naa, **stier(tmp_path))
+        nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
+        assert nye["generert"] == naa.isoformat(timespec="seconds") and "timer" not in nye
+        return sorted(a["url"] for a in nye["annonser"])
+
+    kilde, _ = falsk_kilde()
+    assert nye_etter([kilde], NAA) == ["https://a", "https://e"]
+    # Neste kjøring (11,5 timer senere) har én ny annonse: bare den er med, ikke de fra sist.
+    ny = Annonse("Sommerjobb i bank", "Falsk", "https://ny", sted="Oslo", lopende_frist=True)
+    kilde.hent = lambda k: lag_liste() + [ny]
+    assert nye_etter([kilde], NAA + timedelta(hours=11, minutes=30)) == ["https://ny"]
+    # En ekstra kjøring like etter gir ikke samme varsel på nytt.
+    assert nye_etter([kilde], NAA + timedelta(hours=11, minutes=35)) == []
+
+
+def test_nye_tommes_naar_alle_kildene_feiler(tmp_path):
     from datetime import timedelta
     kilde, _ = falsk_kilde()
     kjor([kilde], NAA, **stier(tmp_path))
-    kjor([kilde], NAA + timedelta(hours=timer_senere), **stier(tmp_path))
-    nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
-    assert nye["timer"] == 12 and len(nye["annonser"]) == antall
+    kjor([kilde_som_feiler()], NAA + timedelta(hours=12), **stier(tmp_path))
+    assert json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))["annonser"] == []
+    assert len(json.loads((tmp_path / "jobs.json").read_text(encoding="utf-8"))["annonser"]) == 2
 
 
 def test_by_uten_kilder_skriver_tom_datafil(tmp_path):

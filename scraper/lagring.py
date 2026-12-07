@@ -15,10 +15,7 @@ CACHE_STI = ROT / "data" / "detaljcache.json"
 
 # Oppføringer i cachen som ikke er brukt på så lenge, slettes.
 CACHE_LEVETID = timedelta(days=14)
-# nye_<by>.json: annonser sett første gang de siste så mange timene.
-# Det sendes ett varsel etter hver oppdatering (kl. 00:30 og 13:00).
-NYE_TIMER = 12
-# Feltene fra annonsen som tas med der (i tillegg til kort_beskrivelse).
+# Feltene fra annonsen som tas med i nye_<by>.json (i tillegg til kort_beskrivelse).
 NYE_FELT = ("tittel", "selskap", "stillingstype", "omrade", "sted", "frist", "lopende_frist", "url", "forst_sett")
 
 
@@ -89,13 +86,16 @@ def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path,
     })
 
 
-def skriv_nye(annonser: list[Annonse], tidspunkt: datetime, sti: Path, timer: int = NYE_TIMER) -> list[Annonse]:
-    """Annonser sett første gang de siste `timer` timene (grunnlag for varselet etter hver oppdatering)."""
-    grense = tidspunkt - timedelta(hours=timer)
-    nye = [a for a in annonser if a.forst_sett and datetime.fromisoformat(a.forst_sett) >= grense]
+def skriv_nye(annonser: list[Annonse], tidspunkt: datetime, sti: Path) -> list[Annonse]:
+    """Annonser som er nye i denne kjøringen (grunnlag for varselet etter hver oppdatering).
+
+    sett_forst_sett() gir nye annonser kjøringens tidspunkt. Derfor er forst_sett lik
+    «generert» bare for dem, og hver annonse kommer med i nøyaktig én kjøring.
+    """
+    generert = tidspunkt.isoformat(timespec="seconds")
+    nye = [a for a in annonser if a.forst_sett == generert]
     _skriv_json(sti, {
-        "generert": tidspunkt.isoformat(timespec="seconds"),
-        "timer": timer,
+        "generert": generert,
         # ** pakker ut ordboka med feltene, så kort_beskrivelse kommer til slutt i samme ordbok.
         "annonser": [{**{felt: getattr(a, felt) for felt in NYE_FELT},
                       "kort_beskrivelse": kort_beskrivelse(a)} for a in nye],

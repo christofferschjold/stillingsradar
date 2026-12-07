@@ -109,6 +109,7 @@ def kjor(kilder=None, naa: datetime | None = None,
     if totalt_hentet == 0:
         # Alle kildene feilet eller var tomme – trolig en feil hos oss. Behold forrige jobs.json.
         print(f"Ingen annonser hentet fra noen kilde. {jobs_sti.name} er IKKE endret.")
+        lagring.skriv_nye([], naa, nye_sti)      # ingen nye nå, så forrige varsel ikke sendes på nytt
         return med
 
     # Kilder som feilet: behold annonsene deres fra forrige kjøring (hvis ikke utløpt).
@@ -145,7 +146,7 @@ def kjor(kilder=None, naa: datetime | None = None,
     lagring.skriv_filterlogg(logg, naa, logg_sti)
     nye = lagring.skriv_nye(med, naa, nye_sti)
     lagring.skriv_forkastet(_forkastet_rader(forkastede, regler, naa), naa, b.navn, forkastet_sti)
-    print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye siste {lagring.NYE_TIMER} timer)")
+    print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye i denne kjøringen)")
     if feilet:
         print(f"OBS: {', '.join(feilet)} feilet – meta.alle_kilder_ok er False.")
     return med
