@@ -11,7 +11,8 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 - Byer: scraper/byer.py (kilder per by), config/byer/<by>.yaml (stedsregler og overstyringer)
 - Nettside: docs/ (ren HTML, CSS og JavaScript, ingen byggesteg), publisert med GitHub Pages
 - Avhukinger: Supabase (tabellen job_status), innlogging med e-postlenke
-- Tidsstyring: GitHub Actions, .github/workflows/update.yml
+- Tidsstyring: GitHub Actions, .github/workflows/update.yml (kl. 00:30 og 13:00 norsk tid, og manuelt med `gh workflow run update.yml`)
+- Nettadresse: https://christofferschjold.github.io/stillingsradar/ (repo: christofferschjold/stillingsradar, offentlig)
 
 ## Arbeidsregler
 - Jeg lærer Python: forklar kort hva koden gjør og hvorfor, og skriv kommentarer på norsk.
@@ -19,6 +20,9 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 - Én scraper per kilde i scraper/sources/. Alle returnerer samme datamodell.
 - Vær høflig mot kildene: tydelig User-Agent, pause mellom forespørsler, maks to kjøringer i døgnet.
 - Supabase: bare den offentlige nøkkelen (anon/publishable) i docs/. Aldri service_role- eller secret-nøkkelen.
+- Repoet er offentlig: aldri commit personopplysninger. Cachen maskerer e-poster og telefonnumre (masker_kontakt i scraper/tekst.py). Nye testfiler i tests/fixtures/ må renses for kontaktpersoner før commit.
+- Workflowen committer data til main to ganger i døgnet: kjør `git pull --rebase` før du begynner og før du pusher.
+- Push som endrer docs/ publiserer siden med en gang. Øk `?v=` i docs/index.html når CSS eller JS endres.
 - Ikke endre ordlistene i config/filters.yaml uten å spørre meg først.
 - All tekst på nettsiden på norsk. Datoformat: «21. desember 2026, kl. 12:00».
 - Tidssone: Europe/Oslo overalt.

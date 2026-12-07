@@ -133,7 +133,14 @@ Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de sam
 
 - Nettsiden er en statisk side på GitHub Pages (offentlig repo) som leser annonsene fra én fil per by: docs/jobs_oslo.json og docs/jobs_kobenhavn.json. Avhukingene lagres i en gratis Supabase-database med innlogging, slik at de synkes mellom PC og mobil.
 - Supabase-tabell: `job_status(user_id uuid default auth.uid(), job_id text, status text check in ('sokt','krysset_ut'), job jsonb, updated_at timestamptz default now(), primary key (user_id, job_id))`, med RLS for select/insert/update/delete på egne rader. Kolonnen `job` er øyeblikksbildet av annonsen.
-- Et Python-skript kjøres av GitHub Actions omtrent kl. 00:30 og kl. 13:00 norsk tid. Det kjøres for hver by, henter, filtrerer og sorterer annonsene og oppdaterer docs/jobs_<by>.json. Workflowen gjør også et lite kall mot Supabase, så gratisprosjektet ikke pauses.
+- Et Python-skript kjøres av GitHub Actions (.github/workflows/update.yml) omtrent kl. 00:30 og kl. 13:00 norsk tid, foreløpig bare for Oslo. Det henter, filtrerer og sorterer annonsene og oppdaterer docs/jobs_oslo.json og docs/nye_oslo.json.
+  - Cron går i UTC, så det er to linjer per klokkeslett (sommertid og vintertid). Workflowen ser hvilken linje som startet den og slipper bare gjennom den som passer med Oslo-tid.
+  - Datafilene som må huskes til neste gang (docs/jobs_*, docs/nye_*, data/forst_sett_*, data/detaljcache.json, data/nav_tilstand.json) committes, og siden publiseres i samme kjøring.
+  - Rapporten over forkastede annonser ligger som artefaktet «forkastet_oslo» på kjøringen i 14 dager.
+  - Et lite oppslag mot Supabase i hver kjøring holder gratisprosjektet i gang.
+  - En push som endrer docs/ publiserer siden uten å spørre kildene.
+- Adresse: https://christofferschjold.github.io/stillingsradar/. Siden er offentlig, men skjult for søkemotorer med `noindex` (og docs/robots.txt).
+- Kontaktopplysninger (e-post og telefon) fjernes fra annonsetekstene før de lagres i cachen, fordi repoet er offentlig.
 
 ## København (kommer senere)
 
@@ -161,7 +168,7 @@ Slik er flere byer bygd opp:
 4. **Registrer byen:** Legg kildene inn i `BYER["kobenhavn"]` i scraper/byer.py.
 5. **Nettsiden:** Fjern `underArbeid` fra København i `BYER` i docs/app.js, og øk versjonsnummeret (`?v=`) i docs/index.html.
 6. **Test og kjør:** Kjør `python -m pytest` og `python -m scraper.main kobenhavn`, og se gjennom data/filterlogg_kobenhavn.json.
-7. **Workflow:** `python -m scraper.main` kjører alle byer. Workflowen committer allerede alle `docs/jobs_*.json` og `data/forst_sett_*.json`.
+7. **Workflow:** Endre `python -m scraper.main oslo` til `python -m scraper.main` (alle byer) i .github/workflows/update.yml. Workflowen committer allerede alle `docs/jobs_*.json` og `data/forst_sett_*.json`.
 
 Datoformat og tidssone er de samme (Europe/Oslo og Europe/Copenhagen har samme tid).
 
