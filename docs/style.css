@@ -230,17 +230,22 @@ button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offs
   padding: 5px 12px;
   cursor: pointer;
 }
-/* Glass på lys bakgrunn: skjær av aksentfargen, hvitt høylys øverst og myk skygge under. */
+/* Klart glass på lys bakgrunn: nesten gjennomsiktig hvit, uten farge.
+   Hvit kant synes ikke alene her, så skyggen har også en hårfin grå strek rundt. */
 .glass-lys {
-  --glass-solid: var(--aksent-lys);
-  --glass-flate: rgb(28 140 146 / 0.15);         /* aksentfargen, litt klarere siden den er gjennomsiktig */
-  --glass-hover: rgb(28 140 146 / 0.12);
+  --glass-solid: #fcfcfb;
+  --glass-flate: rgb(255 255 255 / 0.35);
+  --glass-hover: rgb(255 255 255 / 0.45);
   --glass-lysstyrke: 1;
-  --glass-kant: rgb(255 255 255 / 0.85);
-  --glass-skygge: inset 0 1px 0 #fff, 0 0 0 1px rgb(47 111 115 / 0.14), 0 3px 10px rgb(37 90 93 / 0.18);
-  --glass-tekst: var(--aksent-mork);
-  --glass-tekst-hover: #1b4547;
-  --glass-fokus: rgb(47 111 115 / 0.55);
+  --glass-kant: rgb(255 255 255 / 0.7);
+  --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(31 35 40 / 0.09), 0 2px 8px rgb(31 35 40 / 0.07);
+  --glass-tekst: var(--dempet);                  /* samme grå som «Sorter etter» */
+  --glass-tekst-hover: var(--tekst);
+  --glass-fokus: rgb(95 102 112 / 0.55);
+}
+.glass-lys:hover {
+  --glass-kant: #fff;
+  --glass-skygge: inset 0 1px 0 #fff, 0 0 0 1px rgb(31 35 40 / 0.17), 0 3px 10px rgb(31 35 40 / 0.1);
 }
 
 /* Skjemaet «Legg til stilling» */
