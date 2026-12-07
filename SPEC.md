@@ -71,7 +71,7 @@ Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved try
   4. Fjern duplikater (samme selskap og tittel på tvers av kilder, etter normalisering).
   5. Fjern utløpte annonser og annonser som ikke lenger finnes hos kilden. Annonser jeg har huket av som søkt eller krysset ut, vises fortsatt i sine seksjoner fra et lagret øyeblikksbilde.
   6. Lagre og vis «Sist oppdatert: dato, kl.» øverst på siden. jobs-fila får `meta.alle_kilder_ok` (true bare når alle kildene svarte).
-  7. Skriv docs/nye_<by>.json med annonsene som er sett første gang de siste 24 timene (tittel, selskap, frist og lenke, og et generert-tidspunkt). Den skal senere brukes til en daglig varsling på mobilen.
+  7. Skriv docs/nye_<by>.json med annonsene som er sett første gang de siste 12 timene (tittel, selskap, frist, lenke og når den ble sett første gang, og et generert-tidspunkt). Den brukes til et varsel på mobilen etter hver oppdatering (kl. 00:30 og 13:00).
   8. Skriv data/forkastet_<by>.md (gitignorert) med alle forkastede annonser: tittel, selskap, kilde, lenke og regelen som stoppet dem. «Nesten kvalifiserte» (stoppet av bare én regel) står øverst, så jeg kan se hva filteret misser.
 
 ## Sortering

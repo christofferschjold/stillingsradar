@@ -4,6 +4,8 @@ import json
 from datetime import datetime
 from types import SimpleNamespace
 
+import pytest
+
 from scraper.datoer import OSLO
 from scraper.main import kjor
 from scraper.modell import Annonse
@@ -160,7 +162,8 @@ def test_meta_nye_og_forkastet_rapport(tmp_path):
     nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
     assert nye["generert"] == "2026-11-27T13:00:00+01:00"
     assert sorted(a["url"] for a in nye["annonser"]) == ["https://a", "https://e"]
-    assert set(nye["annonser"][0]) == {"tittel", "selskap", "frist", "lopende_frist", "url"}
+    assert set(nye["annonser"][0]) == {"tittel", "selskap", "frist", "lopende_frist", "url", "forst_sett"}
+    assert all(a["forst_sett"] == "2026-11-27T13:00:00+01:00" for a in nye["annonser"])
 
     rapport = (tmp_path / "forkastet_oslo.md").read_text(encoding="utf-8")
     nesten = rapport.split("## Nesten kvalifiserte")[1].split("## Bryter flere regler")[0]
@@ -189,13 +192,14 @@ def test_alle_kilder_ok(tmp_path):
     assert data["meta"]["alle_kilder_ok"] is True
 
 
-def test_nye_er_bare_siste_24_timer(tmp_path):
+@pytest.mark.parametrize("timer_senere, antall", [(11, 2), (12, 2), (13, 0)])
+def test_nye_er_bare_siste_12_timer(tmp_path, timer_senere, antall):
     from datetime import timedelta
     kilde, _ = falsk_kilde()
     kjor([kilde], NAA, **stier(tmp_path))
-    kjor([kilde], NAA + timedelta(hours=25), **stier(tmp_path))
+    kjor([kilde], NAA + timedelta(hours=timer_senere), **stier(tmp_path))
     nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
-    assert nye["annonser"] == []                     # sett første gang for over 24 timer siden
+    assert nye["timer"] == 12 and len(nye["annonser"]) == antall
 
 
 def test_by_uten_kilder_skriver_tom_datafil(tmp_path):

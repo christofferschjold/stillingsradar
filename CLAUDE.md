@@ -35,5 +35,5 @@ forst_sett (ISO 8601), publisert (kildens dato «2026-11-21» eller null),
 sjekk_krav (true/false), sjekk_krav_forklaring (liste med lesbare grunner), relevans (tall)
 
 docs/jobs_<by>.json: { sist_oppdatert, meta: { alle_kilder_ok, kilder }, annonser: [...] }
-docs/nye_<by>.json: annonser sett første gang siste 24 timer (til varsler).
+docs/nye_<by>.json: annonser sett første gang siste 12 timer, med forst_sett (til varselet etter hver oppdatering).
 Stillinger jeg legger til selv ligger i Supabase-tabellen manuelle_jobber, ikke i jobs-fila.

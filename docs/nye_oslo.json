@@ -1,20 +1,5 @@
 {
   "generert": "2026-12-07T10:38:35+01:00",
-  "timer": 24,
-  "annonser": [
-    {
-      "tittel": "Studentmedarbeider(konsulent)",
-      "selskap": "Justis- og beredskapsdepartementet ",
-      "frist": "2027-01-08",
-      "lopende_frist": false,
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/912744ce-5125-40bc-94a0-fdd1906aff33"
-    },
-    {
-      "tittel": "Summer Internship 2027",
-      "selskap": "Oslo kommune, Oslobygg KF",
-      "frist": "2027-01-10",
-      "lopende_frist": false,
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb"
-    }
-  ]
+  "timer": 12,
+  "annonser": []
 }

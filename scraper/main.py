@@ -145,7 +145,7 @@ def kjor(kilder=None, naa: datetime | None = None,
     lagring.skriv_filterlogg(logg, naa, logg_sti)
     nye = lagring.skriv_nye(med, naa, nye_sti)
     lagring.skriv_forkastet(_forkastet_rader(forkastede, regler, naa), naa, b.navn, forkastet_sti)
-    print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye siste 24 timer)")
+    print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye siste {lagring.NYE_TIMER} timer)")
     if feilet:
         print(f"OBS: {', '.join(feilet)} feilet – meta.alle_kilder_ok er False.")
     return med
