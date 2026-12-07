@@ -134,6 +134,15 @@ def test_cache_brukes_neste_gang(tmp_path):
     assert hentet == ["https://a", "https://e"]         # andre kjøring: alt fra cachen
 
 
+def test_cachen_lagrer_ikke_kontaktopplysninger(tmp_path):
+    kilde, _ = falsk_kilde()
+    kilde.hent_detaljer = lambda url, k: {"tekst": "Internship. Kontakt ola@firma.no, tlf. 91 23 45 67."}
+    kjor([kilde], NAA, **stier(tmp_path))
+    cache = (tmp_path / "cache.json").read_text(encoding="utf-8")
+    assert "ola@firma.no" not in cache and "91 23 45 67" not in cache
+    assert "[e-post fjernet]" in cache
+
+
 def test_annonseside_som_feiler_gir_sjekk_krav(tmp_path):
     kilde, _ = falsk_kilde(detaljer_feiler=True)
     med = kjor([kilde], NAA, **stier(tmp_path))

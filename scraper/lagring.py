@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from scraper.modell import Annonse
+from scraper.tekst import masker_kontakt
 
 ROT = Path(__file__).resolve().parent.parent
 # Cachen deles av alle byene (nøkkelen er annonsens URL).
@@ -40,10 +41,13 @@ class Detaljcache:
         self.treff += 1
         return rad["detaljer"]
 
-    def lagre(self, url: str, versjon: int, detaljer: dict) -> None:
+    def lagre(self, url: str, versjon: int, detaljer: dict) -> dict:
+        """Lagrer detaljene uten e-poster og telefonnumre, og returnerer det som ble lagret."""
+        detaljer = masker_kontakt(detaljer)
         tid = self.naa.isoformat(timespec="seconds")
         self.data[url] = {"versjon": versjon, "hentet": tid, "sist_brukt": tid, "detaljer": detaljer}
         self.nye += 1
+        return detaljer
 
     def skriv(self) -> None:
         """Lagrer cachen og sletter oppføringer som ikke er brukt på CACHE_LEVETID."""

@@ -20,6 +20,32 @@ def normaliser(tekst: str | None) -> str:
     return t.strip()
 
 
+# Kontaktopplysninger i annonsetekster. Domenet må slutte på bokstaver, så
+# «bootstrap@5.2.3» i HTML ikke regnes som en e-postadresse.
+_EPOST = re.compile(r"[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)*\.[A-Za-z]{2,}")
+# Norske numre: 91234567, 91 23 45 67, 912 34 567 (ev. med +47), og utenlandske med +landkode.
+# Tall som er del av en dato, lenke eller et lengre nummer, treffes ikke.
+_TELEFON = re.compile(
+    r"(?<![\w.\-/=#+])(?:(?:\+|00)47\s?)?"
+    r"(?:[2-9]\d{7}|[2-9]\d(?:[ \xa0]\d{2}){3}|[2-9]\d{2}[ \xa0]\d{2}[ \xa0]\d{3})(?![\w\-/]|[.,]\d)"
+    r"|(?<!\w)\+\d{1,3}(?:[ \xa0\-]?\d){7,12}(?!\d)")
+
+
+def masker_kontakt(verdi):
+    """Fjerner e-postadresser og telefonnumre fra tekst (også inne i lister og ordbøker).
+
+    Cachen ligger i et offentlig repo. Kontaktpersonene i annonsene skal ikke bli
+    liggende søkbare der, og filtreringen trenger dem ikke.
+    """
+    if isinstance(verdi, str):
+        return _TELEFON.sub("[telefon fjernet]", _EPOST.sub("[e-post fjernet]", verdi))
+    if isinstance(verdi, list):
+        return [masker_kontakt(v) for v in verdi]
+    if isinstance(verdi, dict):
+        return {k: masker_kontakt(v) for k, v in verdi.items()}
+    return verdi
+
+
 def lag_monster(ord_: str) -> re.Pattern:
     """Lager et regex-mønster for ett ord eller én frase fra filters.yaml.
 

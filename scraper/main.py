@@ -200,8 +200,10 @@ def _vurder_en(a: Annonse, kilde, regler, klient: Klient, cache: lagring.Detaljc
         detaljer = cache.hent(nokkel, kilde.DETALJ_VERSJON)
         if detaljer is None:
             try:
-                detaljer = kilde.hent_detaljer(a.url, klient)
-                cache.lagre(nokkel, kilde.DETALJ_VERSJON, detaljer)
+                # lagre() gir tilbake versjonen uten kontaktopplysninger, så første
+                # kjøring og senere kjøringer (fra cachen) bruker nøyaktig samme tekst.
+                detaljer = cache.lagre(nokkel, kilde.DETALJ_VERSJON,
+                                       kilde.hent_detaljer(a.url, klient))
             except Exception as feil:
                 print(f"  Kunne ikke hente {a.url}: {feil}")
                 a.kildemerknader.append("Annonsesiden kunne ikke leses")
