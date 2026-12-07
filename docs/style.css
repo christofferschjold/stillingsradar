@@ -226,14 +226,22 @@ button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offs
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--aksent);
-  background: var(--aksent-lys);
-  border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 9px;
   padding: 5px 12px;
   cursor: pointer;
 }
-.legg-til-knapp:hover { border-color: var(--aksent); }
+/* Glass på lys bakgrunn: skjær av aksentfargen, hvitt høylys øverst og myk skygge under. */
+.glass-lys {
+  --glass-solid: var(--aksent-lys);
+  --glass-flate: rgb(28 140 146 / 0.15);         /* aksentfargen, litt klarere siden den er gjennomsiktig */
+  --glass-hover: rgb(28 140 146 / 0.12);
+  --glass-lysstyrke: 1;
+  --glass-kant: rgb(255 255 255 / 0.85);
+  --glass-skygge: inset 0 1px 0 #fff, 0 0 0 1px rgb(47 111 115 / 0.14), 0 3px 10px rgb(37 90 93 / 0.18);
+  --glass-tekst: var(--aksent-mork);
+  --glass-tekst-hover: #1b4547;
+  --glass-fokus: rgb(47 111 115 / 0.55);
+}
 
 /* Skjemaet «Legg til stilling» */
 .legg-til {
