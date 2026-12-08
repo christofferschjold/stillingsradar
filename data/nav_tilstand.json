@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/02692433-3f47-44d9-8fa4-c4542d4ba2c3",
+ "neste_url": "/api/v1/feed/d3ac4c77-745e-47dd-a85b-47798e062976",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -66,6 +66,18 @@
    "selskap": "Bane NOR SF",
    "kommune": "OSLO",
    "sist_endret": "2026-12-07T08:39:55.3394+01:00"
+  },
+  "5f851c04-d1e4-4ee3-911d-2c93db073b6c": {
+   "tittel": "Seniorrådgiver - kommunale planer/vikariat",
+   "selskap": "Akershus fylkeskommune",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-08T07:58:09.410643+01:00"
+  },
+  "3269981d-72a2-4154-bf61-0df850d6dc98": {
+   "tittel": "Rådgiver PKKM - Planavdelingen vikariat",
+   "selskap": "Akershus fylkeskommune",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-08T08:03:00.687101+01:00"
   }
  }
 }
