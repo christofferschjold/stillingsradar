@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-08T09:23:14+01:00",
+  "sist_oppdatert": "2026-12-08T23:57:15+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -91,7 +91,7 @@
         "Arbeidsperiode ikke oppgitt",
         "Nevner utdanningskrav eller studieår: «master»"
       ],
-      "relevans": 3
+      "relevans": 6
     },
     {
       "id": "6f50ee509eb9",
@@ -112,6 +112,26 @@
         "Nevner utdanningskrav eller studieår: «master», «master's», «bachelor's degree»"
       ],
       "relevans": 6
+    },
+    {
+      "id": "9a2d3e0c555a",
+      "tittel": "Gi karrieren et forsprang – søk internship i Commercial avdelingen til BDO",
+      "selskap": "BDO AS",
+      "stillingstype": "Internship",
+      "omrade": "Forretningsutvikling",
+      "sted": "Oslo",
+      "oppstart": null,
+      "frist": "2027-01-03",
+      "lopende_frist": false,
+      "kilde": "Næringslivsutvalget NHHS",
+      "url": "https://www.nu.nhhs.no/jobs/2144/details",
+      "forst_sett": "2026-12-08T23:57:15+01:00",
+      "publisert": null,
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Nevner utdanningskrav eller studieår: «master», «bachelorgrad», «karakterutskrift»"
+      ],
+      "relevans": 18
     },
     {
       "id": "99a596629307",
