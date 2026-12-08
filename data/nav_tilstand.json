@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/090877de-496f-4d83-8702-15a6ab130d0c",
+ "neste_url": "/api/v1/feed/02692433-3f47-44d9-8fa4-c4542d4ba2c3",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -56,10 +56,10 @@
    "sist_endret": "2026-12-04T08:17:53.430742+01:00"
   },
   "ad01bc87-e8f2-4831-ade8-f7117d6c71fa": {
-   "tittel": "Forretningsutvikler (midlertidig)",
+   "tittel": "Forretningsutvikler (vikar)",
    "selskap": "TV 2",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-07T07:52:30.071349+01:00"
+   "sist_endret": "2026-12-07T12:44:33.439091+01:00"
   },
   "b45828cd-2937-41e7-8109-90909f43f9b5": {
    "tittel": "Rådgiver intern kontroll over finansiell rapportering",
