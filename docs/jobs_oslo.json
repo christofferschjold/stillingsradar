@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-08T23:57:15+01:00",
+  "sist_oppdatert": "2026-12-09T08:47:27+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -10,6 +10,28 @@
     }
   },
   "annonser": [
+    {
+      "id": "26f2fad4a644",
+      "tittel": "Summer internship 2027",
+      "selskap": "Forsvarsbygg",
+      "stillingstype": "Internship",
+      "omrade": null,
+      "sted": "Oslo",
+      "oppstart": null,
+      "frist": "2026-12-15",
+      "lopende_frist": false,
+      "kilde": "NAV / arbeidsplassen.no",
+      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/498094ba-6064-4359-82cd-4ddc1f06e75f",
+      "forst_sett": "2026-11-27T04:37:00+01:00",
+      "publisert": "2026-11-19",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Bredt sommerinternship – sjekk at prosjektene passer",
+        "Nevner utdanningskrav eller studieår: «karakterutskrift»",
+        "Nevner praktiske krav: «sikkerhetsklarering»"
+      ],
+      "relevans": 14
+    },
     {
       "id": "e215fe577d1a",
       "tittel": "Internships",
@@ -51,28 +73,6 @@
       "relevans": 9
     },
     {
-      "id": "26f2fad4a644",
-      "tittel": "Summer internship 2027",
-      "selskap": "Forsvarsbygg",
-      "stillingstype": "Internship",
-      "omrade": null,
-      "sted": "Oslo",
-      "oppstart": null,
-      "frist": "2026-12-15",
-      "lopende_frist": false,
-      "kilde": "NAV / arbeidsplassen.no",
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/498094ba-6064-4359-82cd-4ddc1f06e75f",
-      "forst_sett": "2026-11-27T04:37:00+01:00",
-      "publisert": "2026-11-19",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Bredt sommerinternship – sjekk at prosjektene passer",
-        "Nevner utdanningskrav eller studieår: «karakterutskrift»",
-        "Nevner praktiske krav: «sikkerhetsklarering»"
-      ],
-      "relevans": 14
-    },
-    {
       "id": "0c1a43c4bbc3",
       "tittel": "Rådgiver PKKM - Planavdelingen vikariat",
       "selskap": "Akershus fylkeskommune",
@@ -94,26 +94,6 @@
       "relevans": 6
     },
     {
-      "id": "6f50ee509eb9",
-      "tittel": "Visiting Associate, Internship, Norway",
-      "selskap": "Boston Consulting Group",
-      "stillingstype": "Internship",
-      "omrade": "Rådgivning og strategi",
-      "sted": "Oslo",
-      "oppstart": null,
-      "frist": "2026-12-31",
-      "lopende_frist": false,
-      "kilde": "Internship Norge",
-      "url": "https://internshipnorge.no/annonse/boston-consulting-group-visiting-associate-internship-norway-frist-31-desember-2026",
-      "forst_sett": "2026-11-27T04:37:00+01:00",
-      "publisert": "2026-12-02",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Nevner utdanningskrav eller studieår: «master», «master's», «bachelor's degree»"
-      ],
-      "relevans": 6
-    },
-    {
       "id": "9a2d3e0c555a",
       "tittel": "Gi karrieren et forsprang – søk internship i Commercial avdelingen til BDO",
       "selskap": "BDO AS",
@@ -123,15 +103,15 @@
       "oppstart": null,
       "frist": "2027-01-03",
       "lopende_frist": false,
-      "kilde": "Næringslivsutvalget NHHS",
-      "url": "https://www.nu.nhhs.no/jobs/2144/details",
+      "kilde": "Internship Norge",
+      "url": "https://internshipnorge.no/annonse/bdo-as-gi-karrieren-et-forsprang-sok-internship-i-commercial-avdelingen-til-bdo-frist-3-januar-2027",
       "forst_sett": "2026-12-08T23:57:15+01:00",
-      "publisert": null,
+      "publisert": "2026-12-09",
       "sjekk_krav": true,
       "sjekk_krav_forklaring": [
         "Nevner utdanningskrav eller studieår: «master», «bachelorgrad», «karakterutskrift»"
       ],
-      "relevans": 18
+      "relevans": 6
     },
     {
       "id": "99a596629307",
@@ -194,6 +174,26 @@
         "Nevner utdanningskrav eller studieår: «master», «karakterutskrift»"
       ],
       "relevans": 16
+    },
+    {
+      "id": "6f50ee509eb9",
+      "tittel": "Visiting Associate, Internship, Norway",
+      "selskap": "Boston Consulting Group",
+      "stillingstype": "Internship",
+      "omrade": "Rådgivning og strategi",
+      "sted": "Oslo",
+      "oppstart": null,
+      "frist": "2027-12-31",
+      "lopende_frist": false,
+      "kilde": "Internship Norge",
+      "url": "https://internshipnorge.no/annonse/boston-consulting-group-visiting-associate-internship-norway-frist-31-desember-2027",
+      "forst_sett": "2026-11-27T04:37:00+01:00",
+      "publisert": "2026-12-09",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Nevner utdanningskrav eller studieår: «master», «master's», «bachelor's degree»"
+      ],
+      "relevans": 6
     }
   ]
 }

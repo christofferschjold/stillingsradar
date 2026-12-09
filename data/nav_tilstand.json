@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/037713e0-f078-482e-b73e-8e67e5ed5807",
+ "neste_url": "/api/v1/feed/0e578118-ba2f-4314-9007-6d72df8ae8da",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -83,7 +83,13 @@
    "tittel": " Jurist søkes til vikariat (førstekonsulent/rådgiver) ",
    "selskap": "Klima- og miljødepartementet",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-08T16:18:09.34346+01:00"
+   "sist_endret": "2026-12-09T08:38:31.699189+01:00"
+  },
+  "adac148d-8e59-4052-bc07-5cf4bbe63dbb": {
+   "tittel": "Er du barnehagelærer og ønsker en jobb der du får lede, påvirke og utvikle pedagogisk praksis?",
+   "selskap": "Espira Gartnerløkka",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-09T08:43:45.900835+01:00"
   }
  }
 }
