@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-09T08:47:27+01:00",
+  "sist_oppdatert": "2026-12-10T03:10:58+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -194,6 +194,26 @@
         "Nevner utdanningskrav eller studieår: «master», «master's», «bachelor's degree»"
       ],
       "relevans": 6
+    },
+    {
+      "id": "03c52bd9ed83",
+      "tittel": "Midlertidig prosjektmedarbeider – HR, GDPR og Compliance",
+      "selskap": "Trio Bemanning AS",
+      "stillingstype": "Engasjement",
+      "omrade": "Bank og risiko",
+      "sted": "Oslo",
+      "oppstart": null,
+      "frist": null,
+      "lopende_frist": false,
+      "kilde": "NAV / arbeidsplassen.no",
+      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/534e6e1e-b3cc-49ae-a227-20452fdc95ac",
+      "forst_sett": "2026-12-10T03:10:58+01:00",
+      "publisert": "2026-12-09",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Arbeidsperiode ikke oppgitt"
+      ],
+      "relevans": 7
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/0e578118-ba2f-4314-9007-6d72df8ae8da",
+ "neste_url": "/api/v1/feed/154b6648-a19f-48dc-b2ba-6b429437fef0",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -90,6 +90,12 @@
    "selskap": "Espira Gartnerløkka",
    "kommune": "OSLO",
    "sist_endret": "2026-12-09T08:43:45.900835+01:00"
+  },
+  "534e6e1e-b3cc-49ae-a227-20452fdc95ac": {
+   "tittel": "Midlertidig prosjektmedarbeider – HR, GDPR og Compliance",
+   "selskap": "Trio Bemanning AS",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-09T15:45:41.554704+01:00"
   }
  }
 }
