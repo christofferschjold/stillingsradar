@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/f59363a1-f6cd-4462-b77d-7b42545ff26f",
+ "neste_url": "/api/v1/feed/fb545b91-999f-496c-89d8-d0eaeb91cbd1",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -96,6 +96,12 @@
    "selskap": "Trio Bemanning AS",
    "kommune": "OSLO",
    "sist_endret": "2026-12-10T11:06:19.127941+01:00"
+  },
+  "c9dc888a-fd94-414c-8e20-2fec05b73a0e": {
+   "tittel": "Rådgiver økonomi og analyse av helsetjenester (vikariat)",
+   "selskap": "Økonomi, Oslo kommune, Bydel Vestre Aker",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-11T14:22:21.105007+01:00"
   }
  }
 }
