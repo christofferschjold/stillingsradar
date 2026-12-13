@@ -213,6 +213,34 @@ def test_nye_er_bare_fra_denne_kjoringen(tmp_path):
     assert nye_etter([kilde], NAA + timedelta(hours=11, minutes=35)) == []
 
 
+def test_nye_24t_har_begge_kjoringene_nyeste_forst(tmp_path):
+    from datetime import timedelta
+
+    def nye_24t():
+        return json.loads((tmp_path / "nye_oslo_24t.json").read_text(encoding="utf-8"))
+
+    kilde, _ = falsk_kilde()
+    kjor([kilde], NAA, **stier(tmp_path))
+    ny = Annonse("Sommerjobb i bank", "Falsk", "https://ny", sted="Oslo", lopende_frist=True)
+    kilde.hent = lambda k: lag_liste() + [ny]
+    neste = NAA + timedelta(hours=11, minutes=30)
+    kjor([kilde], neste, **stier(tmp_path))
+
+    data = nye_24t()
+    assert data["generert"] == neste.isoformat(timespec="seconds")
+    assert [a["url"] for a in data["annonser"]] == ["https://ny", "https://e", "https://a"]
+    assert [a["forst_sett"] for a in data["annonser"]] == [
+        "2026-11-28T00:30:00+01:00", "2026-11-27T13:00:00+01:00", "2026-11-27T13:00:00+01:00"]
+    # Samme felt som nye_oslo.json, og den fila har fortsatt bare annonsene fra siste kjøring.
+    nye = json.loads((tmp_path / "nye_oslo.json").read_text(encoding="utf-8"))
+    assert set(data["annonser"][0]) == set(nye["annonser"][0]) and set(data) == set(nye)
+    assert [a["url"] for a in nye["annonser"]] == ["https://ny"]
+
+    # Mer enn 24 timer etter første kjøring er bare den nye annonsen igjen.
+    kjor([kilde], NAA + timedelta(hours=24, minutes=5), **stier(tmp_path))
+    assert [a["url"] for a in nye_24t()["annonser"]] == ["https://ny"]
+
+
 def test_nye_tommes_naar_alle_kildene_feiler(tmp_path):
     from datetime import timedelta
     kilde, _ = falsk_kilde()

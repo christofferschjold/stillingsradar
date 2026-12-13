@@ -16,6 +16,8 @@ CACHE_STI = ROT / "data" / "detaljcache.json"
 # Oppføringer i cachen som ikke er brukt på så lenge, slettes.
 CACHE_LEVETID = timedelta(days=14)
 # Feltene fra annonsen som tas med i nye_<by>.json (i tillegg til kort_beskrivelse).
+# nye_<by>_24t.json: annonser sett første gang så mange timer tilbake (begge kjøringene i døgnet).
+NYE_24T_TIMER = 24
 NYE_FELT = ("tittel", "selskap", "stillingstype", "omrade", "sted", "frist", "lopende_frist", "url", "forst_sett")
 
 
@@ -96,11 +98,28 @@ def skriv_nye(annonser: list[Annonse], tidspunkt: datetime, sti: Path) -> list[A
     nye = [a for a in annonser if a.forst_sett == generert]
     _skriv_json(sti, {
         "generert": generert,
-        # ** pakker ut ordboka med feltene, så kort_beskrivelse kommer til slutt i samme ordbok.
-        "annonser": [{**{felt: getattr(a, felt) for felt in NYE_FELT},
-                      "kort_beskrivelse": kort_beskrivelse(a)} for a in nye],
+        "annonser": [_nye_rad(a) for a in nye],
     })
     return nye
+
+
+def skriv_nye_24t(annonser: list[Annonse], tidspunkt: datetime, sti: Path,
+                  timer: int = NYE_24T_TIMER) -> list[Annonse]:
+    """Annonser sett første gang de siste `timer` timene, nyeste først. Samme format som nye_<by>.json."""
+    grense = tidspunkt - timedelta(hours=timer)
+    nye = [a for a in annonser if a.forst_sett and datetime.fromisoformat(a.forst_sett) >= grense]
+    # sorted er stabil: annonser fra samme kjøring beholder rekkefølgen fra jobs-fila (frist).
+    nye = sorted(nye, key=lambda a: datetime.fromisoformat(a.forst_sett), reverse=True)
+    _skriv_json(sti, {
+        "generert": tidspunkt.isoformat(timespec="seconds"),
+        "annonser": [_nye_rad(a) for a in nye],
+    })
+    return nye
+
+
+def _nye_rad(a: Annonse) -> dict:
+    # ** pakker ut ordboka med feltene, så kort_beskrivelse kommer til slutt i samme ordbok.
+    return {**{felt: getattr(a, felt) for felt in NYE_FELT}, "kort_beskrivelse": kort_beskrivelse(a)}
 
 
 def skriv_forkastet(rader: list[dict], tidspunkt: datetime, bynavn: str, sti: Path) -> None:

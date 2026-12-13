@@ -50,6 +50,7 @@ def kjor(kilder=None, naa: datetime | None = None,
     # Oppgir kalleren egne stier (testene), legges de nye filene ved siden av dem,
     # så en test aldri skriver over de ekte filene i docs/ og data/.
     nye_sti = jobs_sti.parent / b.nye_sti.name if jobs_sti else b.nye_sti
+    nye_24t_sti = jobs_sti.parent / b.nye_24t_sti.name if jobs_sti else b.nye_24t_sti
     forkastet_sti = logg_sti.parent / b.forkastet_sti.name if logg_sti else b.forkastet_sti
     jobs_sti = jobs_sti or b.jobs_sti
     logg_sti = logg_sti or b.filterlogg_sti
@@ -62,6 +63,7 @@ def kjor(kilder=None, naa: datetime | None = None,
         print(f"Ingen kilder for {b.navn} ennå. Skriver tom {jobs_sti.name}.")
         lagring.skriv_jobs([], naa, jobs_sti, {})
         lagring.skriv_nye([], naa, nye_sti)
+        lagring.skriv_nye_24t([], naa, nye_24t_sti)
         return []
 
     regler = last_regler(by=by)
@@ -145,6 +147,7 @@ def kjor(kilder=None, naa: datetime | None = None,
     lagring.skriv_jobs(med, naa, jobs_sti, kildestatus)
     lagring.skriv_filterlogg(logg, naa, logg_sti)
     nye = lagring.skriv_nye(med, naa, nye_sti)
+    lagring.skriv_nye_24t(med, naa, nye_24t_sti)
     lagring.skriv_forkastet(_forkastet_rader(forkastede, regler, naa), naa, b.navn, forkastet_sti)
     print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye i denne kjøringen)")
     if feilet:

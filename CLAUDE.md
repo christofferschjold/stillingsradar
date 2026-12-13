@@ -36,5 +36,6 @@ sjekk_krav (true/false), sjekk_krav_forklaring (liste med lesbare grunner), rele
 
 docs/jobs_<by>.json: { sist_oppdatert, meta: { alle_kilder_ok, kilder }, annonser: [...] }
 docs/nye_<by>.json: bare annonsene som er nye i siste kjøring (forst_sett lik generert), med forst_sett og kort_beskrivelse (til varselet etter hver oppdatering).
+docs/nye_<by>_24t.json: samme format, men alle annonser sett første gang siste 24 timer (begge kjøringene), nyeste først.
 kort_beskrivelse lages i scraper/beskrivelse.py: maks 300 tegn, og aldri navn, e-post eller telefonnummer.
 Stillinger jeg legger til selv ligger i Supabase-tabellen manuelle_jobber, ikke i jobs-fila.

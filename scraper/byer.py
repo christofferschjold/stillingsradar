@@ -42,6 +42,10 @@ class By:
     def nye_sti(self) -> Path:           # annonser som er nye i siste kjøring (til varsler)
         return ROT / "docs" / f"nye_{self.nokkel}.json"
 
+    @property
+    def nye_24t_sti(self) -> Path:       # annonser sett første gang siste 24 timer, nyeste først
+        return ROT / "docs" / f"nye_{self.nokkel}_24t.json"
+
 
 BYER: dict[str, By] = {
     "oslo": By("oslo", "Oslo", [nnucbs, internshipnorge, nhhs, nav]),
