@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/161c58b5-7e6d-4e01-9843-cfd355aac38e",
+ "neste_url": "/api/v1/feed/b230e474-eac0-4f51-9e30-b7414aea23f1",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -11,7 +11,7 @@
    "tittel": "Vi søker 100 sommerstudenter fra nord til sør!",
    "selskap": "Statens vegvesen",
    "kommune": "OSLO",
-   "sist_endret": "2026-10-30T10:20:18.864615+01:00"
+   "sist_endret": "2026-12-14T10:01:22.850981+01:00"
   },
   "7e07abe5-e3c9-4055-8340-fea363e8a6f2": {
    "tittel": "Summer Internship 2027 - bruk kunnskapen din til å løse utfordringer som betyr noe!",
@@ -91,17 +91,11 @@
    "kommune": "OSLO",
    "sist_endret": "2026-12-09T08:43:45.900835+01:00"
   },
-  "534e6e1e-b3cc-49ae-a227-20452fdc95ac": {
-   "tittel": "Midlertidig prosjektmedarbeider – HR, GDPR og Compliance",
-   "selskap": "Trio Bemanning AS",
-   "kommune": "OSLO",
-   "sist_endret": "2026-12-10T11:06:19.127941+01:00"
-  },
   "c9dc888a-fd94-414c-8e20-2fec05b73a0e": {
    "tittel": "Rådgiver økonomi og analyse av helsetjenester (vikariat)",
    "selskap": "Økonomi, Oslo kommune, Bydel Vestre Aker",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-11T14:22:21.105007+01:00"
+   "sist_endret": "2026-12-14T08:02:04.33119+01:00"
   }
  }
 }

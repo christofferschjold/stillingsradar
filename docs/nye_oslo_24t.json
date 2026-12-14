@@ -1,4 +1,17 @@
 {
-  "generert": "2026-12-14T04:04:58+01:00",
-  "annonser": []
+  "generert": "2026-12-14T11:54:11+01:00",
+  "annonser": [
+    {
+      "tittel": "Summer analyst",
+      "selskap": "Elkem",
+      "stillingstype": "Internship",
+      "omrade": "Analyse",
+      "sted": "Oslo",
+      "frist": "2027-01-11",
+      "lopende_frist": false,
+      "url": "https://www.nu.nhhs.no/jobs/2152/details",
+      "forst_sett": "2026-12-14T11:54:11+01:00",
+      "kort_beskrivelse": "Du får mulighet til å delta i prosjekter på ulike nivåer i selskapet, hvor reelle problemer skal løses. Du vil få ansvar for finansielle analyser og prosjekter, med mulighet til å presentere dine anbefalinger for relevante beslutningstakere i konsernet."
+    }
+  ]
 }
