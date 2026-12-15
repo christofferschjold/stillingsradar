@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/b230e474-eac0-4f51-9e30-b7414aea23f1",
+ "neste_url": "/api/v1/feed/e8a0865a-6565-4a01-8eda-744e3cabda62",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -24,12 +24,6 @@
    "selskap": "Forsvarsbygg",
    "kommune": "OSLO",
    "sist_endret": "2026-11-19T13:46:34.295977+01:00"
-  },
-  "22f02ef5-713c-4dc5-a3d5-f6a3ca8229fa": {
-   "tittel": "Product Designer Intern, Summer 2027",
-   "selskap": "Ardoq",
-   "kommune": "OSLO",
-   "sist_endret": "2026-11-30T08:18:57.130298+01:00"
   },
   "68b4878f-645b-441a-a452-aafdf07b88d0": {
    "tittel": "Leder konsolidering og intern kontroll",
