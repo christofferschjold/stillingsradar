@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-15T10:21:22+01:00",
+  "sist_oppdatert": "2026-12-15T17:54:10+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -200,19 +200,19 @@
       "id": "53052a3386af",
       "tittel": "Summer analyst",
       "selskap": "Elkem",
-      "stillingstype": "Internship",
+      "stillingstype": "Sommerjobb",
       "omrade": "Analyse",
       "sted": "Oslo",
       "oppstart": null,
       "frist": "2027-01-11",
       "lopende_frist": false,
-      "kilde": "Næringslivsutvalget NHHS",
-      "url": "https://www.nu.nhhs.no/jobs/2152/details",
+      "kilde": "Internship Norge",
+      "url": "https://internshipnorge.no/annonse/elkem-summer-analyst-frist-11-januar-2027",
       "forst_sett": "2026-12-14T11:54:11+01:00",
-      "publisert": null,
+      "publisert": "2026-12-15",
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
-      "relevans": 6
+      "relevans": 3
     },
     {
       "id": "6f50ee509eb9",
