@@ -31,8 +31,12 @@ window.supabase = { createClient() {
   if (location.hash.includes("access_token")) location.hash = "";
   const meld = (h) => lyttere.forEach((f) => f(h, okt));
   const svar = (data) => { const p = Promise.resolve({ data, error: null });
-    for (const n of ["select", "order", "eq", "upsert", "delete", "insert"]) p[n] = () => svar(data); return p; };
+    for (const n of ["select", "order", "eq", "upsert", "delete", "insert"]) p[n] = (rad) => {
+      if (n === "insert") kall.push(["insert", rad]);
+      return svar(data); };
+    return p; };
   return {
+    functions: { invoke: async (navn, valg) => { kall.push(["invoke", navn, valg.body]); return window.falsktSvar; } },
     from: (tabell) => { kall.push(["from", tabell]); return svar([]); },
     auth: {
       getSession: async () => ({ data: { session: okt } }),
@@ -273,9 +277,54 @@ def test_alle_knapper_og_felt_har_glass_stilen():
     """Designregelen i CLAUDE.md: nye knapper og felt skal bruke den felles glass-stilen."""
     from bs4 import BeautifulSoup
     side = BeautifulSoup((DOCS / "index.html").read_text(encoding="utf-8"), "lxml")
-    for e in side.select("button, select, summary, input"):
+    for e in side.select("button, select, summary, input, textarea"):
         if e.has_attr("hidden") or e.get("type") == "radio":
             continue
         klasser = set(e.get("class", []))
         inne_i_glass = "segment-knapp" in klasser or e.find_parent(class_="glass")
         assert "glass" in klasser or inne_i_glass, e
+
+
+LOGG_INN = 'await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });'
+VERDIER = """const verdier = () => Object.fromEntries(["tittel","selskap","url","frist","fristtype","sted","oppstart",
+  "stillingstype","kategori","omrade","kort_beskrivelse"].map((n) => [n, $("legg-til-skjema").elements[n].value]));"""
+
+
+def test_legg_til_henter_fyller_ut_og_lagrer(kjor_i_chrome):
+    ut, kall = kjor_i_chrome(LOGG_INN + VERDIER + """
+        $("legg-til-knapp").click(); ut.push(bilde().skjema);
+        await fyll("hent-skjema", { url: "ikke en lenke" }); ut.push(bilde().feil);
+        window.falsktSvar = { data: { hentet: true, felt: { tittel: "Controller-vikar", selskap: "Testfirma AS", sted: "Oslo",
+          frist: "2027-01-10", lopende_frist: false, oppstart: null, stillingstype: "Vikariat", omrade: "Økonomi og regnskap",
+          kategori: "deltid", kort_beskrivelse: "Følge opp budsjett." } }, error: null };
+        await fyll("hent-skjema", { url: "https://example.com/jobb" });
+        ut.push(bilde().skjema, verdier(), $("legg-til-info").textContent);
+        $("legg-til-skjema").elements.oppstart.value = "Januar 2027";
+        $("legg-til-skjema").requestSubmit(); await vent(); ut.push(bilde().skjema);
+    """)
+    steg1, feil, steg2, felt, info, etter = ut
+    assert steg1 == ["hent-skjema"] and "https://" in feil
+    assert steg2 == ["legg-til-skjema"]
+    assert felt["tittel"] == "Controller-vikar" and felt["frist"] == "2027-01-10" and felt["kategori"] == "deltid"
+    assert felt["oppstart"] == "" and info == "Fant ikke oppstart. Se over feltene før du lagrer."
+    assert etter == []                                                   # vinduet er lukket
+    assert [k for k in kall if k[0] == "invoke"] == [["invoke", "hent-annonse", {"url": "https://example.com/jobb"}]]
+    rad = next(k[1] for k in kall if k[0] == "insert")
+    assert rad["oppstart"] == "Januar 2027" and rad["omrade"] == "Økonomi og regnskap" and rad["by"] == "oslo"
+
+
+def test_legg_til_naar_siden_ikke_kan_hentes(kjor_i_chrome):
+    """LinkedIn, FINN, nettfeil: skjemaet vises tomt med lenken og en beskjed."""
+    ut, _ = kjor_i_chrome(LOGG_INN + VERDIER + """
+        for (const svar of [{ data: { hentet: false, beskjed: "Annonser fra LinkedIn hentes ikke automatisk. Fyll ut feltene selv." }, error: null },
+                            { data: null, error: new Error("nede") }]) {
+          window.falsktSvar = svar; $("legg-til-knapp").click();
+          await fyll("hent-skjema", { url: "https://www.linkedin.com/jobs/view/1" });
+          ut.push($("legg-til-info").textContent, verdier());
+          $("legg-til").close();
+        }
+    """)
+    assert "LinkedIn" in ut[0] and "Kunne ikke hente" in ut[2]
+    for felt in (ut[1], ut[3]):
+        assert felt.pop("url") == "https://www.linkedin.com/jobs/view/1"
+        assert felt.pop("fristtype") == "dato" and not any(felt.values())

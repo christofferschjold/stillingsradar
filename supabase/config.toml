@@ -1,0 +1,7 @@
+# Oppsett for Supabase CLI (brukes når Edge Function-en legges ut).
+project_id = "spmfbqwvuztsmnzkcupd"
+
+[functions.hent-annonse]
+# Funksjonen sjekker innloggingen selv (erInnlogget i index.ts) ved å spørre Supabase Auth.
+# Den innebygde sjekken slipper også gjennom nøkler uten innlogging, så den er ikke nok.
+verify_jwt = false

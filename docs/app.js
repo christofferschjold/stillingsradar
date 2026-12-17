@@ -502,7 +502,8 @@ async function ryddKryss() {
 function manuellTilAnnonse(r) {
   return {
     id: `m-${r.id}`, rad_id: r.id, manuell: true, by: r.by || "oslo",
-    tittel: r.tittel, selskap: r.selskap, stillingstype: r.stillingstype, omrade: null,
+    tittel: r.tittel, selskap: r.selskap, stillingstype: r.stillingstype, omrade: r.omrade ?? null,
+    kategori: r.kategori ?? null, kort_beskrivelse: r.kort_beskrivelse ?? null,
     sted: r.sted, oppstart: r.oppstart, frist: r.lopende_frist ? null : r.frist,
     lopende_frist: !!r.lopende_frist, kilde: "Lagt til selv", url: r.url,
     forst_sett: r.opprettet, publisert: null, sjekk_krav: false, sjekk_krav_forklaring: [], relevans: 0,
@@ -525,7 +526,14 @@ const ManuelleJobber = {
   },
 
   async leggTil(felt) {
-    const { error } = await sb.from("manuelle_jobber").insert({ ...felt, user_id: bruker.id });
+    const rad = { ...felt, user_id: bruker.id };
+    let { error } = await sb.from("manuelle_jobber").insert(rad);
+    if (error?.code === "PGRST204") {
+      // De nye kolonnene finnes ikke ennå. Lagre resten heller enn å miste alt.
+      console.warn("Kjør supabase/manuelle_jobber_nye_felt.sql for å lagre område, kategori og beskrivelse.");
+      const { omrade, kategori, kort_beskrivelse, ...gamle } = rad;
+      ({ error } = await sb.from("manuelle_jobber").insert(gamle));
+    }
     if (error) throw error;
   },
 };
@@ -544,42 +552,105 @@ async function lastManuelle() {
   }
 }
 
+/** Ber Edge Function-en «hent-annonse» lese annonsen. Returnerer { felt, beskjed }; felt er null når det ikke gikk. */
+async function hentAnnonse(url) {
+  const { data, error } = await sb.functions.invoke("hent-annonse", { body: { url } });
+  if (error) {
+    console.error("hent-annonse:", error);
+    return { felt: null, beskjed: "Kunne ikke hente annonsen akkurat nå. Fyll ut feltene selv." };
+  }
+  if (!data?.hentet) return { felt: null, beskjed: data?.beskjed || "Siden kunne ikke hentes. Fyll ut feltene selv." };
+  return { felt: data.felt, beskjed: "" };
+}
+
+const MANGLER = { tittel: "tittel", selskap: "selskap", sted: "sted", oppstart: "oppstart", stillingstype: "stillingstype",
+  omrade: "område", kort_beskrivelse: "kort beskrivelse" };
+
+/** Skjemaet «Legg til stilling» i to steg: lenke -> ferdig utfylte felt som du kan rette før du lagrer. */
 function koblLeggTil() {
   const dialog = document.getElementById("legg-til");
-  const skjema = document.getElementById("legg-til-skjema");
-  const feilfelt = document.getElementById("legg-til-feil");
-  const lagre = document.getElementById("legg-til-lagre");
-  const visFeil = (tekst) => { feilfelt.textContent = tekst; feilfelt.hidden = !tekst; };
+  const hentSkjema = document.getElementById("hent-skjema"), skjema = document.getElementById("legg-til-skjema");
+  const hentKnapp = document.getElementById("hent-knapp"), lagre = document.getElementById("legg-til-lagre");
+  const info = document.getElementById("legg-til-info");
+  const vis = (id, tekst) => { const p = document.getElementById(id); p.textContent = tekst; p.hidden = !tekst; };
+  const visFeil = (tekst) => vis("legg-til-feil", tekst);
+  const visSteg = (steg2) => { hentSkjema.hidden = steg2; skjema.hidden = !steg2; };
+  let runde = 0;          // øker når skjemaet åpnes eller lukkes, så et sent svar ikke fyller ut feil skjema
+
+  const gyldigLenke = (url) => /^https?:\/\/\S+$/i.test(url);
 
   document.getElementById("legg-til-knapp").addEventListener("click", () => {
-    skjema.reset();
-    skjema.elements.sted.value = BYER[tilstand.by].navn;   // standard: byen som vises
-    visFeil("");
+    runde++;
+    hentSkjema.reset();
+    vis("hent-feil", "");
+    hentKnapp.disabled = false;
+    hentKnapp.textContent = "Hent";
+    visSteg(false);
     dialog.showModal();
-    skjema.elements.tittel.focus();
+    hentSkjema.elements.url.focus();
   });
-  document.getElementById("legg-til-avbryt").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => { runde++; });
+  for (const knapp of dialog.querySelectorAll("[data-lukk]")) knapp.addEventListener("click", () => dialog.close());
+
+  hentSkjema.addEventListener("submit", async (hendelse) => {
+    hendelse.preventDefault();
+    const url = hentSkjema.elements.url.value.trim();
+    if (!gyldigLenke(url)) return vis("hent-feil", "Lenken må begynne med https:// eller http://.");
+    vis("hent-feil", "");
+    const minRunde = runde;
+    hentKnapp.disabled = true;
+    hentKnapp.textContent = "Henter …";
+    let svar;
+    try {
+      svar = await hentAnnonse(url);
+    } catch (feil) {
+      console.error(feil);
+      svar = { felt: null, beskjed: "Kunne ikke hente annonsen akkurat nå. Fyll ut feltene selv." };
+    }
+    if (minRunde !== runde) return;                     // lukket mens vi ventet
+    fyllSkjema(url, svar);
+    visSteg(true);
+    (skjema.elements.tittel.value ? lagre : skjema.elements.tittel).focus();
+  });
+
+  function fyllSkjema(url, { felt, beskjed }) {
+    const f = skjema.elements;
+    skjema.reset();
+    visFeil("");
+    f.url.value = url;
+    for (const navn of [...Object.keys(MANGLER), "kategori"]) f[navn].value = felt?.[navn] ?? "";
+    f.frist.value = felt?.frist ?? "";
+    f.fristtype.value = felt?.lopende_frist ? "lopende" : "dato";
+    const mangler = Object.entries(MANGLER).filter(([navn]) => !f[navn].value).map(([, tekst]) => tekst);
+    if (!felt?.lopende_frist && !f.frist.value) mangler.unshift("søknadsfrist");
+    info.textContent = beskjed || (mangler.length
+      ? `Fant ikke ${mangler.length > 1 ? mangler.slice(0, -1).join(", ") + " og " : ""}${mangler.at(-1)}. Se over feltene før du lagrer.`
+      : "Se over feltene før du lagrer.");
+  }
 
   skjema.addEventListener("submit", async (hendelse) => {
     hendelse.preventDefault();
     const f = skjema.elements;
+    const tekst = (navn) => f[navn].value.trim() || null;
     const lopende = f.fristtype.value === "lopende";
-    const url = f.url.value.trim();
-    if (!f.tittel.value.trim()) return visFeil("Skriv inn en tittel.");
-    if (!/^https?:\/\/\S+$/i.test(url)) return visFeil("Lenken må begynne med https:// eller http://.");
+    if (!tekst("tittel")) return visFeil("Skriv inn en tittel.");
+    if (!gyldigLenke(f.url.value.trim())) return visFeil("Lenken må begynne med https:// eller http://.");
     if (!lopende && !f.frist.value) return visFeil("Velg en fristdato, eller kryss av for «Løpende».");
     lagre.disabled = true;
     try {
       await ManuelleJobber.leggTil({
         by: tilstand.by,
-        tittel: f.tittel.value.trim(),
-        selskap: f.selskap.value.trim() || null,
-        url,
-        stillingstype: f.stillingstype.value.trim() || null,
+        tittel: tekst("tittel"),
+        selskap: tekst("selskap"),
+        url: tekst("url"),
+        stillingstype: tekst("stillingstype"),
         frist: lopende ? null : f.frist.value,      // «2026-12-21» fra datofeltet
         lopende_frist: lopende,
-        sted: f.sted.value.trim() || null,
-        oppstart: f.oppstart.value.trim() || null,
+        sted: tekst("sted"),
+        oppstart: tekst("oppstart"),
+        omrade: tekst("omrade"),
+        kategori: tekst("kategori"),
+        kort_beskrivelse: tekst("kort_beskrivelse"),
       });
       dialog.close();
       await lastManuelle();

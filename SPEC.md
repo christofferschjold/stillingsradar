@@ -64,7 +64,9 @@ Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved try
 
 - FINN Jobb. Vilkårene forbyr automatisk innhenting uten skriftlig tillatelse, så FINN skal ikke scrapes. Dekkes i stedet av lagrede søk med e-postvarsel på FINN, og av knappen «+ Legg til stilling» på nettsiden (se under).
 
-**Legg til stilling selv:** Over lista vises knappen «+ Legg til stilling». Skjemaet har tittel, selskap, lenke, stillingstype, frist (dato eller «løpende»), sted (standard byen som vises) og oppstart (valgfri). Stillingene lagres i Supabase-tabellen `manuelle_jobber` (supabase/manuelle_jobber.sql, bare egne rader). De blandes inn i lista og sorteres som de andre, får merket «Lagt til selv», ✓ og ✗ virker på dem, og de forsvinner når fristen har gått ut.
+**Legg til stilling selv:** Over lista vises knappen «+ Legg til stilling». Første steg er bare lenken og knappen «Hent». Da leser Supabase Edge Function-en `hent-annonse` annonsen, og skjemaet vises ferdig utfylt: tittel, selskap, lenke, frist (dato eller «løpende»), sted, oppstart, stillingstype, kategori, område og kort beskrivelse. Felt som ikke ble funnet, står tomme, og en beskjed sier hvilke. Stillingene lagres i Supabase-tabellen `manuelle_jobber` (supabase/manuelle_jobber.sql, bare egne rader). De blandes inn i lista og sorteres som de andre, får merket «Lagt til selv», ✓ og ✗ virker på dem, og de forsvinner når fristen har gått ut.
+
+**hent-annonse** (supabase/functions/hent-annonse): bare for innlogget bruker. Henter siden én gang med tydelig User-Agent. Leser først JSON-LD (JobPosting), så og:title og faste felt, så teksten. Reglene for område, kategori og beskrivelse kopieres fra config/ og scraper/ med `python -m scraper.lag_regler_js`. LinkedIn og FINN hentes aldri: der returneres bare en beskjed om å fylle ut selv. Ingen AI-API og ingen hemmelige nøkler.
 - Bindeleddet. Siden kan ikke leses automatisk (krever JavaScript, og /jobs/ gir feilmelding), og den er rettet mot Indøk-studenter ved NTNU.
 
 ## Oppdatering

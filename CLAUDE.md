@@ -21,6 +21,7 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 - Vær høflig mot kildene: tydelig User-Agent, pause mellom forespørsler, maks to kjøringer i døgnet.
 - Supabase: bare den offentlige nøkkelen (anon/publishable) i docs/. Aldri service_role- eller secret-nøkkelen.
 - Repoet er offentlig: aldri commit personopplysninger. Cachen maskerer e-poster og telefonnumre (masker_kontakt i scraper/tekst.py). Nye testfiler i tests/fixtures/ må renses for kontaktpersoner før commit.
+- Edge Function-en supabase/functions/hent-annonse («Hent» i «+ Legg til stilling») får reglene fra regler.js. Etter endringer i config/ eller mønstrene i scraper/: kjør `python -m scraper.lag_regler_js` og legg ut funksjonen på nytt (se supabase/README.md).
 - Workflowen committer data til main to ganger i døgnet: kjør `git pull --rebase` før du begynner og før du pusher.
 - Push som endrer docs/ publiserer siden med en gang. Øk `?v=` i docs/index.html når CSS eller JS endres.
 - Design: Alle knapper og kontroller bruker den felles liquid glass-stilen. Nye funksjoner skal følge den. (Klassene `glass` og `glass-lys` i docs/style.css; forklaringen står over `.glass`.)

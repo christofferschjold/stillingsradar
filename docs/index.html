@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
   <!-- Vises når du ikke er innlogget. app.js viser ett av skjemaene om gangen. -->
@@ -124,35 +124,61 @@
     </details>
   </main>
 
-  <!-- Skjema for å legge til en stilling selv (f.eks. fra FINN). -->
+  <!-- Legg til en stilling selv. Steg 1: lim inn lenken. Steg 2: se over feltene og lagre. -->
   <dialog id="legg-til" class="legg-til" aria-labelledby="legg-til-tittel">
-    <form id="legg-til-skjema" method="dialog" novalidate>
-      <h2 id="legg-til-tittel">Legg til stilling</h2>
+    <h2 id="legg-til-tittel">Legg til stilling</h2>
+    <form id="hent-skjema" method="dialog" novalidate>
+      <label>Lenke til annonsen
+        <input class="felt glass glass-lys" name="url" type="url" required placeholder="https://…" autocomplete="off"></label>
+      <p id="hent-feil" class="skjema-feil" role="alert" hidden></p>
+      <div class="skjema-knapper">
+        <button type="button" class="knapp glass glass-lys" data-lukk>Avbryt</button>
+        <button type="submit" id="hent-knapp" class="knapp glass glass-lys glass-hoved">Hent</button>
+      </div>
+    </form>
+    <form id="legg-til-skjema" method="dialog" novalidate hidden>
+      <p id="legg-til-info" class="skjema-info" role="status"></p>
       <label>Tittel <span class="pakrevd" aria-hidden="true">*</span>
         <input class="felt glass glass-lys" name="tittel" required maxlength="300" autocomplete="off"></label>
       <label>Selskap
         <input class="felt glass glass-lys" name="selskap" maxlength="200" autocomplete="off"></label>
       <label>Lenke til annonsen <span class="pakrevd" aria-hidden="true">*</span>
         <input class="felt glass glass-lys" name="url" type="url" required placeholder="https://…" autocomplete="off"></label>
-      <label>Stillingstype
-        <input class="felt glass glass-lys" name="stillingstype" list="typeforslag" maxlength="80" autocomplete="off"></label>
-      <datalist id="typeforslag">
-        <option value="Internship"><option value="Sommerjobb"><option value="Vikariat">
-        <option value="Deltid"><option value="Engasjement"><option value="Trainee">
-      </datalist>
       <fieldset class="frist-valg">
         <legend>Søknadsfrist <span class="pakrevd" aria-hidden="true">*</span></legend>
         <label class="inline"><input type="radio" name="fristtype" value="dato" checked> Dato</label>
         <input class="felt glass glass-lys" name="frist" type="date" aria-label="Fristdato">
         <label class="inline"><input type="radio" name="fristtype" value="lopende"> Løpende</label>
       </fieldset>
-      <label>Sted
-        <input class="felt glass glass-lys" name="sted" value="Oslo" maxlength="100" autocomplete="off"></label>
-      <label>Oppstart (valgfri)
-        <input class="felt glass glass-lys" name="oppstart" maxlength="100" placeholder="F.eks. juni 2027" autocomplete="off"></label>
+      <div class="skjema-par">
+        <label>Sted
+          <input class="felt glass glass-lys" name="sted" maxlength="100" autocomplete="off"></label>
+        <label>Oppstart
+          <input class="felt glass glass-lys" name="oppstart" maxlength="100" placeholder="F.eks. juni 2027" autocomplete="off"></label>
+        <label>Stillingstype
+          <input class="felt glass glass-lys" name="stillingstype" list="typeforslag" maxlength="80" autocomplete="off"></label>
+        <label>Kategori
+          <select class="nedtrekk glass glass-lys" name="kategori">
+            <option value="">Velg …</option>
+            <option value="deltid">Deltidsstilling</option>
+            <option value="internship">Internship</option>
+          </select></label>
+      </div>
+      <datalist id="typeforslag">
+        <option value="Internship"><option value="Sommerjobb"><option value="Vikariat">
+        <option value="Deltid"><option value="Studiejobb"><option value="Engasjement"><option value="Trainee">
+      </datalist>
+      <label>Område
+        <input class="felt glass glass-lys" name="omrade" list="omradeforslag" maxlength="80" autocomplete="off"></label>
+      <datalist id="omradeforslag">
+        <option value="Revisjon"><option value="Økonomi og regnskap"><option value="Finans og investering">
+        <option value="Bank og risiko"><option value="Forretningsutvikling"><option value="Rådgivning og strategi"><option value="Analyse">
+      </datalist>
+      <label>Kort beskrivelse
+        <textarea class="felt glass glass-lys" name="kort_beskrivelse" rows="4" maxlength="300"></textarea></label>
       <p id="legg-til-feil" class="skjema-feil" role="alert" hidden></p>
       <div class="skjema-knapper">
-        <button type="button" id="legg-til-avbryt" class="knapp glass glass-lys">Avbryt</button>
+        <button type="button" class="knapp glass glass-lys" data-lukk>Avbryt</button>
         <button type="submit" id="legg-til-lagre" class="knapp glass glass-lys glass-hoved">Lagre</button>
       </div>
     </form>
@@ -179,7 +205,7 @@
 
   <!-- Supabase-biblioteket (fast versjon), så oppsettet, så selve siden. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js?v=23"></script>
-  <script src="app.js?v=23"></script>
+  <script src="config.js?v=24"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

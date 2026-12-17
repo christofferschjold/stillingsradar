@@ -13,6 +13,9 @@ create table public.manuelle_jobber (
   lopende_frist boolean not null default false,
   sted          text default 'Oslo',
   oppstart      text,
+  omrade        text,
+  kategori      text check (kategori in ('internship', 'deltid')),
+  kort_beskrivelse text check (char_length(kort_beskrivelse) <= 300),
   opprettet     timestamptz not null default now()    -- vises som «Lagt ut …»
 );
 

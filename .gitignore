@@ -19,3 +19,7 @@ __pycache__/
 
 # Windows
 Thumbs.db
+
+# Supabase CLI: lokale mellomfiler
+supabase/.temp/
+supabase/.branches/

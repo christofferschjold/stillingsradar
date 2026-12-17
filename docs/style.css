@@ -295,16 +295,26 @@ input.glass.felt { cursor: text; }
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
 }
 .legg-til::backdrop { background: rgb(20 32 38 / 0.4); }
+/* To steg i samme vindu: lenken først, så de utfylte feltene. */
+#legg-til { padding: 22px 0 0; width: min(500px, calc(100vw - 32px)); }
+#legg-til h2 { padding: 0 24px; }
+#legg-til form { padding-top: 16px; }
+.legg-til form[hidden] { display: none; }
 .legg-til form { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 24px; }
 .legg-til h2 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; }
 .legg-til label { display: block; font-weight: 600; font-size: 0.85rem; }
-.legg-til label > .felt { display: block; width: 100%; margin-top: 5px; }
+.legg-til label > :is(.felt, .nedtrekk) { display: block; width: 100%; margin-top: 5px; }
+.legg-til .nedtrekk { font-weight: 400; color: var(--tekst); }
+.legg-til textarea.felt { height: auto; padding-block: 8px; line-height: 1.45; resize: vertical; }
+/* Korte felt to og to i bredden. */
+.skjema-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 12px; }
 .legg-til label.inline { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
 .legg-til input[type="radio"] { margin: 0; accent-color: var(--aksent); }
 .frist-valg { margin: 0; border: 1px solid var(--linje); border-radius: var(--kontroll-radius); padding: 8px 12px 12px;
               display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .frist-valg legend { font-weight: 600; font-size: 0.85rem; padding: 0 4px; margin-left: -4px; }
 .pakrevd { color: var(--rod); }
+.skjema-info { margin: 0; padding: 8px 12px; border-radius: var(--kontroll-radius); background: var(--aksent-lys); color: var(--aksent-mork); font-size: 0.85rem; }
 .skjema-feil { margin: 0; color: var(--rod); font-size: 0.85rem; }
 .skjema-knapper { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
 .skjema-knapper .knapp { min-width: 88px; }
