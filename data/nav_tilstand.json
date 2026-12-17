@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/9c69cb22-6fe6-4271-b59d-0387a945722d",
+ "neste_url": "/api/v1/feed/419e6804-5f8e-4a47-9cbf-cee9b9bc78c8",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -89,13 +89,19 @@
    "tittel": "Vil du støtte og utvikle fremtidens  oppsøkende tjenester i Oslo i tråd med forskning, praksis og unges egne erfaringer? ",
    "selskap": "Uteseksjonen – ledelse og stab, Oslo kommune, Velferdsetaten",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-16T15:23:36.690283+01:00"
+   "sist_endret": "2026-12-17T09:28:12.230796+01:00"
   },
   "f4fb2313-4de3-479a-bcd7-43de32bfaddc": {
    "tittel": "Vil du jobbe med analyse og få relevant erfaring som fint lar seg kombinere med studenttilværelsen?",
    "selskap": "HOVEDORGANISASJONEN VIRKE",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-16T16:38:43.618529+01:00"
+   "sist_endret": "2026-12-17T09:39:21.348377+01:00"
+  },
+  "7ac62758-54fd-43e3-99b0-77c1539ce79c": {
+   "tittel": "Rådgiver i DN Executive Network - Vikariat",
+   "selskap": "DN Media Group AS",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-17T15:11:53.297484+01:00"
   }
  }
 }
