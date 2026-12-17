@@ -144,6 +144,54 @@ function lagreSortering(maate) {
 }
 
 
+// ================================================================ Filter på stillingstype
+// Kategorien settes av skriptet (scraper/kategori.py). Stillinger lagt til selv mangler den,
+// så samme regler står her. Endres noe her, må det endres der også.
+
+const FILTER_NOKKEL = "stillingsradar.filter.v1";
+const FILTRE = {
+  alle: "Ingen aktuelle annonser akkurat nå.",
+  deltid: "Ingen aktuelle deltidsstillinger akkurat nå.",
+  internship: "Ingen aktuelle internships akkurat nå.",
+};
+const ER_INTERNSHIP = /internship|praktikant|praktikplads|praksisplass|sommerintern|vinterintern|sommerpraktik|sommerstudent|sommerjobb?|winternship|\b(summer|winter) (analyst|associate|intern|job)|\bpraktik\b|\bpraksis\b/;
+const ER_INTERN = /\binterns?\b/;       // også et vanlig norsk ord («intern vikar»)
+const ER_DELTID = /vikar|deltid|engasjement|midlertidig|studiejob|student|part-time/;
+
+function kategoriAv(a) {
+  if (a.kategori) return a.kategori;
+  const tittel = (a.tittel || "").toLowerCase(), type = (a.stillingstype || "").toLowerCase();
+  if (ER_INTERNSHIP.test(`${tittel} ${type}`) || ER_INTERN.test(type)) return "internship";
+  return ER_INTERN.test(tittel) && !ER_DELTID.test(type) ? "internship" : "deltid";
+}
+
+// Valget huskes per enhet og gjelder begge byene.
+function lesFilter() {
+  try {
+    const valg = localStorage.getItem(FILTER_NOKKEL);
+    return Object.hasOwn(FILTRE, valg) ? valg : "alle";
+  } catch { return "alle"; }
+}
+
+function velgFilter(filter) {
+  tilstand.filter = filter;
+  for (const k of document.querySelectorAll(".filter-knapp")) {
+    k.setAttribute("aria-pressed", String(k.dataset.filter === filter));
+  }
+}
+
+function koblFilter() {
+  velgFilter(lesFilter());
+  for (const k of document.querySelectorAll(".filter-knapp")) {
+    k.addEventListener("click", () => {
+      velgFilter(k.dataset.filter);
+      try { localStorage.setItem(FILTER_NOKKEL, k.dataset.filter); } catch { /* ignoreres */ }
+      tegn();
+    });
+  }
+}
+
+
 // ================================================================ Lagring av ✓ og ✗
 // Lagres i Supabase-tabellen job_status, så de synkes mellom PC og mobil.
 // hentAlle() gir { <job_id>: { status: "sokt" | "krysset_ut", job: {...}, updated_at } }.
@@ -297,13 +345,13 @@ function lagKort(a, status, { naa, forrige }) {
   if (a.sjekk_krav) merker.append(sjekkKravMerke(a));
 
   const hake = el("button", {
-    class: "firkant hake", type: "button",
+    class: "firkant hake glass glass-lys", type: "button",
     "aria-pressed": String(status === "sokt"),
     "aria-label": status === "sokt" ? "Angre «søkt»" : "Merk som søkt",
     title: status === "sokt" ? "Angre «søkt»" : "Merk som søkt",
   }, ikon("hake"));
   const kryss = el("button", {
-    class: "firkant kryss", type: "button",
+    class: "firkant kryss glass glass-lys", type: "button",
     "aria-pressed": String(status === "krysset_ut"),
     "aria-label": status === "krysset_ut" ? "Angre «krysset ut»" : "Kryss ut",
     title: status === "krysset_ut" ? "Angre «krysset ut»" : "Kryss ut",
@@ -324,7 +372,7 @@ function lagKort(a, status, { naa, forrige }) {
   if (nt) bunn.append(el("span", { class: `nedtelling ${nt.niva}`, text: nt.tekst }));
   // Bare vanlige nettadresser blir lenker.
   if (/^https?:\/\//i.test(a.url || "")) {
-    bunn.append(el("a", { class: "se-annonse", href: a.url, target: "_blank",
+    bunn.append(el("a", { class: "se-annonse knapp glass glass-lys glass-hoved", href: a.url, target: "_blank",
                           rel: "noopener noreferrer", text: "Se annonse" }));
   }
 
@@ -344,7 +392,7 @@ function lagKort(a, status, { naa, forrige }) {
 // ================================================================ Tegning av siden
 
 let tilstand = { by: "oslo", annonser: [], manuelle: [], meta: {}, statuser: {}, sistOppdatert: null,
-                 forrige: null, sortering: "frist" };
+                 forrige: null, sortering: "frist", filter: "alle" };
 
 /** Er fristen passert? (Løpende frist eller ingen frist = ikke utløpt.) */
 function erUtlopt(a, naa) {
@@ -382,7 +430,10 @@ function tegn() {
 
   const valg = { naa, forrige: tilstand.forrige };
   const maate = tilstand.sortering;
-  fyll("aktuelle", sorter(aktuelle, naa, maate), null, valg, "Ingen aktuelle annonser akkurat nå.");
+  // Filteret gjelder bare «Aktuelle». Telleren viser antallet etter filtrering.
+  const filter = tilstand.filter;
+  const viste = aktuelle.filter((a) => filter === "alle" || kategoriAv(a) === filter);
+  fyll("aktuelle", sorter(viste, naa, maate), null, valg, FILTRE[filter]);
   fyll("sokt", sorter(sokt, naa, maate), "sokt", valg, "Du har ikke huket av noen annonser som søkt ennå.");
   fyll("krysset", sorter(krysset, naa, maate), "krysset_ut", valg, "Ingen annonser er krysset ut.");
 }
@@ -832,7 +883,6 @@ const BYER = {
   kobenhavn: {
     navn: "København", fil: "jobs_kobenhavn.json",
     bilde: { src: "img/kobenhavn.jpg", bredde: 2170, hoyde: 476 },
-    underArbeid: "København-delen er under arbeid. Kildene legges til senere.",
   },
 };
 
@@ -885,7 +935,7 @@ async function lastAnnonser(by) {
   tilstand.annonser = [];
   tilstand.meta = {};                         // ukjent kildestatus -> ingenting slettes
   tilstand.sistOppdatert = null;
-  visMelding(oppsett.underArbeid || "", "info");
+  visMelding("", "info");
   try {
     // no-cache: spør alltid serveren om fila er endret, så vi ikke viser gamle annonser.
     const svar = await fetch(oppsett.fil, { cache: "no-cache" });
@@ -896,7 +946,7 @@ async function lastAnnonser(by) {
     tilstand.meta = data.meta || {};
     tilstand.sistOppdatert = data.sist_oppdatert;
   } catch (feil) {
-    if (!oppsett.underArbeid) visMelding("Kunne ikke laste annonsene. Prøv å laste siden på nytt.");
+    visMelding("Kunne ikke laste annonsene. Prøv å laste siden på nytt.");
     console.error(feil);
   }
   const sist = Date.parse(tilstand.sistOppdatert);
@@ -917,6 +967,8 @@ async function start() {
     lagreSortering(meny.value);
     tegn();
   });
+
+  koblFilter();
 
   // Byknappene og adressen (#oslo / #kobenhavn).
   for (const knapp of document.querySelectorAll(".by-knapp")) {

@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
   <!-- Vises når du ikke er innlogget. app.js viser ett av skjemaene om gangen. -->
@@ -23,21 +23,21 @@
 
       <form id="logg-inn-skjema" novalidate hidden>
         <label>E-post
-          <input name="epost" type="email" autocomplete="username" required></label>
+          <input class="felt glass glass-lys" name="epost" type="email" autocomplete="username" required></label>
         <label>Passord
-          <input name="passord" type="password" autocomplete="current-password" required></label>
+          <input class="felt glass glass-lys" name="passord" type="password" autocomplete="current-password" required></label>
         <p class="skjema-feil" role="alert" hidden></p>
-        <button type="submit" class="hovedknapp">Logg inn</button>
-        <button type="button" id="til-glemt" class="lenkeknapp">Glemt passord / sett passord</button>
+        <button type="submit" class="knapp glass glass-lys glass-hoved">Logg inn</button>
+        <button type="button" id="til-glemt" class="knapp glass glass-lys">Glemt passord / sett passord</button>
       </form>
 
       <form id="glemt-skjema" novalidate hidden>
         <p>Skriv inn e-postadressen din, så får du en lenke der du kan velge passord.</p>
         <label>E-post
-          <input name="epost" type="email" autocomplete="username" required></label>
+          <input class="felt glass glass-lys" name="epost" type="email" autocomplete="username" required></label>
         <p class="skjema-feil" role="alert" hidden></p>
-        <button type="submit" class="hovedknapp">Send lenke</button>
-        <button type="button" id="til-logg-inn" class="lenkeknapp">Tilbake til innlogging</button>
+        <button type="submit" class="knapp glass glass-lys glass-hoved">Send lenke</button>
+        <button type="button" id="til-logg-inn" class="knapp glass glass-lys">Tilbake til innlogging</button>
       </form>
 
       <!-- Etter lenken i e-posten. -->
@@ -46,11 +46,11 @@
         <!-- Skjult brukernavn: da vet passordbehandleren hvilken konto passordet hører til. -->
         <input name="epost" type="email" autocomplete="username" hidden>
         <label>Nytt passord
-          <input name="passord" type="password" autocomplete="new-password" required></label>
+          <input class="felt glass glass-lys" name="passord" type="password" autocomplete="new-password" required></label>
         <label>Gjenta passordet
-          <input name="gjenta" type="password" autocomplete="new-password" required></label>
+          <input class="felt glass glass-lys" name="gjenta" type="password" autocomplete="new-password" required></label>
         <p class="skjema-feil" role="alert" hidden></p>
-        <button type="submit" class="hovedknapp">Lagre passord</button>
+        <button type="submit" class="knapp glass glass-lys glass-hoved">Lagre passord</button>
       </form>
     </div>
   </main>
@@ -66,7 +66,7 @@
         <div id="konto" class="konto">
           <button type="button" id="konto-knapp" class="konto-knapp glass" aria-label="Brukermeny"
                   aria-expanded="false" aria-controls="konto-meny">C</button>
-          <div id="konto-meny" class="konto-meny" hidden>
+          <div id="konto-meny" class="konto-meny glass glass-lys glass-panel" hidden>
             <p id="konto-epost" class="konto-epost"></p>
             <button type="button" id="bytt-passord-knapp">Bytt passord</button>
             <button type="button" id="logg-ut">Logg ut</button>
@@ -80,9 +80,9 @@
             <span id="sist-oppdatert">Laster annonser …</span>
           </p>
         </div>
-        <div class="byvalg glass" role="group" aria-label="Velg by">
-          <button type="button" class="by-knapp" data-by="oslo">Oslo</button>
-          <button type="button" class="by-knapp" data-by="kobenhavn">København</button>
+        <div class="byvalg segment glass" role="group" aria-label="Velg by">
+          <button type="button" class="by-knapp segment-knapp" data-by="oslo">Oslo</button>
+          <button type="button" class="by-knapp segment-knapp" data-by="kobenhavn">København</button>
         </div>
       </div>
     </div>
@@ -95,10 +95,15 @@
       <div class="seksjon-hode">
         <h2 id="overskrift-aktuelle">Aktuelle <span class="teller" id="teller-aktuelle"></span></h2>
         <div class="seksjon-verktoy">
-          <button type="button" id="legg-til-knapp" class="legg-til-knapp glass glass-lys">+ Legg til stilling</button>
+          <button type="button" id="legg-til-knapp" class="knapp glass glass-lys">+ Legg til stilling</button>
+          <div class="filtervalg segment glass glass-lys" role="group" aria-label="Vis stillingstype">
+            <button type="button" class="filter-knapp segment-knapp" data-filter="alle" aria-pressed="true">Alle</button>
+            <button type="button" class="filter-knapp segment-knapp" data-filter="deltid" aria-pressed="false">Deltidsstillinger</button>
+            <button type="button" class="filter-knapp segment-knapp" data-filter="internship" aria-pressed="false">Internships</button>
+          </div>
           <label class="sortering">
-            Sorter etter:
-            <select id="sortering">
+            <span class="sortering-tekst">Sorter etter:</span>
+            <select id="sortering" aria-label="Sorter etter" class="nedtrekk glass glass-lys">
               <option value="frist">Frist</option>
               <option value="nyeste">Nyeste først</option>
             </select>
@@ -109,12 +114,12 @@
     </section>
 
     <details class="seksjon sammenfoldet">
-      <summary><h2>Søkt <span class="teller" id="teller-sokt"></span></h2></summary>
+      <summary class="glass glass-lys"><h2>Søkt <span class="teller" id="teller-sokt"></span></h2></summary>
       <div id="liste-sokt" class="liste"></div>
     </details>
 
     <details class="seksjon sammenfoldet">
-      <summary><h2>Krysset ut <span class="teller" id="teller-krysset"></span></h2></summary>
+      <summary class="glass glass-lys"><h2>Krysset ut <span class="teller" id="teller-krysset"></span></h2></summary>
       <div id="liste-krysset" class="liste"></div>
     </details>
   </main>
@@ -124,13 +129,13 @@
     <form id="legg-til-skjema" method="dialog" novalidate>
       <h2 id="legg-til-tittel">Legg til stilling</h2>
       <label>Tittel <span class="pakrevd" aria-hidden="true">*</span>
-        <input name="tittel" required maxlength="300" autocomplete="off"></label>
+        <input class="felt glass glass-lys" name="tittel" required maxlength="300" autocomplete="off"></label>
       <label>Selskap
-        <input name="selskap" maxlength="200" autocomplete="off"></label>
+        <input class="felt glass glass-lys" name="selskap" maxlength="200" autocomplete="off"></label>
       <label>Lenke til annonsen <span class="pakrevd" aria-hidden="true">*</span>
-        <input name="url" type="url" required placeholder="https://…" autocomplete="off"></label>
+        <input class="felt glass glass-lys" name="url" type="url" required placeholder="https://…" autocomplete="off"></label>
       <label>Stillingstype
-        <input name="stillingstype" list="typeforslag" maxlength="80" autocomplete="off"></label>
+        <input class="felt glass glass-lys" name="stillingstype" list="typeforslag" maxlength="80" autocomplete="off"></label>
       <datalist id="typeforslag">
         <option value="Internship"><option value="Sommerjobb"><option value="Vikariat">
         <option value="Deltid"><option value="Engasjement"><option value="Trainee">
@@ -138,17 +143,17 @@
       <fieldset class="frist-valg">
         <legend>Søknadsfrist <span class="pakrevd" aria-hidden="true">*</span></legend>
         <label class="inline"><input type="radio" name="fristtype" value="dato" checked> Dato</label>
-        <input name="frist" type="date" aria-label="Fristdato">
+        <input class="felt glass glass-lys" name="frist" type="date" aria-label="Fristdato">
         <label class="inline"><input type="radio" name="fristtype" value="lopende"> Løpende</label>
       </fieldset>
       <label>Sted
-        <input name="sted" value="Oslo" maxlength="100" autocomplete="off"></label>
+        <input class="felt glass glass-lys" name="sted" value="Oslo" maxlength="100" autocomplete="off"></label>
       <label>Oppstart (valgfri)
-        <input name="oppstart" maxlength="100" placeholder="F.eks. juni 2027" autocomplete="off"></label>
+        <input class="felt glass glass-lys" name="oppstart" maxlength="100" placeholder="F.eks. juni 2027" autocomplete="off"></label>
       <p id="legg-til-feil" class="skjema-feil" role="alert" hidden></p>
       <div class="skjema-knapper">
-        <button type="button" id="legg-til-avbryt" class="sekundar">Avbryt</button>
-        <button type="submit" id="legg-til-lagre">Lagre</button>
+        <button type="button" id="legg-til-avbryt" class="knapp glass glass-lys">Avbryt</button>
+        <button type="submit" id="legg-til-lagre" class="knapp glass glass-lys glass-hoved">Lagre</button>
       </div>
     </form>
   </dialog>
@@ -158,13 +163,13 @@
       <h2 id="bytt-passord-tittel">Bytt passord</h2>
       <input name="epost" type="email" autocomplete="username" hidden>
       <label>Nytt passord (minst 8 tegn)
-        <input name="passord" type="password" autocomplete="new-password" required></label>
+        <input class="felt glass glass-lys" name="passord" type="password" autocomplete="new-password" required></label>
       <label>Gjenta passordet
-        <input name="gjenta" type="password" autocomplete="new-password" required></label>
+        <input class="felt glass glass-lys" name="gjenta" type="password" autocomplete="new-password" required></label>
       <p class="skjema-feil" role="alert" hidden></p>
       <div class="skjema-knapper">
-        <button type="button" id="bytt-passord-avbryt" class="sekundar">Avbryt</button>
-        <button type="submit">Lagre</button>
+        <button type="button" id="bytt-passord-avbryt" class="knapp glass glass-lys">Avbryt</button>
+        <button type="submit" class="knapp glass glass-lys glass-hoved">Lagre</button>
       </div>
     </form>
   </dialog>
@@ -174,7 +179,7 @@
 
   <!-- Supabase-biblioteket (fast versjon), så oppsettet, så selve siden. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="config.js?v=22"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>

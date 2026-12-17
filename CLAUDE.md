@@ -23,13 +23,14 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 - Repoet er offentlig: aldri commit personopplysninger. Cachen maskerer e-poster og telefonnumre (masker_kontakt i scraper/tekst.py). Nye testfiler i tests/fixtures/ må renses for kontaktpersoner før commit.
 - Workflowen committer data til main to ganger i døgnet: kjør `git pull --rebase` før du begynner og før du pusher.
 - Push som endrer docs/ publiserer siden med en gang. Øk `?v=` i docs/index.html når CSS eller JS endres.
+- Design: Alle knapper og kontroller bruker den felles liquid glass-stilen. Nye funksjoner skal følge den. (Klassene `glass` og `glass-lys` i docs/style.css; forklaringen står over `.glass`.)
 - Ikke endre ordlistene i config/filters.yaml uten å spørre meg først.
 - All tekst på nettsiden på norsk. Datoformat: «21. desember 2026, kl. 12:00».
 - Tidssone: Europe/Oslo overalt.
 - Jeg bruker Windows og PowerShell.
 
 ## Datamodell for én annonse
-id, tittel, selskap, stillingstype, omrade, sted, oppstart,
+id, tittel, selskap, stillingstype, kategori («internship» eller «deltid»), omrade, sted, oppstart,
 frist (ISO 8601 eller null), lopende_frist (true/false), kilde, url,
 forst_sett (ISO 8601), publisert (kildens dato «2026-11-21» eller null),
 sjekk_krav (true/false), sjekk_krav_forklaring (liste med lesbare grunner), relevans (tall)

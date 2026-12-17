@@ -21,7 +21,10 @@
   --rosa-kant: #efb4b4;
   --sjekk: #7a5b00;
   --sjekk-lys: #fbf3d9;
-  --radius: 10px;
+  --radius: 12px;                /* kort og paneler */
+  --kontroll-hoyde: 36px;        /* alle knapper, menyer og felt */
+  --kontroll-radius: 10px;
+  --kontroll-skrift: 0.875rem;
   color-scheme: light;
 }
 
@@ -90,37 +93,126 @@ body {
 }
 .topp-meta { margin: 0; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
 
-/* ---------- Glass-stilen ----------
-   Felles for byvalget og profilknappen: gjennomsiktig flate som gjør det bak uskarpt.
-   Fargene er variabler, så en variant bare trenger å bytte dem ut. */
+/* ---------- Liquid glass: felles stil for ALLE knapper og kontroller ----------
+   Slik brukes den (også for nye funksjoner):
+     class="glass"                     oppå bannerbildet (mørkt glass, hvit tekst)
+     class="glass glass-lys"           på lys bakgrunn (klart glass, grå tekst)
+     class="glass glass-lys glass-hoved"   hovedhandlingen («Se annonse», «Lagre»)
+     class="glass glass-lys felt"      skrivefelt
+     class="glass glass-lys nedtrekk"  nedtrekksmeny
+     class="glass … segment"           bryter med flere valg (knappene har class="segment-knapp")
+     class="glass glass-lys glass-panel"   meny som åpnes oppå innholdet
+   Variantene bytter bare variabler. Flate, kant, høylys, skygge, hjørner, hover og fokus
+   står ett sted, så alt ser likt ut. */
 .glass {
   --glass-solid: #4a5a63;                        /* nettlesere uten backdrop-filter */
+  --glass-solid-hover: #5b6b74;
   --glass-flate: rgb(255 255 255 / 0.16);
-  --glass-hover: rgb(255 255 255 / 0.12);        /* legges oppå flaten */
+  --glass-flate-hover: rgb(255 255 255 / 0.28);
+  --glass-uskarp: 6px;
   --glass-lysstyrke: 0.55;                       /* demper bildet bak, så hvit tekst er lesbar over skyer */
   --glass-kant: rgb(255 255 255 / 0.35);
   --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 2px 8px rgb(0 0 0 / 0.18);
-  --glass-tekst: rgb(255 255 255 / 0.9);
+  --glass-skygge-hover: var(--glass-skygge);
+  --glass-tekst: rgb(255 255 255 / 0.92);
   --glass-tekst-hover: #fff;
-  --glass-fokus: rgb(255 255 255 / 0.7);
-  background-color: var(--glass-solid);
+  --glass-fokus: rgb(255 255 255 / 0.8);
+  min-height: var(--kontroll-hoyde);
   border: 1px solid var(--glass-kant);
+  border-radius: var(--kontroll-radius);
+  background-color: var(--glass-solid);
   box-shadow: var(--glass-skygge);
   color: var(--glass-tekst);
+  font: inherit;
+  font-size: var(--kontroll-skrift);
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+/* Klart glass på lys bakgrunn: nesten gjennomsiktig hvit, uten farge.
+   Hvit kant synes ikke alene her, så skyggen har også en hårfin grå strek rundt. */
+.glass-lys {
+  --glass-solid: #fcfcfb;
+  --glass-solid-hover: #fff;
+  --glass-flate: rgb(255 255 255 / 0.35);
+  --glass-flate-hover: rgb(255 255 255 / 0.8);
+  --glass-lysstyrke: 1;
+  --glass-kant: rgb(255 255 255 / 0.7);
+  --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(31 35 40 / 0.1), 0 2px 8px rgb(31 35 40 / 0.07);
+  --glass-skygge-hover: inset 0 1px 0 #fff, 0 0 0 1px rgb(31 35 40 / 0.18), 0 3px 10px rgb(31 35 40 / 0.11);
+  --glass-tekst: var(--dempet);
+  --glass-tekst-hover: var(--tekst);
+  --glass-fokus: rgb(47 111 115 / 0.75);
+}
+.glass-hoved { --glass-tekst: var(--aksent); --glass-tekst-hover: var(--aksent-mork); }
+.felt {                                          /* tydeligere strek, så man ser hvor man skal skrive */
+  --glass-tekst: var(--tekst);
+  --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(31 35 40 / 0.2), 0 1px 4px rgb(31 35 40 / 0.05);
+  --glass-skygge-hover: inset 0 1px 0 #fff, 0 0 0 1px rgb(31 35 40 / 0.32), 0 1px 4px rgb(31 35 40 / 0.05);
+}
+.glass-panel {                                   /* tettere flate, så teksten er lesbar oppå bildet og kortene */
+  --glass-flate: rgb(255 255 255 / 0.92);
+  --glass-uskarp: 18px;
+  --glass-skygge: inset 0 1px 0 #fff, 0 0 0 1px rgb(31 35 40 / 0.08), 0 8px 24px rgb(31 35 40 / 0.14);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .glass {
-    background-color: var(--glass-flate);
-    -webkit-backdrop-filter: blur(6px) saturate(1.4) brightness(var(--glass-lysstyrke));
-    backdrop-filter: blur(6px) saturate(1.4) brightness(var(--glass-lysstyrke));
+    --glass-solid: var(--glass-flate);
+    --glass-solid-hover: var(--glass-flate-hover);
+    -webkit-backdrop-filter: blur(var(--glass-uskarp)) saturate(1.4) brightness(var(--glass-lysstyrke));
+    backdrop-filter: blur(var(--glass-uskarp)) saturate(1.4) brightness(var(--glass-lysstyrke));
   }
 }
-/* Knapper som selv er av glass. Samme hover og fokus som knappene i byvalget. */
-button.glass:hover, button.glass[aria-expanded="true"] {
+:is(button, a, select, input, summary).glass { cursor: pointer; }
+:is(button, a, select, input, summary).glass:not(:disabled):hover, button.glass[aria-expanded="true"] {
+  background-color: var(--glass-solid-hover);
+  box-shadow: var(--glass-skygge-hover);
   color: var(--glass-tekst-hover);
-  background-image: linear-gradient(var(--glass-hover), var(--glass-hover));
 }
-button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offset: 1px; }
+:is(.glass, .segment-knapp, .konto-meny button):focus-visible { outline: 2px solid var(--glass-fokus); outline-offset: 2px; }
+.glass:disabled { opacity: 0.6; cursor: default; }
+
+/* Vanlig knapp med tekst. */
+.knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Segmentert bryter: byvalget og filteret. Det valgte segmentet er hvitt. */
+.segment { display: inline-flex; height: var(--kontroll-hoyde); padding: 3px; gap: 2px; }
+.segment-knapp {
+  font: inherit;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--kontroll-radius) - 4px);   /* følger kurven i ytterkanten */
+  background: transparent;
+  color: var(--glass-tekst);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.segment-knapp:hover { color: var(--glass-tekst-hover); background: rgb(255 255 255 / 0.14); }
+.glass-lys .segment-knapp:hover { background: rgb(255 255 255 / 0.7); }
+.segment-knapp[aria-pressed="true"] { background: #fff; color: var(--aksent); box-shadow: 0 1px 3px rgb(31 35 40 / 0.16); }
+
+/* Skrivefelt. */
+.felt { padding: 0 12px; font-weight: 400; }
+input.glass.felt { cursor: text; }
+/* Nedtrekksmeny (select) med egen pil, så den ser lik ut i alle nettlesere. */
+.nedtrekk {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 32px 0 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235f6670' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+/* Valgene i den åpne lista tegnes av nettleseren. */
+.nedtrekk option { color: var(--tekst); background: #fff; }
 
 /* Brukermeny øverst til høyre: rund knapp med initialen, og en nedtrekksmeny under. */
 .konto-rad { width: 100%; display: flex; justify-content: flex-end; }
@@ -128,15 +220,10 @@ button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offs
 .konto-knapp {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: var(--kontroll-hoyde);
   padding: 0;
-  font: inherit;
-  font-weight: 600;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);       /* lesbar også over lyse skyer */
-  --glass-tekst: #fff;
   border-radius: 50%;
-  cursor: pointer;
 }
 .konto-meny {
   position: absolute;
@@ -146,61 +233,37 @@ button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offs
   min-width: 200px;
   max-width: min(300px, calc(100vw - 32px));
   padding: 6px;
-  background: var(--kort);
-  color: var(--tekst);
-  border: 1px solid var(--linje);
   border-radius: var(--radius);
-  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
 }
 .konto-epost {
   margin: 0 -6px 6px;                            /* skillelinja går helt ut til kanten */
   padding: 6px 16px 10px;
   border-bottom: 1px solid var(--linje);
-  color: var(--dempet);
-  font-size: 0.85rem;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 .konto-meny button {
   display: block;
   width: 100%;
-  padding: 8px 10px;
+  min-height: var(--kontroll-hoyde);
+  padding: 0 10px;
   font: inherit;
   text-align: left;
-  color: inherit;
+  color: var(--tekst);
   background: none;
   border: 0;
-  border-radius: 6px;
+  border-radius: calc(var(--radius) - 6px);
   cursor: pointer;
 }
-.konto-meny button:hover { background: var(--bakgrunn); }
-.konto-meny button:focus-visible { outline: 2px solid var(--aksent); outline-offset: -2px; }
-
-/* Byvalg: to knapper ved siden av hverandre, laget for mørk bakgrunn. */
-.byvalg {
-  display: inline-flex;
-  border-radius: 9px;
-  padding: 3px;
-  gap: 2px;
-}
-.by-knapp {
-  font: inherit;
-  font-weight: 600;
-  border: 0;
-  background: transparent;
-  color: rgb(255 255 255 / 0.9);
-  padding: 6px 14px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-.by-knapp:hover { color: var(--glass-tekst-hover); background: var(--glass-hover); }
-.by-knapp[aria-pressed="true"] { background: #fff; color: var(--aksent); }
-.by-knapp:focus-visible { outline: 3px solid var(--glass-fokus); outline-offset: 1px; }
+.konto-meny button:hover { background: rgb(31 35 40 / 0.06); }
+.konto-meny button:focus-visible { outline-offset: -2px; }
 
 .melding {
+  margin: 0 0 16px;
   background: var(--rod-lys);
   color: var(--rod);
   padding: 10px 14px;
-  border-radius: var(--radius);
+  border-radius: var(--kontroll-radius);
 }
 .melding.info { background: var(--aksent-lys); color: var(--aksent-mork); }
 
@@ -217,100 +280,65 @@ button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offs
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .seksjon-hode h2 { margin: 0; }
-.seksjon-verktoy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
-.legg-til-knapp {
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 9px;
-  padding: 5px 12px;
-  cursor: pointer;
-}
-/* Klart glass på lys bakgrunn: nesten gjennomsiktig hvit, uten farge.
-   Hvit kant synes ikke alene her, så skyggen har også en hårfin grå strek rundt. */
-.glass-lys {
-  --glass-solid: #fcfcfb;
-  --glass-flate: rgb(255 255 255 / 0.35);
-  --glass-hover: rgb(255 255 255 / 0.45);
-  --glass-lysstyrke: 1;
-  --glass-kant: rgb(255 255 255 / 0.7);
-  --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(31 35 40 / 0.09), 0 2px 8px rgb(31 35 40 / 0.07);
-  --glass-tekst: var(--dempet);                  /* samme grå som «Sorter etter» */
-  --glass-tekst-hover: var(--tekst);
-  --glass-fokus: rgb(95 102 112 / 0.55);
-}
-.glass-lys:hover {
-  --glass-kant: #fff;
-  --glass-skygge: inset 0 1px 0 #fff, 0 0 0 1px rgb(31 35 40 / 0.17), 0 3px 10px rgb(31 35 40 / 0.1);
-}
+.seksjon-verktoy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
 /* Skjemaet «Legg til stilling» */
 .legg-til {
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 0;
   width: min(460px, calc(100vw - 32px));
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+  color: var(--tekst);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
 }
-.legg-til::backdrop { background: rgb(20 32 38 / 0.45); }
-.legg-til form { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; }
-.legg-til h2 { margin: 0 0 4px; font-size: 1.1rem; }
-.legg-til label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 0.85rem; }
-.legg-til label.inline { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; }
-.legg-til input:not([type="radio"]) {
-  font: inherit;
-  font-weight: 400;
-  padding: 7px 10px;
-  border: 1px solid var(--linje);
-  border-radius: 7px;
-}
-.legg-til input:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
-.frist-valg { border: 1px solid var(--linje); border-radius: 8px; padding: 8px 10px 10px;
+.legg-til::backdrop { background: rgb(20 32 38 / 0.4); }
+.legg-til form { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 24px; }
+.legg-til h2 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; }
+.legg-til label { display: block; font-weight: 600; font-size: 0.85rem; }
+.legg-til label > .felt { display: block; width: 100%; margin-top: 5px; }
+.legg-til label.inline { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
+.legg-til input[type="radio"] { margin: 0; accent-color: var(--aksent); }
+.frist-valg { margin: 0; border: 1px solid var(--linje); border-radius: var(--kontroll-radius); padding: 8px 12px 12px;
               display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.frist-valg legend { font-weight: 600; font-size: 0.85rem; padding: 0 4px; }
+.frist-valg legend { font-weight: 600; font-size: 0.85rem; padding: 0 4px; margin-left: -4px; }
 .pakrevd { color: var(--rod); }
 .skjema-feil { margin: 0; color: var(--rod); font-size: 0.85rem; }
-.skjema-knapper { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-.skjema-knapper button {
-  font: inherit; font-weight: 600; border-radius: 7px; padding: 7px 16px; cursor: pointer;
-  border: 1px solid var(--aksent); background: var(--aksent); color: #fff;
-}
-.skjema-knapper button.sekundar { background: var(--kort); color: var(--aksent); }
-.skjema-knapper button:disabled { opacity: 0.6; cursor: default; }
-.sortering { color: var(--dempet); font-size: 0.85rem; }
-.sortering select {
-  margin-left: 4px;
-  font: inherit;
-  color: var(--tekst);
-  background: var(--kort);
-  border: 1px solid var(--linje);
-  border-radius: 7px;
-  padding: 4px 8px;
-  cursor: pointer;
-}
-.sortering select:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
+.skjema-knapper { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.skjema-knapper .knapp { min-width: 88px; }
+.sortering { display: inline-flex; align-items: center; gap: 8px; color: var(--dempet); font-size: var(--kontroll-skrift); }
 .teller { color: var(--dempet); font-weight: 500; }
 
+/* «Søkt» og «Krysset ut»: en bred glassknapp som åpner lista under. */
+.sammenfoldet { margin-bottom: 12px; }
+.sammenfoldet[open] { margin-bottom: 24px; }
 .sammenfoldet > summary {
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius);
   list-style: none;
-  padding: 10px 0;
-  border-top: 1px solid var(--linje);
 }
+.sammenfoldet > summary h2 { margin: 0; font-size: 0.95rem; color: var(--tekst); }
 .sammenfoldet > summary::-webkit-details-marker { display: none; }
-.sammenfoldet > summary::before {
-  content: "▸";
-  display: inline-block;
-  width: 1.2em;
-  color: var(--dempet);
+.sammenfoldet > summary::before {                /* pil: to kanter av en liten firkant */
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border: solid var(--dempet);
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(-45deg);
   transition: transform 0.15s;
 }
-.sammenfoldet[open] > summary::before { transform: rotate(90deg); }
-.sammenfoldet > .liste { margin-top: 6px; }
+.sammenfoldet[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+.sammenfoldet > .liste { margin-top: 12px; }
+.sammenfoldet .tom { padding: 0 16px; }
 
 /* To kort i bredden på PC, ett på mobil. «stretch» gjør at kortene i samme rad
    blir like høye, og bunnen (nedtelling + knapp) står på samme linje. */
@@ -327,7 +355,7 @@ button.glass:focus-visible { outline: 3px solid var(--glass-fokus); outline-offs
   background: var(--kort);
   border: 1px solid var(--linje);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
 }
@@ -428,97 +456,50 @@ button.merke:focus-visible { outline: 2px solid var(--sjekk); outline-offset: 1p
 .nedtelling {
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
   background: #f0f0ec;
   color: var(--dempet);
 }
 .nedtelling.rod { background: var(--rod-lys); color: var(--rod); }
 .nedtelling.oransje { background: var(--oransje-lys); color: var(--oransje); }
 
-.se-annonse {
-  margin-left: auto;
-  background: var(--aksent);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 6px 12px;
-  border-radius: 7px;
-}
-.se-annonse:hover { background: var(--aksent-mork); }
-.se-annonse:focus-visible, .firkant:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 2px; }
-
+.se-annonse { margin-left: auto; }
 
 /* ---------- Hake og kryss ---------- */
-.knapper { display: flex; gap: 6px; flex-shrink: 0; }
-.firkant {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1.5px solid var(--linje);
-  border-radius: 8px;
-  background: var(--kort);
-  color: var(--dempet);
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
+.knapper { display: flex; gap: 8px; flex-shrink: 0; }
+.firkant { display: grid; place-items: center; width: var(--kontroll-hoyde); padding: 0; }
+/* Farget glass ved hover og når den er valgt (annonsen ligger i «Søkt» eller «Krysset ut»: klikk igjen for å angre). */
+.firkant.hake:is(:hover, [aria-pressed="true"]) {
+  --glass-solid: var(--gronn-lys); --glass-solid-hover: var(--gronn-lys);
+  --glass-tekst: var(--gronn); --glass-tekst-hover: var(--gronn);
+  --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 0 0 1px var(--gronn-kant), 0 2px 8px rgb(31 122 58 / 0.1);
+  --glass-skygge-hover: var(--glass-skygge);
 }
-.firkant.hake:hover { background: var(--gronn-lys); border-color: var(--gronn-kant); color: var(--gronn); }
-.firkant.kryss:hover { background: var(--rosa-lys); border-color: var(--rosa-kant); color: var(--rod); }
-/* Valgt (annonsen ligger i «Søkt» eller «Krysset ut»): klikk igjen for å angre. */
-.firkant.hake[aria-pressed="true"] { background: var(--gronn-lys); border-color: var(--gronn-kant); color: var(--gronn); }
-.firkant.kryss[aria-pressed="true"] { background: var(--rosa-lys); border-color: var(--rosa-kant); color: var(--rod); }
+.firkant.kryss:is(:hover, [aria-pressed="true"]) {
+  --glass-solid: var(--rosa-lys); --glass-solid-hover: var(--rosa-lys);
+  --glass-tekst: var(--rod); --glass-tekst-hover: var(--rod);
+  --glass-skygge: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 0 0 1px var(--rosa-kant), 0 2px 8px rgb(180 35 24 / 0.1);
+  --glass-skygge-hover: var(--glass-skygge);
+}
 
 /* ---------- Innloggingsskjermen ---------- */
-.innlogging { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.innlogging { --kontroll-hoyde: 42px; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
 .innlogging-kort {
   width: min(380px, 100%);
   background: var(--kort);
   border: 1px solid var(--linje);
-  border-radius: 12px;
-  padding: 24px;
+  border-radius: 14px;
+  padding: 28px;
 }
-.innlogging h1 { margin: 0 0 16px; font-size: 1.3rem; letter-spacing: -0.02em; }
-.innlogging form { display: flex; flex-direction: column; gap: 12px; }
+.innlogging h1 { margin: 0 0 18px; font-size: 1.3rem; letter-spacing: -0.02em; }
+.innlogging form { display: flex; flex-direction: column; gap: 14px; }
 .innlogging form p { margin: 0; }
-.innlogging label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.85rem; }
-.innlogging input {
-  font: inherit;
-  font-size: 16px;                 /* under 16px zoomer iPhone inn når du trykker i feltet */
-  font-weight: 400;
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--linje);
-  border-radius: 7px;
-  background: var(--kort);
-  color: var(--tekst);
-}
-.innlogging .skjema-feil { background: var(--rod-lys); padding: 8px 10px; border-radius: 7px; }
-.innlogging-info { margin: 0 0 14px; padding: 8px 10px; border-radius: 7px; background: var(--aksent-lys); color: var(--aksent-mork); }
-.hovedknapp {
-  font: inherit;
-  font-weight: 600;
-  background: var(--aksent);
-  color: #fff;
-  border: 0;
-  border-radius: 7px;
-  padding: 9px 14px;
-  cursor: pointer;
-}
-.hovedknapp:hover { background: var(--aksent-mork); }
-.innlogging button:disabled { opacity: 0.6; cursor: default; }
-.lenkeknapp {
-  font: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--aksent);
-  text-decoration: underline;
-  cursor: pointer;
-}
-.innlogging input:focus-visible, .innlogging button:focus-visible { outline: 3px solid var(--aksent-lys); outline-offset: 1px; }
+.innlogging label { display: block; font-weight: 600; font-size: 0.85rem; }
+.innlogging .felt { display: block; width: 100%; margin-top: 5px; font-size: 16px; }   /* under 16px zoomer iPhone inn */
+.innlogging .glass-hoved { margin-top: 4px; }
+.innlogging .skjema-feil { background: var(--rod-lys); padding: 8px 12px; border-radius: var(--kontroll-radius); }
+.innlogging-info { margin: 0 0 14px; padding: 8px 12px; border-radius: var(--kontroll-radius); background: var(--aksent-lys); color: var(--aksent-mork); }
 
 /* ---------- Mobil og smale vinduer: ett kort i bredden ---------- */
 @media (max-width: 760px) {
@@ -532,9 +513,19 @@ button.merke:focus-visible { outline: 2px solid var(--sjekk); outline-offset: 1p
       rgb(8 16 20 / 0.85) 0%, rgb(8 16 20 / 0.62) 55%, rgb(8 16 20 / 0.5) 100%);
   }
 }
+/* Verktøylinja på mobil: «Legg til» og «Sorter etter» på én linje, filteret i full bredde under. */
+@media (max-width: 640px) {
+  .seksjon-verktoy { width: 100%; justify-content: space-between; }
+  .filtervalg { order: 1; width: 100%; }
+  .filtervalg .segment-knapp { flex: 1 1 auto; }
+}
+/* Fingre trenger større flater enn en musepeker. */
+@media (pointer: coarse) {
+  :root { --kontroll-hoyde: 40px; }
+}
 @media (max-width: 420px) {
   .banner-innhold { padding-block: 12px 12px; }
-  .by-knapp { padding: 5px 12px; }
   .kort { padding: 12px 14px; }
-  .se-annonse { flex: 1; text-align: center; }
+  .se-annonse { flex: 1; }
+  .sortering-tekst { display: none; }        /* så menyen får plass ved siden av «Legg til stilling» */
 }

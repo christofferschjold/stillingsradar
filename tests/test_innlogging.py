@@ -238,3 +238,45 @@ def test_bare_offentlig_nokkel_og_ingen_epostlenke():
     assert re.search(r'supabaseAnonKey: "sb_publishable_', config)
     assert "signInWithOtp" not in (DOCS / "app.js").read_text(encoding="utf-8")
     assert "signUp(" not in (DOCS / "app.js").read_text(encoding="utf-8")
+
+
+def test_filter_paa_stillingstype(kjor_i_chrome):
+    """Filteret styrer lista og telleren i «Aktuelle», huskes, og gjelder begge byene."""
+    (alle, deltid, internship, kbh, lagret, valgt), _ = kjor_i_chrome("""
+        const jobb = (id, by, tittel, stillingstype, kategori) => ({ id, by, tittel, stillingstype, kategori,
+          selskap: "Falsk AS", frist: null, relevans: 1, url: "https://example.com/" + id });
+        const data = { "jobs_oslo.json": [jobb("a", "oslo", "Vikar i regnskap", "Vikariat", "deltid"),
+                                          jobb("b", "oslo", "Summer analyst", "Sommerjobb", "internship"),
+                                          jobb("c", "oslo", "Finance Intern", null, undefined)],
+                       "jobs_kobenhavn.json": [jobb("d", "kobenhavn", "Student Assistant", "Studiejobb", "deltid"),
+                                               jobb("e", "kobenhavn", "Praktikant", "Praktik", "internship")] };
+        const ekte = window.fetch;
+        window.fetch = async (u, v) => data[u] ? { ok: true, json: async () => ({ annonser: data[u], meta: {} }) } : ekte(u, v);
+        const status = () => [$("teller-aktuelle").textContent,
+          [...document.querySelectorAll("#liste-aktuelle h3")].map((h) => h.textContent).sort()];
+        const filter = (f) => document.querySelector(`[data-filter=${f}]`).click();
+        await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
+        ut.push(status());
+        filter("deltid"); ut.push(status());
+        filter("internship"); ut.push(status());
+        document.querySelector("[data-by=kobenhavn]").click(); await vent(); ut.push(status());
+        ut.push(localStorage.getItem("stillingsradar.filter.v1"));
+        ut.push([...document.querySelectorAll(".filter-knapp[aria-pressed=true]")].map((k) => k.textContent));
+    """)
+    assert alle == ["(3)", ["Finance Intern", "Summer analyst", "Vikar i regnskap"]]
+    assert deltid == ["(1)", ["Vikar i regnskap"]]
+    assert internship == ["(2)", ["Finance Intern", "Summer analyst"]]      # også uten kategori i fila
+    assert kbh == ["(1)", ["Praktikant"]]
+    assert lagret == "internship" and valgt == ["Internships"]
+
+
+def test_alle_knapper_og_felt_har_glass_stilen():
+    """Designregelen i CLAUDE.md: nye knapper og felt skal bruke den felles glass-stilen."""
+    from bs4 import BeautifulSoup
+    side = BeautifulSoup((DOCS / "index.html").read_text(encoding="utf-8"), "lxml")
+    for e in side.select("button, select, summary, input"):
+        if e.has_attr("hidden") or e.get("type") == "radio":
+            continue
+        klasser = set(e.get("class", []))
+        inne_i_glass = "segment-knapp" in klasser or e.find_parent(class_="glass")
+        assert "glass" in klasser or inne_i_glass, e
