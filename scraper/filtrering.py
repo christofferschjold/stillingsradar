@@ -392,6 +392,42 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     return Vurdering(True, None, sjekk, relevans, fag.omrade, fag.begrunnelse)
 
 
+def vurder_epost(a: Annonse, r: Regler) -> Vurdering:
+    """Reglene for stillinger fra e-postvarslene mine (LinkedIn og FINN).
+
+    Jeg har allerede filtrert dem selv i varslene, så fagområdet trenger IKKE stå tydelig
+    i tittel eller oppgaver, og stillingstypen er ikke et krav. Bare «alltid ut» gjelder:
+    - utelukk_tittel (markedsføring, kommunikasjon, salg, HR, IT, jus, logistikk osv.)
+    - utelukk_tekst (krav om fullført master eller flere års erfaring), når vi har annonseteksten.
+    Ved tvil: med, men «Sjekk krav» (sjekk_krav-listene og usikkert sted).
+    """
+    tittel = normaliser(a.tittel)
+    tekst = normaliser(a.tekst)
+    sjekk: list[str] = list(a.kildemerknader)
+
+    # Stedet er allerede sortert til riktig by. Usikre steder (Bærum, «Danmark») gir «Sjekk krav».
+    utfall, grunn = _vurder_sted(a.sted, r)
+    if utfall == "sjekk":
+        sjekk.append(grunn)
+    elif utfall == "ut":
+        sjekk.append(f"Usikkert sted: {a.sted}")
+
+    if grunn := forfilter_tittel(a.tittel, r):
+        return Vurdering(False, grunn)
+    if ord_ := r.utelukk_tekst.forste_treff(f"{tittel} {tekst}"):
+        return Vurdering(False, f"Tekst: «{ord_}»")
+
+    sjekk += [f"Tittel: «{o}»" for o in r.sjekk_tittel.treff(tittel)]
+    sjekk += [f"Tekst: «{o}»" for o in r.sjekk_tekst.treff(tekst)]
+
+    # Område: som ellers, men uten krav. Finnes det ikke, står det «Ikke oppgitt».
+    fag = vurder_fag(a, r)
+    omrade = fag.omrade if fag.ok else (omrade_fra_tittel(a.tittel, r) or omrade_fra_selskap(a.selskap, r)
+                                        or fagord_i_oppgavene(a.tekst, r)[1])
+    relevans = _regn_relevans(f"{tittel} {tekst}", f"{tittel} {normaliser(a.stillingstype)}", r)
+    return Vurdering(True, None, sjekk, relevans, omrade, "e-postvarsel")
+
+
 def _sjekk_arbeidsperiode(a: Annonse, tittel_og_type: str, alt: str,
                           r: Regler) -> tuple[str, str | None]:
     """Returnerer ("ut", grunn), ("sjekk", grunn) eller ("ok", None).

@@ -79,7 +79,8 @@ def dedup(annonser: list[Annonse]) -> tuple[list[Annonse], list[tuple[Annonse, A
     unike, fjernet = [], []
     for nokkel, gruppe in grupper.items():
         # max() gir den første av de like store, siden lista er i kilderekkefølge.
-        beholdt = max(gruppe, key=_utfylt)
+        # Stillinger fra e-postvarslene viker for samme annonse fra en vanlig kilde (NAV, Jobindex …).
+        beholdt = max(gruppe, key=lambda a: (not a.kilde.endswith("(e-postvarsel)"), _utfylt(a)))
         for annen in gruppe:
             if annen is beholdt:
                 continue

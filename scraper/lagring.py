@@ -73,15 +73,17 @@ def skriv_jobs(annonser: list[Annonse], tidspunkt: datetime, sti: Path,
                kildestatus: dict[str, str] | None = None) -> None:
     """Skriver annonsene (bare de offentlige feltene), tidspunktet og status for kildene.
 
-    meta.alle_kilder_ok er True bare når alle kildene svarte. Nettsiden sletter
+    meta.alle_kilder_ok er True bare når ingen kilder feilet. Nettsiden sletter
     gamle «krysset ut»-rader for annonser som er borte, bare når den er True –
     så en kilde som feiler én natt, ikke sletter kryssene.
+    «hoppet over» (manuell kjøring uten kilden, eller e-postvarsler uten innlogging) regnes
+    ikke som feil: annonsene derfra er beholdt, så ingenting forsvinner.
     """
     kildestatus = kildestatus or {}
     _skriv_json(sti, {
         "sist_oppdatert": tidspunkt.isoformat(timespec="seconds"),
         "meta": {
-            "alle_kilder_ok": bool(kildestatus) and all(s == "ok" for s in kildestatus.values()),
+            "alle_kilder_ok": bool(kildestatus) and all(s in ("ok", "hoppet over") for s in kildestatus.values()),
             "kilder": kildestatus,
         },
         "annonser": [a.til_dict() for a in annonser],
@@ -122,10 +124,14 @@ def _nye_rad(a: Annonse) -> dict:
     return {**{felt: getattr(a, felt) for felt in NYE_FELT}, "kort_beskrivelse": kort_beskrivelse(a)}
 
 
-def skriv_forkastet(rader: list[dict], tidspunkt: datetime, bynavn: str, sti: Path) -> None:
+def skriv_forkastet(rader: list[dict], tidspunkt: datetime, bynavn: str, sti: Path,
+                    epost_rader: list[dict] | None = None,
+                    uten_karriereside: list[str] | None = None) -> None:
     """Markdown-rapport over forkastede annonser. «Nesten kvalifiserte» (bare én regel) øverst.
 
     rader: [{"tittel", "selskap", "kilde", "url", "brudd": [regel, ...]}]
+    epost_rader: fjernede stillinger fra e-postvarslene (egen del, med grunnen).
+    uten_karriereside: selskaper der vi ikke fant noen stillingsliste (None = ingen e-postkilder).
     """
     def celle(tekst) -> str:
         return str(tekst or "Ikke oppgitt").replace("|", "\\|").replace("\n", " ")
@@ -165,6 +171,24 @@ def skriv_forkastet(rader: list[dict], tidspunkt: datetime, bynavn: str, sti: Pa
         *tabell(utlopt, vis_alle_brudd=True),
         "",
     ]
+    if epost_rader is not None or uten_karriereside is not None:
+        epost_rader = sorted(epost_rader or [], key=lambda r: (r["brudd"][0], r["tittel"]))
+        linjer += [
+            f"## Fra e-postvarslene – fjernet ({len(epost_rader)})",
+            "",
+            "Stillinger fra LinkedIn- og FINN-varslene som ble fjernet, med grunnen. Bare «alltid ut»-reglene,",
+            "steder utenfor Oslo og København, utløpte og duplikater fjerner en e-poststilling.",
+            "",
+            *tabell(epost_rader, vis_alle_brudd=True),
+            "",
+            f"## Fant ikke karriereside ({len(uten_karriereside or [])})",
+            "",
+            "Selskaper med e-poststillinger på siden der vi ikke fant noen stillingsliste. Legg til",
+            "adressen til stillingslista i config/karrieresider.yaml («Selskap: https://…»).",
+            "",
+            *[f"- {celle(s)}" for s in uten_karriereside or []],
+            "",
+        ]
     sti.parent.mkdir(parents=True, exist_ok=True)
     sti.write_text("\n".join(linjer), encoding="utf-8", newline="\n")
 

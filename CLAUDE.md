@@ -9,9 +9,10 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 - Filtrering: nøkkelordregler i config/filters.yaml (ingen AI-API)
 - Data: docs/jobs_<by>.json (én fil per by, f.eks. jobs_oslo.json), skrevet av skriptet
 - Byer: scraper/byer.py (kilder per by), config/byer/<by>.yaml (stedsregler og overstyringer)
+- E-postvarsler (LinkedIn og FINN fra Gmail, IMAP, bare lesetilgang): scraper/epost.py, scraper/sources/epostvarsler.py, oppslag hos arbeidsgiver i scraper/arbeidsgiver.py og config/karrieresider.yaml. Hemmelighetene GMAIL_USER og GMAIL_APP_PASSWORD skal aldri skrives til logg, filer eller commits, og e-postinnhold lagres aldri (bare stillingsfelt og hash av Message-ID i data/epostvarsler.json). LinkedIn- og FINN-sidene åpnes aldri.
 - Nettside: docs/ (ren HTML, CSS og JavaScript, ingen byggesteg), publisert med GitHub Pages
 - Avhukinger: Supabase (tabellen job_status), innlogging med e-post og passord (påkrevd for å se siden; passordet setter jeg selv)
-- Tidsstyring: GitHub Actions, .github/workflows/update.yml (kl. 00:30 og 13:00 norsk tid, og manuelt med `gh workflow run update.yml`)
+- Tidsstyring: GitHub Actions, .github/workflows/update.yml (kl. 00:30 og 13:00 norsk tid, og manuelt med `gh workflow run update.yml`; uten en kilde: `-f hopp_over=jobindex`)
 - Nettadresse: https://christofferschjold.github.io/stillingsradar/ (repo: christofferschjold/stillingsradar, offentlig)
 
 ## Arbeidsregler
@@ -34,7 +35,9 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 id, tittel, selskap, stillingstype, kategori («internship» eller «deltid»), omrade, sted, oppstart,
 frist (ISO 8601 eller null), lopende_frist (true/false), kilde, url,
 forst_sett (ISO 8601), publisert (kildens dato «2026-11-21» eller null),
-sjekk_krav (true/false), sjekk_krav_forklaring (liste med lesbare grunner), relevans (tall)
+sjekk_krav (true/false), sjekk_krav_forklaring (liste med lesbare grunner), relevans (tall),
+detaljer_url, detaljer_kilde (e-postvarsler: hvor frist og beskrivelse ble funnet, ellers null),
+sjekk_frist (true når fristen til en e-poststilling ikke ble funnet)
 
 docs/jobs_<by>.json: { sist_oppdatert, meta: { alle_kilder_ok, kilder }, annonser: [...] }
 docs/nye_<by>.json: bare annonsene som er nye i siste kjøring (forst_sett lik generert), med forst_sett og kort_beskrivelse (til varselet etter hver oppdatering).

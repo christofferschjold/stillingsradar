@@ -474,6 +474,8 @@ button.merke:focus-visible { outline: 2px solid var(--sjekk); outline-offset: 1p
 .nedtelling.oransje { background: var(--oransje-lys); color: var(--oransje); }
 
 .se-annonse { margin-left: auto; }
+/* To lenker (e-postvarsel: arbeidsgiverens annonse + LinkedIn/FINN) står samlet til høyre. */
+.se-annonse + .se-annonse { margin-left: 0; }
 
 /* ---------- Hake og kryss ---------- */
 .knapper { display: flex; gap: 8px; flex-shrink: 0; }

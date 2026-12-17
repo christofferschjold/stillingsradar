@@ -11,6 +11,7 @@ DATAMODELL_FELT = (
     "id", "tittel", "selskap", "stillingstype", "kategori", "omrade", "sted", "oppstart",
     "frist", "lopende_frist", "kilde", "url", "forst_sett", "publisert",
     "sjekk_krav", "sjekk_krav_forklaring", "relevans",
+    "detaljer_url", "detaljer_kilde", "sjekk_frist",
 )
 
 
@@ -38,6 +39,10 @@ class Annonse:
     sjekk_krav_forklaring: list[str] = field(default_factory=list)
     relevans: int = 0
     id: str = ""                     # settes ved dedup (fase 6)
+    # Stillinger fra e-postvarslene: hvor frist, oppstart og beskrivelse er hentet fra.
+    detaljer_url: str | None = None      # arbeidsgiverens (eller NAVs/Jobindex') egen annonse
+    detaljer_kilde: str | None = None    # «NAV / arbeidsplassen.no», «Jobindex» eller «Arbeidsgiverens nettside»
+    sjekk_frist: bool = False            # fristen er ikke funnet noe sted -> merket «Sjekk frist»
 
     # --- Interne felt: brukes underveis, men skrives ikke til jobs.json ---
     tekst: str = ""                  # hele annonseteksten, brukes til filtrering
@@ -57,6 +62,9 @@ class Annonse:
     # Hvorfor annonsen fikk «Sjekk krav» (til filterloggen).
     # default_factory gir hver annonse sin egen liste (ikke én felles).
     sjekk_krav_grunner: list[str] = field(default_factory=list)
+    # E-postvarsler: adressen til samme stilling hos en annen kilde (NAV/Jobindex). Finnes den
+    # annonsen i lista, fjernes e-poststillingen som duplikat selv om titlene er litt ulike.
+    samme_som: str | None = None
 
     def til_dict(self) -> dict:
         """Gjør annonsen om til en ordbok med bare de offentlige feltene."""

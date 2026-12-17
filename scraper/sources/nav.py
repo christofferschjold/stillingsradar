@@ -41,6 +41,8 @@ MAKS_SIDER = 300         # sikkerhetsgrense per kjøring (60 dager er ca. 150 si
 SOKEORD = ["*internship*", "*sommerjobb*", "*sommerstudent*", "*vikar*", "*midlertidig*", "*student*"]
 
 _token: str | None = None   # huskes mellom forespørslene i samme kjøring
+# Indeksen fra denne kjøringen (brukes av e-postvarslene). None hvis NAV ikke er lest.
+SISTE_INDEKS: dict | None = None
 
 
 # ---------------------------------------------------------------- Token
@@ -104,8 +106,13 @@ def lag_kandidatfilter():
     return er_kandidat
 
 
-def oppdater_kandidater(kandidater: dict, items: list[dict], er_kandidat) -> None:
-    """Går gjennom én side i feeden: legger til nye kandidater og fjerner de som ikke er det lenger."""
+def oppdater_kandidater(kandidater: dict, items: list[dict], er_kandidat,
+                        indeks: dict | None = None) -> None:
+    """Går gjennom én side i feeden: legger til nye kandidater og fjerner de som ikke er det lenger.
+
+    indeks (valgfri): alle AKTIVE annonser i Oslo-området, {uuid: [tittel, arbeidsgiver]}.
+    Brukes til å finne detaljer for stillinger fra e-postvarslene (scraper/sources/epostvarsler.py).
+    """
     for item in items:
         o = item["_feed_entry"]
         if er_kandidat(o):
@@ -114,9 +121,49 @@ def oppdater_kandidater(kandidater: dict, items: list[dict], er_kandidat) -> Non
         else:
             # Ble inaktiv, flyttet fra Oslo eller fikk ny tittel -> ikke kandidat lenger.
             kandidater.pop(o["uuid"], None)
+        if indeks is not None:
+            if o.get("status") == "ACTIVE" and (o.get("municipal") or "").upper() in INDEKS_KOMMUNER:
+                indeks[o["uuid"]] = [o.get("title"), o.get("businessName")]
+            else:
+                indeks.pop(o["uuid"], None)
 
 
-def les_feed(klient: Klient, tilstand: dict, er_kandidat, naa: datetime) -> int:
+# ---------------------------------------------------------------- Indeks til e-postvarslene
+
+INDEKS_STI = TILSTAND_STI.parent / "nav_indeks.json"
+# Oslo-området (e-postvarslene regner disse som Oslo). Tom/ukjent kommune tas også med.
+INDEKS_KOMMUNER = {"OSLO", "BÆRUM", "ASKER", "LILLESTRØM", "LØRENSKOG", "NORDRE FOLLO", "", "?"}
+
+
+def les_indeks(sti: Path = INDEKS_STI) -> dict | None:
+    """{uuid: [tittel, arbeidsgiver]}, eller None hvis indeksen ikke er bygd ennå."""
+    if not sti.exists():
+        return None
+    return json.loads(sti.read_text(encoding="utf-8"))["annonser"]
+
+
+def skriv_indeks(indeks: dict, sti: Path = INDEKS_STI) -> None:
+    # Én annonse per linje, så endringene mellom kjøringene blir små i git.
+    linjer = [f"  {json.dumps(u)}: {json.dumps(v, ensure_ascii=False)}" for u, v in sorted(indeks.items())]
+    tekst = '{"annonser": {\n' + ",\n".join(linjer) + "\n}}\n"
+    sti.parent.mkdir(parents=True, exist_ok=True)
+    sti.write_text(tekst, encoding="utf-8", newline="\n")
+
+
+def bygg_indeks(klient: Klient, naa: datetime, sti: Path = INDEKS_STI) -> dict:
+    """Engangsjobb: leser feeden STARTDAGER tilbake og lager indeksen. Senere holdes den
+    oppdatert av den vanlige lesingen (les_feed), så dette skjer bare når fila mangler."""
+    tilstand = {"neste_url": None, "kandidater": {}}
+    indeks: dict = {}
+    print(f"  Bygger NAV-indeksen for e-postvarslene (engangsjobb, {STARTDAGER} dager tilbake) …")
+    les_feed(klient, tilstand, lambda o: False, naa, indeks, maks_sider=MAKS_SIDER * 2)
+    skriv_indeks(indeks, sti)
+    print(f"  NAV-indeksen har {len(indeks)} aktive annonser i Oslo-området")
+    return indeks
+
+
+def les_feed(klient: Klient, tilstand: dict, er_kandidat, naa: datetime,
+             indeks: dict | None = None, maks_sider: int = MAKS_SIDER) -> int:
     """Leser feeden fra der vi slapp (eller STARTDAGER tilbake) til slutten. Returnerer antall sider."""
     url = tilstand["neste_url"]
     ekstra = None
@@ -126,9 +173,9 @@ def les_feed(klient: Klient, tilstand: dict, er_kandidat, naa: datetime) -> int:
         ekstra = {"If-Modified-Since": format_datetime(start)}
         url = "/api/v1/feed"
 
-    for sider in range(1, MAKS_SIDER + 1):
+    for sider in range(1, maks_sider + 1):
         side = klient.hent_json(BASE + url, headers=_hoder(klient, ekstra))
-        oppdater_kandidater(tilstand["kandidater"], side["items"], er_kandidat)
+        oppdater_kandidater(tilstand["kandidater"], side["items"], er_kandidat, indeks)
         # Den siste siden kan få flere oppføringer senere, så neste gang leser vi den igjen.
         tilstand["neste_url"] = f"/api/v1/feed/{side['id']}"
         if not side.get("next_id"):
@@ -136,21 +183,38 @@ def les_feed(klient: Klient, tilstand: dict, er_kandidat, naa: datetime) -> int:
         url, ekstra = side["next_url"], None
         if sider % 25 == 0:
             print(f"  … lest {sider} sider av feeden")
-    print(f"  Stoppet etter {MAKS_SIDER} sider (fortsetter neste kjøring)")
-    return MAKS_SIDER
+    print(f"  Stoppet etter {maks_sider} sider (fortsetter neste kjøring)")
+    return maks_sider
 
 
 def hent(klient: Klient | None = None, tilstand_sti: Path = TILSTAND_STI,
-         naa: datetime | None = None) -> list[Annonse]:
-    """Oppdaterer kandidatene fra feeden og gjør dem om til annonser (detaljene hentes senere)."""
+         naa: datetime | None = None, indeks_sti: Path | None = None) -> list[Annonse]:
+    """Oppdaterer kandidatene fra feeden og gjør dem om til annonser (detaljene hentes senere).
+
+    Indeksen til e-postvarslene oppdateres i samme lesing (ingen ekstra kall). Mangler
+    indeksfila, bygges den først (én gang). Testene sender tilstand_sti uten indeks_sti,
+    og da røres ikke indeksen.
+    """
+    global SISTE_INDEKS
     klient = klient or Klient()
+    naa = naa or naa_oslo()
+    if indeks_sti is None and tilstand_sti == TILSTAND_STI:
+        indeks_sti = INDEKS_STI
+    indeks = None
+    if indeks_sti is not None:
+        indeks = les_indeks(indeks_sti)
+        if indeks is None:
+            indeks = bygg_indeks(klient, naa, indeks_sti)
     tilstand = les_tilstand(tilstand_sti)
     er_kandidat = lag_kandidatfilter()
     # Rydd i kandidater fra før reglene ble endret (feeden viser bare nye endringer).
     tilstand["kandidater"] = {u: k for u, k in tilstand["kandidater"].items()
                               if er_kandidat.tittel_ok(k["tittel"])}
-    sider = les_feed(klient, tilstand, er_kandidat, naa or naa_oslo())
+    sider = les_feed(klient, tilstand, er_kandidat, naa, indeks)
     skriv_tilstand(tilstand, tilstand_sti)
+    if indeks is not None:
+        skriv_indeks(indeks, indeks_sti)
+        SISTE_INDEKS = indeks
     print(f"  Leste {sider} side(r) av feeden. Kandidater i Oslo: {len(tilstand['kandidater'])}")
     return [
         Annonse(

@@ -11,6 +11,7 @@ Treffene ligger som JSON («Stash») i siden, med frist, sted og et kort utdrag.
 Vi åpner ikke annonsesidene og lagrer ikke hele annonser.
 """
 
+import copy
 import json
 import re
 from datetime import datetime, timedelta
@@ -39,13 +40,21 @@ SOK = [
 ]
 
 
+# Alle treffene fra denne kjøringen, før filtrering (kopier). E-postvarslene for København
+# slår opp frist og tekst her, uten ekstra kall mot Jobindex.
+SISTE_TREFF: list[Annonse] = []
+
+
 def hent(klient: Klient | None = None) -> list[Annonse]:
     """Kjører alle søkene og returnerer hver annonse én gang."""
+    global SISTE_TREFF
     klient = klient or Klient()
     annonser: dict[str, Annonse] = {}
     for sok in SOK:
         for a in tolk_side(klient.hent(lag_url(sok)).text):
             annonser.setdefault(a.url, a)       # beholder den første hvis den finnes fra før
+    # copy.copy: filtreringen endrer annonsene, men oppslaget skal se dem slik Jobindex ga dem.
+    SISTE_TREFF = [copy.copy(a) for a in annonser.values()]
     return list(annonser.values())
 
 

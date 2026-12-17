@@ -22,6 +22,7 @@ og valgfritt (hvis lista ikke har alt vi trenger):
 """
 
 import json
+import os
 import sys
 from collections import Counter
 from datetime import datetime
@@ -34,6 +35,7 @@ from scraper.datoer import er_utlopt, naa_oslo, vis_frist
 from scraper.filtrering import alle_brudd, anvend, forfilter, forklar_sjekk_krav, last_regler, vurder
 from scraper.modell import Annonse
 from scraper.nett import Klient
+from scraper.sources import epostvarsler
 
 
 def kjor(kilder=None, naa: datetime | None = None,
@@ -76,22 +78,37 @@ def kjor(kilder=None, naa: datetime | None = None,
     feilet: list[str] = []
     kildestatus: dict[str, str] = {}
 
+    hopp_over = _hopp_over()
+    beholdes: list[str] = []          # kilder som feilet eller ble hoppet over: forrige annonser beholdes
+    epost_forkastet: list[tuple[Annonse, str]] = []
     for kilde in kilder:
         navn = kilde.KILDE
         print(f"\n== {navn} ==")
+        if _kildenavn(kilde) in hopp_over:
+            # Startet manuelt uten denne kilden (HOPP_OVER), f.eks. når Jobindex har fått sine kjøringer.
+            print("  Hoppet over i denne kjøringen (HOPP_OVER). Forrige annonser beholdes.")
+            kildestatus[navn] = "hoppet over"
+            beholdes.append(navn)
+            continue
         try:
             annonser = kilde.hent(klient)
         except Exception as feil:   # én kilde som feiler, skal ikke stoppe de andre
             print(f"  FEIL: {type(feil).__name__}: {feil}")
             feilet.append(navn)
+            beholdes.append(navn)
             kildestatus[navn] = "feil"
             continue
-        kildestatus[navn] = "ok"
+        # E-postvarslene kan selv melde «hoppet over» (mangler innlogging), men gir likevel
+        # stillingene vi har fra før.
+        kildestatus[navn] = getattr(kilde, "status", "ok")
         totalt_hentet += len(annonser)
         print(f"  Hentet fra lista: {len(annonser)}")
         grunner = Counter()
         for a in annonser:
-            grunn = _vurder_en(a, kilde, regler, klient, cache, naa)
+            if hasattr(kilde, "behandle"):         # e-postvarslene har egne regler og eget oppslag
+                grunn = kilde.behandle(a, regler, klient, cache, naa)
+            else:
+                grunn = _vurder_en(a, kilde, regler, klient, cache, naa)
             grunner[_kategori(grunn)] += 1
             logg.append({
                 "kilde": navn, "tittel": a.tittel, "url": a.url, "frist": a.frist,
@@ -100,6 +117,8 @@ def kjor(kilder=None, naa: datetime | None = None,
             })
             if grunn is None:
                 med.append(a)
+            elif hasattr(kilde, "behandle"):
+                epost_forkastet.append((a, grunn))
             else:
                 forkastede.append((a, grunn))
         for g, antall in grunner.most_common():
@@ -108,29 +127,38 @@ def kjor(kilder=None, naa: datetime | None = None,
     print(f"\nForespørsler totalt: {klient.antall}  "
           f"(annonsesider: {cache.nye} nye, {cache.treff} fra cache)")
     cache.skriv()
-    if totalt_hentet == 0:
+    hoppet_over = [n for n in beholdes if kildestatus.get(n) == "hoppet over"]
+    if totalt_hentet == 0 and not hoppet_over:
         # Alle kildene feilet eller var tomme – trolig en feil hos oss. Behold forrige jobs.json.
         print(f"Ingen annonser hentet fra noen kilde. {jobs_sti.name} er IKKE endret.")
         lagring.skriv_nye([], naa, nye_sti)      # ingen nye nå, så forrige varsel ikke sendes på nytt
         return med
 
-    # Kilder som feilet: behold annonsene deres fra forrige kjøring (hvis ikke utløpt).
-    if feilet:
-        forrige = _forrige_annonser(jobs_sti, feilet, naa)
-        print(f"Beholdt {len(forrige)} annonser fra forrige kjøring for: {', '.join(feilet)}")
+    # Kilder som feilet eller ble hoppet over: behold annonsene deres fra forrige kjøring (hvis ikke utløpt).
+    if beholdes:
+        forrige = _forrige_annonser(jobs_sti, beholdes, naa)
+        print(f"Beholdt {len(forrige)} annonser fra forrige kjøring for: {', '.join(beholdes)}")
         for a in forrige:
             logg.append({"kilde": a.kilde, "tittel": a.tittel, "url": a.url, "frist": a.frist,
                          "status": "med", "grunn": None, "sjekk_krav": [],
-                         "merknad": "Fra forrige kjøring (kilden svarte ikke)"})
+                         "merknad": "Fra forrige kjøring (kilden svarte ikke eller ble hoppet over)"})
         med += forrige
 
     # Dedup på tvers av kilder, stabil id og «først sett».
     med, duplikater = dedup(med)
+    # E-poststillinger som er samme stilling som en NAV- eller Jobindex-annonse i lista
+    # (funnet ved oppslaget, selv om titlene er litt ulike), vises bare én gang.
+    i_lista = {a.url: a for a in med}
+    for a in [a for a in med if a.samme_som and a.samme_som in i_lista and a.samme_som != a.url]:
+        med.remove(a)
+        duplikater.append((i_lista[a.samme_som], a))
     logg_per_url = {rad["url"]: rad for rad in logg}
     for beholdt, fjernet in duplikater:
         rad = logg_per_url[fjernet.url]
         rad["status"] = "ut"
         rad["grunn"] = f"Duplikat av {beholdt.kilde}: {beholdt.url}"
+        if fjernet.kilde.endswith("(e-postvarsel)"):
+            epost_forkastet.append((fjernet, f"Duplikat av {beholdt.kilde}: «{beholdt.tittel}»"))
     print(f"Duplikater slått sammen: {len(duplikater)}")
     for beholdt, fjernet in duplikater:
         print(f"  «{fjernet.tittel}» ({fjernet.kilde}) -> beholdt fra {beholdt.kilde}")
@@ -148,11 +176,44 @@ def kjor(kilder=None, naa: datetime | None = None,
     lagring.skriv_filterlogg(logg, naa, logg_sti)
     nye = lagring.skriv_nye(med, naa, nye_sti)
     lagring.skriv_nye_24t(med, naa, nye_24t_sti)
-    lagring.skriv_forkastet(_forkastet_rader(forkastede, regler, naa), naa, b.navn, forkastet_sti)
+    epost_kilder = [k for k in kilder if hasattr(k, "behandle")]
+    uten_karriereside = sorted({s for k in epost_kilder for s in k.kjoring.uten_karriereside
+                                if any(a.selskap == s for a in med)}) if epost_kilder else []
+    lagring.skriv_forkastet(_forkastet_rader(forkastede, regler, naa), naa, b.navn, forkastet_sti,
+                            epost_rader=[{"tittel": a.tittel, "selskap": a.selskap, "kilde": a.kilde,
+                                          "url": a.url, "brudd": [g]} for a, g in epost_forkastet],
+                            uten_karriereside=uten_karriereside if epost_kilder else None)
     print(f"Lagret {len(med)} annonser i {jobs_sti} ({len(nye)} nye i denne kjøringen)")
+    if epost_kilder:
+        _skriv_epostrapport(med, epost_forkastet, uten_karriereside)
     if feilet:
         print(f"OBS: {', '.join(feilet)} feilet – meta.alle_kilder_ok er False.")
     return med
+
+
+def _skriv_epostrapport(med: list[Annonse], forkastet: list[tuple[Annonse, str]],
+                        uten_karriereside: list[str]) -> None:
+    """Hvilke e-poststillinger som kom med og hvilke som ble fjernet (til loggen)."""
+    fra_epost = [a for a in med if a.kilde.endswith("(e-postvarsel)")]
+    print(f"\nFra e-postvarslene: {len(fra_epost)} med, {len(forkastet)} fjernet")
+    for a in fra_epost:
+        detaljer = f"detaljer fra {a.detaljer_kilde}" if a.detaljer_kilde else "Sjekk frist"
+        print(f"  MED: {a.tittel} – {a.selskap or 'Ikke oppgitt'} ({a.kilde}; {detaljer})")
+    for a, grunn in forkastet:
+        print(f"  UT:  {a.tittel} – {a.selskap or 'Ikke oppgitt'} ({a.kilde}): {grunn}")
+    if uten_karriereside:
+        print("  Fant ikke karriereside: " + ", ".join(uten_karriereside))
+
+
+def _kildenavn(kilde) -> str:
+    """Kortnavnet til HOPP_OVER: modulnavnet («jobindex») eller kildens eget navn."""
+    navn = getattr(kilde, "navn", None) or getattr(kilde, "__name__", None) or kilde.KILDE
+    return navn.rsplit(".", 1)[-1].lower()
+
+
+def _hopp_over() -> set[str]:
+    """Kilder som skal hoppes over i denne kjøringen: HOPP_OVER=jobindex (kommaseparert)."""
+    return {d.strip().lower() for d in os.environ.get("HOPP_OVER", "").split(",") if d.strip()}
 
 
 def _forkastet_rader(forkastede: list[tuple[Annonse, str]], regler, naa: datetime) -> list[dict]:
@@ -244,3 +305,5 @@ if __name__ == "__main__":
         resultat = kjor(by=by)
         if resultat:
             skriv_topp(resultat)
+    # E-postvarslene deles av byene; lageret skrives når alle byene er ferdige.
+    epostvarsler.avslutt()

@@ -59,10 +59,23 @@ Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved try
 | Næringslivsutvalget NHHS | https://www.nu.nhhs.no/jobs/ | Frist står i listen. Type, sted og oppstart må hentes fra annonsesiden. Mange irrelevante annonser. |
 | NNU CBS | https://nnu-cbs.dk/nyheter/ | Nyeste først, merket «Aktiv» eller «Utgått». Ta bare med «Aktiv». Frist og sted står bare på annonsesiden. |
 | NAV / arbeidsplassen.no | Åpent stillingsfeed-API (pam-stilling-feed.nav.no) | Gir frist og full tekst direkte. Filtreres lokalt på Oslo og søkeordene internship, sommerjobb, sommerstudent, vikar, midlertidig og student. |
+| LinkedIn (e-postvarsel) og FINN (e-postvarsel) | Mine jobbvarsler i Gmail (etiketten «LINKEDIN / FINN») | Se «E-postvarsler» under. Begge byene. LinkedIn- og FINN-sidene åpnes aldri. |
+
+**E-postvarsler** (scraper/epost.py, scraper/sources/epostvarsler.py, scraper/arbeidsgiver.py):
+
+- Hver kjøring leser e-postene fra de siste 3 dagene i etiketten via IMAP (imap.gmail.com), med GitHub-hemmelighetene `GMAIL_USER` og `GMAIL_APP_PASSWORD`. Bare lesetilgang: mappa åpnes skrivebeskyttet, og innholdet hentes uten å merke e-posten som lest. Ingenting slettes, flyttes eller endres.
+- Avsender fra linkedin.com (jobbvarsler) går til LinkedIn-tolkeren, avsender fra finn.no (jobbvarsler) til FINN-tolkeren. Andre e-poster i etiketten (FINN Torget, kvitteringer, meldinger) leses ikke videre. Fra hver stilling hentes tittel, selskap, sted og lenke. Lenkene renses til `https://www.linkedin.com/jobs/view/<id>` og `https://www.finn.no/job/ad/<id>`.
+- Stedet sorterer stillingen til Oslo (Oslo-området, også Bærum, Lysaker, Asker o.l.) eller København (Storkøbenhavn, også Frederiksberg, Ballerup, Hvidovre, Taastrup o.l., selv om LinkedIn skriver «København, Midtjylland»). Andre steder droppes.
+- Ingen e-postinnhold lagres. data/epostvarsler.json har bare de ferdige stillingsfeltene, detaljene vi fant, og en SHA-256-hash av Message-ID for behandlede e-poster. Stillinger huskes til fristen går ut, eller 30 dager etter siste varsel når fristen ikke er kjent.
+- **Relevans:** Jeg har filtrert selv i varslene, så kravet om at fagområdet står tydelig i tittel eller oppgaver gjelder ikke (`vurder_epost` i filtrering.py). Bare «alltid ut» fjerner dem (`utelukk_tittel`, og `utelukk_tekst` når vi har annonseteksten). Ved tvil: med, med «Sjekk krav» (sjekk_krav-listene og usikkert sted). Stillingstype (fra tittelen), område og kategori settes med de vanlige reglene. Dedup mot alle andre kilder og mot hverandre; finnes samme stilling hos NAV eller Jobindex, vises den versjonen.
+- **Detaljer** (frist, løpende frist, oppstart, kort beskrivelse), første sikre treff: (a) NAV (Oslo: en indeks over aktive annonser i Oslo-området, data/nav_indeks.json, oppdatert av den vanlige feed-lesingen) eller Jobindex-treffene fra samme kjøring (København, ingen ekstra kall). (b) Arbeidsgiverens egen stillingsliste: adressen i config/karrieresider.yaml, ellers offentlige lister hos Greenhouse, Lever, SmartRecruiters og Teamtailor, og karrieresiden på selskapets eget domene. robots.txt sjekkes for hvert nettsted. Ingen søkemotorer. Et treff er sikkert bare når tittelen stemmer tydelig og siden hører til selskapet. (c) Funnet liste lagres i config/karrieresider.yaml (der kan jeg også legge inn selskaper selv).
+- Funnet: kortet viser i tillegg «Se annonse hos arbeidsgiver». Ikke funnet: frist «Ikke oppgitt» og merket «Sjekk frist»; selskapet står under «Fant ikke karriereside» i forkastet-rapporten. Oppslag gjøres bare for stillinger som er nye eller mangler detaljer, maks 12 hos arbeidsgivere per kjøring, og et selskap uten treff prøves igjen etter 7 dager.
+- Mangler hemmelighetene, eller feiler innloggingen, får kildene status «hoppet over», stillingene vi har fra før vises fortsatt, og resten av kjøringen går som vanlig. «Hoppet over» regnes ikke som feil i `meta.alle_kilder_ok` eller i helsesjekken i workflowen.
+- Manuell kjøring uten en kilde: `gh workflow run update.yml -f hopp_over=jobindex`. Kilden får status «hoppet over», og annonsene fra forrige kjøring beholdes.
 
 **Utelatt:**
 
-- FINN Jobb. Vilkårene forbyr automatisk innhenting uten skriftlig tillatelse, så FINN skal ikke scrapes. Dekkes i stedet av lagrede søk med e-postvarsel på FINN, og av knappen «+ Legg til stilling» på nettsiden (se under).
+- FINN Jobb. Vilkårene forbyr automatisk innhenting uten skriftlig tillatelse, så FINN skal ikke scrapes. Dekkes i stedet av lagrede søk med e-postvarsel på FINN (kilden «FINN (e-postvarsel)» over), og av knappen «+ Legg til stilling» på nettsiden (se under).
 
 **Legg til stilling selv:** Over lista vises knappen «+ Legg til stilling». Første steg er bare lenken og knappen «Hent». Da leser Supabase Edge Function-en `hent-annonse` annonsen, og skjemaet vises ferdig utfylt: tittel, selskap, lenke, frist (dato eller «løpende»), sted, oppstart, stillingstype, kategori, område og kort beskrivelse. Felt som ikke ble funnet, står tomme, og en beskjed sier hvilke. Stillingene lagres i Supabase-tabellen `manuelle_jobber` (supabase/manuelle_jobber.sql, bare egne rader). De blandes inn i lista og sorteres som de andre, får merket «Lagt til selv», ✓ og ✗ virker på dem, og de forsvinner når fristen har gått ut.
 
@@ -112,7 +125,9 @@ Hver annonse vises som et kort med:
 - **«Ny»-merke** på annonser som har kommet siden mitt forrige besøk (huskes per enhet)
 - **«Sjekk krav»-merke** der det er relevant, med forklaring i et tooltip
 - **«Lagt til selv»-merke** på stillinger jeg har lagt til
+- **«Sjekk frist»-merke** (samme stil som «Sjekk krav») på stillinger fra e-postvarslene der fristen ikke ble funnet
 - **Knapp: «Se annonse»**, som alltid åpner den originale annonsen i en ny fane
+- **Knapp: «Se annonse hos arbeidsgiver»** på stillinger fra e-postvarslene når arbeidsgiverens egen annonse ble funnet (eller «Se annonse hos NAV / arbeidsplassen.no» / «… hos Jobindex»)
 
 Feltnavnene (Stillingstype, Område, Sted, Oppstart, Søknadsfrist) står i fet skrift. Ingenting står i kursiv.
 

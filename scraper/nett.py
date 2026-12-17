@@ -50,5 +50,16 @@ class Klient:
     def hent_json(self, url: str, params: dict | None = None, headers: dict | None = None):
         return self.hent(url, params, headers).json()
 
+    def post_json(self, url: str, data: dict, headers: dict | None = None):
+        """POST med JSON (bare for offentlige søk som krever det, f.eks. Workday-stillingslister)."""
+        self._vent()
+        try:
+            svar = self.session.post(url, json=data, headers=headers, timeout=self.timeout)
+        finally:
+            self._forrige = time.monotonic()
+            self.antall += 1
+        svar.raise_for_status()
+        return svar.json()
+
     def hent_html(self, url: str, params: dict | None = None) -> BeautifulSoup:
         return BeautifulSoup(self.hent(url, params).text, "lxml")

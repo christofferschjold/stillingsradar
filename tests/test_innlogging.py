@@ -273,6 +273,34 @@ def test_filter_paa_stillingstype(kjor_i_chrome):
     assert lagret == "internship" and valgt == ["Internships"]
 
 
+def test_epostvarsel_sjekk_frist_og_lenke_til_arbeidsgiver(kjor_i_chrome):
+    """E-poststillinger: «Sjekk frist» uten frist, og «Se annonse hos arbeidsgiver» når den ble funnet."""
+    (kortene,), _ = kjor_i_chrome("""
+        const data = { "jobs_oslo.json": [
+          { id: "a", tittel: "Summer Analyst", selskap: "Eksempel ASA", kilde: "LinkedIn (e-postvarsel)",
+            url: "https://www.linkedin.com/jobs/view/1", frist: "2099-01-15", relevans: 1,
+            detaljer_url: "https://eksempel.no/karriere/1", detaljer_kilde: "Arbeidsgiverens nettside", sjekk_frist: false },
+          { id: "b", tittel: "Økonomiassistent", selskap: "Eksempel AS", kilde: "FINN (e-postvarsel)",
+            url: "https://www.finn.no/job/ad/2", frist: null, relevans: 1,
+            detaljer_url: null, detaljer_kilde: null, sjekk_frist: true }] };
+        const ekte = window.fetch;
+        window.fetch = async (u, v) => data[u] ? { ok: true, json: async () => ({ annonser: data[u], meta: {} }) } : ekte(u, v);
+        await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
+        ut.push([...document.querySelectorAll("#liste-aktuelle .kort")].map((k) => ({
+          tittel: k.querySelector("h3").textContent,
+          merker: [...k.querySelectorAll(".merke")].map((m) => [m.textContent, m.className]),
+          lenker: [...k.querySelectorAll(".kort-bunn a")].map((a) => [a.textContent, a.href, a.className]) })));
+    """)
+    analyst = next(k for k in kortene if k["tittel"] == "Summer Analyst")
+    assiststent = next(k for k in kortene if k["tittel"] == "Økonomiassistent")
+    assert analyst["lenker"] == [
+        ["Se annonse hos arbeidsgiver", "https://eksempel.no/karriere/1", "se-annonse knapp glass glass-lys"],
+        ["Se annonse", "https://www.linkedin.com/jobs/view/1", "se-annonse knapp glass glass-lys glass-hoved"]]
+    assert not any(m[0] == "Sjekk frist" for m in analyst["merker"])
+    assert ["Sjekk frist", "merke merke-sjekk"] in assiststent["merker"]     # samme stil som «Sjekk krav»
+    assert [l[0] for l in assiststent["lenker"]] == ["Se annonse"]
+
+
 def test_alle_knapper_og_felt_har_glass_stilen():
     """Designregelen i CLAUDE.md: nye knapper og felt skal bruke den felles glass-stilen."""
     from bs4 import BeautifulSoup

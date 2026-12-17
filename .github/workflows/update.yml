@@ -14,6 +14,11 @@ on:
     - cron: "0 11 * * *"    # 13:00 sommertid
     - cron: "0 12 * * *"    # 13:00 vintertid
   workflow_dispatch:
+    inputs:
+      hopp_over:
+        description: "Kilder som skal hoppes over, kommaseparert (f.eks. jobindex)"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths: ["docs/**"]
@@ -81,6 +86,11 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           NAV_TOKEN: ${{ secrets.NAV_TOKEN }}   # tom til jeg får eget token; da brukes det offentlige
+          # E-postvarslene (bare lesetilgang). Skriptet skriver dem aldri ut. Mangler de, hoppes kilden over.
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # Manuell kjøring: kilder som skal hoppes over (f.eks. «jobindex»). Tom ved planlagte kjøringer.
+          HOPP_OVER: ${{ inputs.hopp_over }}
         run: python -m scraper.main oslo kobenhavn
 
       - name: Kontroller resultatet
@@ -90,16 +100,19 @@ jobs:
             echo "::error::jobs_oslo.json ble ikke oppdatert. Ingen av kildene svarte."
             exit 1
           fi
-          # København har én kilde. Svarer den ikke, skal Oslo likevel lagres, så dette er bare et varsel.
+          # Svarer ingen av Københavns kilder, skal Oslo likevel lagres, så dette er bare et varsel.
           if [ -z "$(git status --porcelain -- docs/jobs_kobenhavn.json)" ]; then
-            echo "::warning::jobs_kobenhavn.json ble ikke oppdatert. Jobindex svarte ikke."
+            echo "::warning::jobs_kobenhavn.json ble ikke oppdatert. Ingen av Københavns kilder svarte."
           fi
           python - <<'PY'
           import json
           for by in ("oslo", "kobenhavn"):
               meta = json.load(open(f"docs/jobs_{by}.json", encoding="utf-8"))["meta"]
               for kilde, status in meta["kilder"].items():
-                  if status != "ok":
+                  if status == "hoppet over":
+                      # Ikke en feil: manuell kjøring uten kilden, eller e-postvarsler uten innlogging.
+                      print(f"::notice::Kilden {kilde} ble hoppet over. Annonsene derfra er beholdt.")
+                  elif status != "ok":
                       print(f"::warning::Kilden {kilde} svarte ikke. Forrige annonser derfra er beholdt.")
           PY
 
@@ -108,7 +121,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Alt som må huskes til neste kjøring.
-          git add docs/jobs_*.json docs/nye_*.json data/forst_sett_*.json data/detaljcache.json data/nav_tilstand.json
+          # epostvarsler.json: bare stillingsfelt og hasher av Message-ID (ikke e-postinnhold).
+          # karrieresider.yaml: adresser til stillingslister som ble funnet (jeg kan også legge til selv).
+          git add docs/jobs_*.json docs/nye_*.json data/forst_sett_*.json data/detaljcache.json \
+                  data/nav_tilstand.json data/nav_indeks.json data/epostvarsler.json config/karrieresider.yaml
           git commit -m "Oppdater annonser $(TZ=Europe/Oslo date '+%d.%m.%Y kl. %H:%M')"
           git pull --rebase origin main      # i tilfelle noe ble pushet mens skriptet kjørte
           git push origin HEAD:main

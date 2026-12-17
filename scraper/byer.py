@@ -11,7 +11,7 @@ Slik legges en ny by til (se også SPEC.md, «København»):
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from scraper.sources import internshipnorge, jobindex, nav, nhhs, nnucbs
+from scraper.sources import epostvarsler, internshipnorge, jobindex, nav, nhhs, nnucbs
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -47,7 +47,9 @@ class By:
         return ROT / "docs" / f"nye_{self.nokkel}_24t.json"
 
 
+# E-postvarslene (LinkedIn og FINN) står sist: de slår opp detaljer i NAV- og Jobindex-dataene
+# fra samme kjøring, så de kildene må være lest først.
 BYER: dict[str, By] = {
-    "oslo": By("oslo", "Oslo", [nnucbs, internshipnorge, nhhs, nav]),
-    "kobenhavn": By("kobenhavn", "København", [jobindex]),
+    "oslo": By("oslo", "Oslo", [nnucbs, internshipnorge, nhhs, nav, *epostvarsler.lag_kilder("oslo")]),
+    "kobenhavn": By("kobenhavn", "København", [jobindex, *epostvarsler.lag_kilder("kobenhavn")]),
 }

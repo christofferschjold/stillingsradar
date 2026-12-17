@@ -5,6 +5,12 @@ PROFIL.md
 data/filterlogg*.json
 data/forkastet_*.md
 
+# Ekte eksempel-e-poster (LinkedIn/FINN) – bare lokalt. Testene bruker anonymiserte
+# kopier i tests/fixtures/epost/.
+eksempler/
+*.eml
+!tests/fixtures/epost/*.eml
+
 # Python-miljø og hurtigbuffer
 .venv/
 __pycache__/

@@ -1,0 +1,56 @@
+From: FINN <agent@finn.no>
+To: Ola Nordmann <ola@example.com>
+Subject: Nye treff i lagret søk: økonomi deltid
+Message-ID: <eksempel-finn-1@example.com>
+Date: Thu, 17 Dec 2026 08:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="SKILLE"
+
+--SKILLE
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hei Ola,
+Vi har funnet 3 nye stillinger i det lagrede søket ditt.
+
+Økonomiassistent (deltid, student)
+Eksempel Regnskap AS
+Oslo
+( https://www.finn.no/job/fulltime/ad.html?finnkode=400000001&utm_source=agent )
+
+Sommerjobb i salg
+Eksempel Handel AS
+Oslo
+( https://www.finn.no/job/ad/400000002?utm_source=agent )
+
+Controller-vikar
+Eksempel Industri AS
+Bærum
+( https://www.finn.no/job/ad/400000003 )
+
+Administrer lagrede søk ( https://www.finn.no/lagrede-sok )
+
+--SKILLE
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Hei Ola, vi har funnet 3 nye stillinger i det lagrede søket ditt.</p>
+<table>
+ <tr><td>
+  <a href="https://www.finn.no/job/fulltime/ad.html?finnkode=400000001&amp;utm_source=agent"><b>Økonomiassistent (deltid, student)</b></a>
+  <p>Eksempel Regnskap AS · Oslo</p>
+ </td></tr>
+ <tr><td>
+  <a href="https://www.finn.no/job/ad/400000002?utm_source=agent"><b>Sommerjobb i salg</b></a>
+  <p>Eksempel Handel AS · Oslo</p>
+ </td></tr>
+ <tr><td>
+  <a href="https://www.finn.no/job/ad/400000003"><b>Controller-vikar</b></a>
+  <p>Eksempel Industri AS · Bærum</p>
+ </td></tr>
+</table>
+<p><a href="https://www.finn.no/lagrede-sok">Administrer lagrede søk</a></p>
+</body></html>
+
+--SKILLE--

@@ -343,6 +343,11 @@ function lagKort(a, status, { naa, forrige }) {
   if (a.manuell) merker.append(el("span", { class: "merke merke-manuell", text: "Lagt til selv" }));
   if (a.lopende_frist) merker.append(el("span", { class: "merke merke-snarest", text: "Søk snarest" }));
   if (a.sjekk_krav) merker.append(sjekkKravMerke(a));
+  // Stillinger fra e-postvarslene der fristen ikke ble funnet hos NAV, Jobindex eller arbeidsgiveren.
+  if (a.sjekk_frist) {
+    merker.append(el("span", { class: "merke merke-sjekk",
+                               title: "Fristen er ikke funnet. Se annonsen.", text: "Sjekk frist" }));
+  }
 
   const hake = el("button", {
     class: "firkant hake glass glass-lys", type: "button",
@@ -371,6 +376,13 @@ function lagKort(a, status, { naa, forrige }) {
   const nt = a.lopende_frist ? null : nedtelling(a.frist, naa);
   if (nt) bunn.append(el("span", { class: `nedtelling ${nt.niva}`, text: nt.tekst }));
   // Bare vanlige nettadresser blir lenker.
+  // E-postvarslene: lenken til arbeidsgiverens egen annonse i tillegg til LinkedIn/FINN.
+  if (/^https?:\/\//i.test(a.detaljer_url || "") && a.detaljer_url !== a.url) {
+    bunn.append(el("a", { class: "se-annonse knapp glass glass-lys", href: a.detaljer_url, target: "_blank",
+                          rel: "noopener noreferrer",
+                          text: a.detaljer_kilde === "Arbeidsgiverens nettside"
+                            ? "Se annonse hos arbeidsgiver" : `Se annonse hos ${a.detaljer_kilde || "arbeidsgiver"}` }));
+  }
   if (/^https?:\/\//i.test(a.url || "")) {
     bunn.append(el("a", { class: "se-annonse knapp glass glass-lys glass-hoved", href: a.url, target: "_blank",
                           rel: "noopener noreferrer", text: "Se annonse" }));

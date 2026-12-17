@@ -263,7 +263,11 @@ def test_byene_har_egne_datafiler():
     assert BYER["oslo"].jobs_sti.name == "jobs_oslo.json"
     assert BYER["kobenhavn"].jobs_sti.name == "jobs_kobenhavn.json"
     assert BYER["oslo"].forst_sett_sti.name == "forst_sett_oslo.json"
-    assert [k.KILDE for k in BYER["kobenhavn"].kilder] == ["Jobindex"]
+    assert [k.KILDE for k in BYER["kobenhavn"].kilder] == [
+        "Jobindex", "LinkedIn (e-postvarsel)", "FINN (e-postvarsel)"]
+    # E-postvarslene står sist, etter kildene de slår opp detaljer i (NAV og Jobindex).
+    assert [k.KILDE for k in BYER["oslo"].kilder][-3:] == [
+        "NAV / arbeidsplassen.no", "LinkedIn (e-postvarsel)", "FINN (e-postvarsel)"]
 
 
 def test_ingen_annonser_endrer_ikke_jobs_json(tmp_path):

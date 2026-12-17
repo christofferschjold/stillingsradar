@@ -1,0 +1,14 @@
+# Karrieresider: hvor stillingslista til hvert selskap ligger (til e-postvarslene).
+#
+# Når en stilling fra LinkedIn- eller FINN-varslene kommer med på siden, leter skriptet etter
+# den samme stillingen hos arbeidsgiveren for å finne frist, oppstart og beskrivelse.
+# Finner det stillingen, legges adressen til lista nederst her automatisk, så neste kjøring
+# går rett dit.
+#
+# Du kan også legge til selskaper selv (se «Fant ikke karriereside» i forkastet-rapporten):
+#   "Selskapsnavn": https://adressen-til-stillingslista
+#
+# Navnet sammenlignes uten «AS», «ASA», «A/S» o.l. og uten store bokstaver.
+# Adressen kan være en vanlig karriereside, eller en liste hos Teamtailor, Workday
+# (…myworkdayjobs.com/<side>), Greenhouse, Lever, SmartRecruiters, Jobylon, ReachMee, Webcruiter o.l.
+# robots.txt respekteres alltid, og LinkedIn og FINN åpnes aldri.
