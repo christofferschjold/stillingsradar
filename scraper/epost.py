@@ -145,18 +145,27 @@ def tolk_linkedin(tekst: str | None, html: str | None) -> list[Stilling]:
 
 
 def _linkedin_tekst(tekst: str) -> list[Stilling]:
-    """Ren tekst: blokker skilt med «-----». Hver blokk: tittel, selskap, sted, … «Vis stilling: <lenke>»."""
+    """Ren tekst: tittel, selskap, sted, …, «Vis stilling: <lenke>», og «-----» mellom stillingene.
+
+    Vi går linje for linje: linjene siden forrige skillelinje (eller forrige stillingslenke)
+    hører til stillingen med neste lenke. E-post via IMAP har Windows-linjeskift (\\r\\n),
+    så de gjøres om til \\n først.
+    """
     stillinger = []
-    for blokk in re.split(r"\n-{5,}\n", tekst):
-        lenke = None
-        for m in re.finditer(r"https?://\S+", blokk):
-            if lenke := rens_linkedin(m[0]):
-                break
-        if not lenke:
+    buffer: list[str] = []
+    for raa in tekst.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        linje = re.sub(r"\s+", " ", raa).strip()
+        if re.fullmatch(r"-{5,}", linje):
+            buffer = []                       # ny blokk
             continue
-        linjer = [l for l in _linjer(re.sub(r"https?://\S+", "", blokk)) if l]
+        lenke = next((l for m in re.finditer(r"https?://\S+", linje) if (l := rens_linkedin(m[0]))), None)
+        if lenke is None:
+            if linje and "http" not in linje:
+                buffer.append(linje)
+            continue
         # Innledningen («Stillingsvarselet er opprettet: … .») er hele setninger; de tas bort.
-        innhold = [l for l in linjer if not _LI_STOY.match(l) and not _er_setning(l)]
+        innhold = [l for l in buffer if not _LI_STOY.match(l) and not _er_setning(l) and not l.endswith(":")]
+        buffer = []
         if len(innhold) < 2:
             continue
         innhold = innhold[-3:]       # de tre linjene rett før lenken: tittel, selskap, sted
@@ -179,7 +188,7 @@ def tolk_finn(tekst: str | None, html: str | None) -> list[Stilling]:
 def _finn_tekst(tekst: str) -> list[Stilling]:
     """Ren tekst: linjene før hver stillingslenke er tittel, selskap og sted."""
     stillinger = []
-    linjer = tekst.splitlines()
+    linjer = tekst.replace("\r\n", "\n").splitlines()
     forrige_slutt = 0
     for i, linje in enumerate(linjer):
         for m in re.finditer(r"https?://\S+", linje):

@@ -83,6 +83,19 @@ def test_tolk_linkedin():
     ]
 
 
+def test_tolk_linkedin_med_windows_linjeskift():
+    # E-post via IMAP har \r\n. Første versjon av tolkeren laget da én falsk «stilling» av bunnteksten.
+    m = melding("linkedin.eml")
+    tekst = next(d.get_content() for d in m.walk() if d.get_content_type() == "text/plain")
+    tekst = tekst.replace("\r\n", "\n").replace("\n", "\r\n")
+    s = epost.tolk_linkedin(tekst, None)
+    assert [x.tittel for x in s] == ["Studentermedhjælper i Finance", "Student Assistant – Group Finance",
+                                     "Student Assistant – Marketing", "Summer Analyst 2027",
+                                     "Studentassistent økonomi"]
+    assert s[0].sted == "København, Midtjylland, Danmark"
+    assert not any("Administrer" in (x.selskap or "") or x.tittel.endswith(".") for x in s)
+
+
 def test_tolk_finn_html_og_tekst():
     m = melding("finn.eml")
     fra_html = epost.tolk_melding(m, "finn")
