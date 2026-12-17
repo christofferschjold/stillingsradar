@@ -1,12 +1,14 @@
 {
-  "sist_oppdatert": "2026-12-17T18:32:57+01:00",
+  "sist_oppdatert": "2026-12-18T00:50:42+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
       "NNU CBS": "ok",
       "Internship Norge": "ok",
       "Næringslivsutvalget NHHS": "ok",
-      "NAV / arbeidsplassen.no": "ok"
+      "NAV / arbeidsplassen.no": "ok",
+      "LinkedIn (e-postvarsel)": "ok",
+      "FINN (e-postvarsel)": "ok"
     }
   },
   "annonser": [
@@ -30,7 +32,10 @@
         "Arbeidsperiode ikke oppgitt",
         "Nevner tekniske ferdigheter: «power bi»"
       ],
-      "relevans": 17
+      "relevans": 17,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "e215fe577d1a",
@@ -49,7 +54,10 @@
       "publisert": "2026-11-18",
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
-      "relevans": 12
+      "relevans": 12,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "499290b4de85",
@@ -72,7 +80,10 @@
         "Arbeidsperiode ikke oppgitt",
         "Nevner utdanningskrav eller studieår: «master», «bachelorgrad»"
       ],
-      "relevans": 9
+      "relevans": 9,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "9a2d3e0c555a",
@@ -94,7 +105,10 @@
         "Usikkert om avdelingen er innen fagområdet",
         "Nevner utdanningskrav eller studieår: «master», «bachelorgrad», «karakterutskrift»"
       ],
-      "relevans": 6
+      "relevans": 6,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "5619fb63f5b6",
@@ -116,7 +130,10 @@
         "Bredt sommerinternship. Treffet er: «Strategi, forretningsutvikling»",
         "Nevner utdanningskrav eller studieår: «masterløp», «karakterutskrift»"
       ],
-      "relevans": 19
+      "relevans": 19,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "4fa2ba9cf490",
@@ -138,7 +155,35 @@
         "Bredt sommerinternship. Treffet er: «Økonomi, regnskap, finans»",
         "Nevner utdanningskrav eller studieår: «master», «karakterutskrift»"
       ],
-      "relevans": 16
+      "relevans": 16,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
+    },
+    {
+      "id": "ec6453084083",
+      "tittel": "Vi søker 100 sommerstudenter fra nord til sør!",
+      "selskap": "Statens vegvesen",
+      "stillingstype": "Sommerjobb",
+      "kategori": "internship",
+      "omrade": "Flere fagområder",
+      "sted": "Oslo, Trondheim, Tromsø, Bergen, Arendal",
+      "oppstart": null,
+      "frist": "2027-01-10",
+      "lopende_frist": false,
+      "kilde": "NAV / arbeidsplassen.no",
+      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/10f432a3-ae03-4a40-b20b-86c3abfd9fd8",
+      "forst_sett": "2026-11-27T04:37:00+01:00",
+      "publisert": "2026-10-30",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Bredt sommerinternship. Treffet er: «Yrke: Bygg og anlegg / Ingeniør bygg; Bygg og anlegg / …»",
+        "Nevner utdanningskrav eller studieår: «masterstudent»"
+      ],
+      "relevans": 6,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "53052a3386af",
@@ -157,7 +202,10 @@
       "publisert": "2026-12-15",
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
-      "relevans": 3
+      "relevans": 3,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "6f50ee509eb9",
@@ -178,7 +226,10 @@
       "sjekk_krav_forklaring": [
         "Nevner utdanningskrav eller studieår: «master», «master's», «bachelor's degree»"
       ],
-      "relevans": 6
+      "relevans": 6,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     }
   ]
 }
