@@ -1,6 +1,6 @@
 """Byene Stillingsradar dekker. Hver by har egne kilder, egne stedsregler og egne datafiler.
 
-Slik legges en ny by til (se også SPEC.md, «København (kommer senere)»):
+Slik legges en ny by til (se også SPEC.md, «København»):
 1. Lag config/byer/<nøkkel>.yaml med «navn» og «sted» (by/usikker), og ev. regler
    som skal overstyre de felles reglene i config/filters.yaml.
 2. Lag kildene i scraper/sources/ (én modul per kilde, samme datamodell).
@@ -11,7 +11,7 @@ Slik legges en ny by til (se også SPEC.md, «København (kommer senere)»):
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from scraper.sources import internshipnorge, nav, nhhs, nnucbs
+from scraper.sources import internshipnorge, jobindex, nav, nhhs, nnucbs
 
 ROT = Path(__file__).resolve().parent.parent
 
@@ -49,6 +49,5 @@ class By:
 
 BYER: dict[str, By] = {
     "oslo": By("oslo", "Oslo", [nnucbs, internshipnorge, nhhs, nav]),
-    # Ingen kilder ennå. Skriptet skriver en tom docs/jobs_kobenhavn.json.
-    "kobenhavn": By("kobenhavn", "København", []),
+    "kobenhavn": By("kobenhavn", "København", [jobindex]),
 }

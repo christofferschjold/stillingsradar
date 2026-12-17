@@ -252,7 +252,7 @@ def test_nye_tommes_naar_alle_kildene_feiler(tmp_path):
 
 def test_by_uten_kilder_skriver_tom_datafil(tmp_path):
     jobs = tmp_path / "jobs_kobenhavn.json"
-    assert kjor(naa=NAA, jobs_sti=jobs, by="kobenhavn") == []
+    assert kjor([], naa=NAA, jobs_sti=jobs, by="kobenhavn") == []
     data = json.loads(jobs.read_text(encoding="utf-8"))
     assert data == {"sist_oppdatert": "2026-11-27T13:00:00+01:00",
                     "meta": {"alle_kilder_ok": False, "kilder": {}}, "annonser": []}
@@ -263,7 +263,7 @@ def test_byene_har_egne_datafiler():
     assert BYER["oslo"].jobs_sti.name == "jobs_oslo.json"
     assert BYER["kobenhavn"].jobs_sti.name == "jobs_kobenhavn.json"
     assert BYER["oslo"].forst_sett_sti.name == "forst_sett_oslo.json"
-    assert BYER["kobenhavn"].kilder == []
+    assert [k.KILDE for k in BYER["kobenhavn"].kilder] == ["Jobindex"]
 
 
 def test_ingen_annonser_endrer_ikke_jobs_json(tmp_path):

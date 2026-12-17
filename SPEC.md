@@ -19,7 +19,13 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
 
 **Prinsipp:** Heller få og gode stillinger enn mange middelmådige. Ved tvil skal stillingen ut.
 
-**Hovedregel (karriereord):** Tittelen må inneholde minst ett fagord fra listen `karriereord` i config/filters.yaml (f.eks. regnskap, revisjon, finans, analytiker, konsulent, strategi, bank, innkjøp, audit, consulting). «Konsulent» må stå som et helt ord, så «førstekonsulent» treffer ikke.
+**Hovedregel (fagområdet):** Selve stillingen må være innen finans, revisjon, regnskap og controlling, rådgivning, analyse eller forretningsutvikling. At noe er et internship eller en studiejobb, er ikke nok. Annonsen slipper gjennom når ett av disse stemmer:
+
+- Tittelen har et sterkt fagord fra `karriereord` (f.eks. regnskap, revisjon, finans, controller, audit). «Konsulent» må stå som et helt ord, så «førstekonsulent» treffer ikke.
+- Tittelen har et svakt fagord (`svake_tittelord`: rådgiver, konsulent, strategi, analyse …), og annonseteksten nevner minst to ulike ord fra `oppgaveord`.
+- Det er et internship hos et selskap som lever av faget (`kjerneomrader`: revisjon, finans og investering, rådgivning). Hos andre relevante selskaper og bransjer må oppgavene vise faget.
+
+Usikre tilfeller skal ut. De står i forkastet-rapporten med «Usikkert fagområde: …». Marketing, kommunikasjon, salg, HR, IT, jus, bistand, logistikk, butikk, undervisning, design og administrasjon er alltid ute. «Sekretariat» i tittelen er ute, med mindre tittelen også har et tydelig fagord.
 
 **Unntak for internships:** Internships, sommerstudent-, vinterinternship- og praksisstillinger slipper gjennom uten fagord i tittelen hvis kildens bransje er økonomi, finans eller rådgivning, eller hvis selskapet står i listen `relevante_selskaper` (Big Four og andre revisjonsselskaper, strategi- og rådgivningsselskaper, banker, investeringsselskaper, store energi- og industriselskaper).
 
@@ -41,7 +47,7 @@ Profilen står i PROFIL.md (lokal, ikke i repoet). Nøkkelordreglene som bygger 
 - Graduate-, nyutdannet- og traineestillinger (ofte med fast oppstart etter endt utdanning). De utelukkes ikke, men merkes, slik config/filters.yaml gjør.
 - Vikariater og midlertidige stillinger (ikke sommer- eller vinterinternship) der ingen dato for arbeidsperioden er oppgitt.
 - Stedet er usikkert eller mangler.
-- Brede sommerinternships uten fagord i tittelen, hos selskaper som ikke står i `relevante_selskaper` (f.eks. BAMA, Statsbygg). De slipper gjennom når annonseteksten nevner minst tre ulike fagord (økonomi, innkjøp, analyse, forretningsutvikling …) og flere fagord enn tekniske ord. Rene IT-, ingeniør- og laboratorieinternships faller fortsatt ut.
+- Brede sommerinternships (flere prosjekter hos samme arbeidsgiver, f.eks. BAMA, Statsbygg, Oslobygg): med når minst ett prosjekt eller én fagretning i annonsen er innen fagområdene (`bredt_sommerinternship`), ellers ute. Området er «Flere fagområder», og «Sjekk krav» viser linja som ga treff.
 
 Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved trykk på mobil), f.eks. «Nevner utdanningskrav eller studieår: «master»». Forklaringene er gruppenavnene i `sjekk_krav` i config/filters.yaml.
 
@@ -96,7 +102,7 @@ Hver annonse vises som et kort med:
 - **Selskap**
 - **«Lagt ut i dag»**, **«Lagt ut i går»** eller **«Lagt ut for X dager siden»**: kildens publiseringsdato når den finnes (Internship Norge, NAV, NNU CBS), ellers når annonsen ble sett første gang. For stillinger jeg har lagt til selv: datoen jeg la dem inn.
 - **Stillingstype** (internship, sommerjobb, vikariat osv.). «Internship» når tittelen inneholder internship, summer intern, sommerintern eller «intern» som eget ord, men ikke internrevisor, internrevisjon, internkontroll, internasjonal eller «intern revisjon/IT».
-- **Område** (f.eks. Revisjon, Økonomi og regnskap, Finans og investering, Bank og risiko, Rådgivning og strategi, Analyse, Forretningsutvikling, Logistikk og innkjøp, Energi). Hentes fra fagordet i tittelen, ellers fra selskapet i `relevante_selskaper`, ellers fra kildens bransje, men aldri fra annonseteksten. Finnes ingenting, står det «Ikke oppgitt».
+- **Område** (f.eks. Revisjon, Økonomi og regnskap, Finans og investering, Bank og risiko, Rådgivning og strategi, Analyse, Forretningsutvikling). Hentes fra fagordet i tittelen, ellers fra selskapet i `relevante_selskaper`, ellers fra arbeidsoppgavene.
 - **Sted**
 - **Oppstart**
 - **Søknadsfrist**, skrevet som «21. desember 2026, kl. 12:00» (uten klokkeslett vises bare datoen)
@@ -132,8 +138,10 @@ Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de sam
 - Rent og ryddig: lys bakgrunn, god luft, én dempet aksentfarge, moderne skrift.
 - Toppen: tittelen «Schjolds stillingsradar» (også i fanen, med et radarikon som favicon), «Sist oppdatert» og et byvalg med to knapper: **Oslo** (standard) og **København**. Byen bytter uten at siden lastes på nytt, adressen får #oslo eller #kobenhavn (så bokmerker virker), og siste valg huskes på enheten.
 - Over annonsene, til høyre: «Sorter etter: Frist» (standard) eller «Nyeste først» (etter samme dato som «Lagt ut …»; samme dag sorteres etter frist). Valget huskes på enheten.
+- Ved siden av: et filter med **Alle** (standard), **Deltidsstillinger** og **Internships**. Det gjelder «Aktuelle», og telleren følger filteret. Valget huskes på enheten og gjelder begge byene. Kategorien settes i scraper/kategori.py: «internship» (også sommerjobb, praktikant og praktikplass) eller «deltid» (studiejobb, deltid, vikariat og resten).
 - Tre seksjoner: **Aktuelle** (hovedlisten), **Søkt** og **Krysset ut** (sammenfoldet nederst). Søkt og Krysset ut viser bare annonser fra byen som er valgt.
 - Kortene ligger to i bredden på PC og ett på mobil. Kortene i samme rad er like høye. Kilden vises ikke på kortet.
+- Alle knapper og kontroller bruker én felles liquid glass-stil (`.glass` i docs/style.css): mørkt glass oppå bildet, klart hvitt glass på lys bakgrunn, samme høyde og hjørner, og ensfarget reserve for nettlesere uten backdrop-filter.
 - Fungerer på både PC og mobil.
 - Alt på norsk.
 
@@ -141,18 +149,21 @@ Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de sam
 
 - Nettsiden er en statisk side på GitHub Pages (offentlig repo) som leser annonsene fra én fil per by: docs/jobs_oslo.json og docs/jobs_kobenhavn.json. Avhukingene lagres i en gratis Supabase-database med innlogging, slik at de synkes mellom PC og mobil.
 - Supabase-tabell: `job_status(user_id uuid default auth.uid(), job_id text, status text check in ('sokt','krysset_ut'), job jsonb, updated_at timestamptz default now(), primary key (user_id, job_id))`, med RLS for select/insert/update/delete på egne rader. Kolonnen `job` er øyeblikksbildet av annonsen.
-- Et Python-skript kjøres av GitHub Actions (.github/workflows/update.yml) omtrent kl. 00:30 og kl. 13:00 norsk tid, foreløpig bare for Oslo. Det henter, filtrerer og sorterer annonsene og oppdaterer docs/jobs_oslo.json og docs/nye_oslo.json.
+- Et Python-skript kjøres av GitHub Actions (.github/workflows/update.yml) omtrent kl. 00:30 og kl. 13:00 norsk tid, for Oslo og København. Det henter, filtrerer og sorterer annonsene og oppdaterer docs/jobs_<by>.json og docs/nye_<by>.json.
   - Cron går i UTC, så det er to linjer per klokkeslett (sommertid og vintertid). Workflowen ser hvilken linje som startet den og slipper bare gjennom den som passer med Oslo-tid.
   - Datafilene som må huskes til neste gang (docs/jobs_*, docs/nye_*, data/forst_sett_*, data/detaljcache.json, data/nav_tilstand.json) committes, og siden publiseres i samme kjøring.
-  - Rapporten over forkastede annonser ligger som artefaktet «forkastet_oslo» på kjøringen i 14 dager.
+  - Rapporten over forkastede annonser ligger som artefaktene «forkastet_oslo» og «forkastet_kobenhavn» på kjøringen i 14 dager.
   - Et lite oppslag mot Supabase i hver kjøring holder gratisprosjektet i gang.
   - En push som endrer docs/ publiserer siden uten å spørre kildene.
 - Adresse: https://christofferschjold.github.io/stillingsradar/. Siden er offentlig, men skjult for søkemotorer med `noindex` (og docs/robots.txt).
 - Kontaktopplysninger (e-post og telefon) fjernes fra annonsetekstene før de lagres i cachen, fordi repoet er offentlig.
 
-## København (kommer senere)
+## København
 
-København-knappen finnes allerede på nettsiden og viser meldingen «København-delen er under arbeid. Kildene legges til senere.» Skriptet skriver en tom docs/jobs_kobenhavn.json ved hver kjøring.
+- **Hva:** studiejobber, internships og praktikplasser i København og omegn, innen de samme fagområdene som Oslo. Arbeidsperiode-regelen gjelder ikke. Faste heltidsstillinger, graduate- og traineeprogrammer er ute.
+- **Regler:** config/byer/kobenhavn.yaml har egne danske og engelske ordlister. De erstatter de felles og påvirker ikke Oslo. Danske titler sier ofte bare avdelingen, så tydelige arbeidsoppgaver holder også uten fagord i tittelen (`uten_tittelord`).
+- **Kilde: Jobindex** (scraper/sources/jobindex.py). robots.txt tillater ett område og ett søk på opptil to ord, men ikke sidetall. Vi bruker derfor flere smale søk og får maks 20 treff per søk. Bare utdraget fra trefflista brukes.
+- **Ikke brukt** (sjekket 17.12.2026): The Hub (vilkårene krever skriftlig samtykke, som er etterspurt), Graduateland (er nå JobTeaser, som forbyr automatisk henting), Jobnet (ingen dokumentert API eller vilkår for gjenbruk), CBS CareerGate (krever innlogging) og LinkedIn (forbyr automatisk henting).
 
 Slik er flere byer bygd opp:
 
@@ -163,20 +174,12 @@ Slik er flere byer bygd opp:
 | Data | data/detaljcache.json | docs/jobs_<by>.json, data/forst_sett_<by>.json, data/filterlogg_<by>.json (gitignorert) |
 | Nettside | docs/app.js, style.css | én oppføring i BYER i docs/app.js |
 
-**Slik legges København (eller en annen by) til:**
+**Slik legges en ny by til:**
 
-1. **Stedsregler:** Gå gjennom config/byer/kobenhavn.yaml. `navn` vises i «Ikke København: …». `sted.by` er ord som betyr «i byen» (københavn, frederiksberg, bydeler), og `sted.usikker` er ord som gir «Sjekk krav» (danmark, remote, nabokommuner).
-2. **Egne filterregler (valgfritt):** Alle nøkler fra config/filters.yaml kan legges i byens fil, og erstatter da hele den felles nøkkelen for den byen. Aktuelle kandidater:
-   - `relevante_selskaper` med danske selskaper (Big Four i Danmark, Danske Bank, Nordea, Maersk, Novo Nordisk osv.);
-   - `karriereord` med danske ord (regnskab, revision, økonomi, finans, rådgivning, analytiker, «studentermedhjælper»);
-   - `stillingstype` med danske typer (studiejob, studentermedhjælper, praktik, sommerpraktik).
-
-   Lister erstattes i sin helhet, så kopier den felles lista og bygg videre på den.
-3. **Kilder:** Lag én modul per kilde i scraper/sources/ (f.eks. `jobindex.py`, `cbs_career.py`, `graduateland.py`). Alle kildene returnerer samme datamodell (`Annonse`) og følger reglene i CLAUDE.md: høflig User-Agent, pause, cache for annonsesider og fixtures i tests/fixtures/<kilde>/.
-4. **Registrer byen:** Legg kildene inn i `BYER["kobenhavn"]` i scraper/byer.py.
-5. **Nettsiden:** Fjern `underArbeid` fra København i `BYER` i docs/app.js, og øk versjonsnummeret (`?v=`) i docs/index.html.
-6. **Test og kjør:** Kjør `python -m pytest` og `python -m scraper.main kobenhavn`, og se gjennom data/filterlogg_kobenhavn.json.
-7. **Workflow:** Endre `python -m scraper.main oslo` til `python -m scraper.main` (alle byer) i .github/workflows/update.yml. Workflowen committer allerede alle `docs/jobs_*.json` og `data/forst_sett_*.json`.
+1. Lag config/byer/<by>.yaml med `navn` og `sted`. Andre nøkler fra config/filters.yaml kan legges i samme fil, og erstatter da hele den felles nøkkelen for den byen.
+2. Lag kildene i scraper/sources/ (samme datamodell og regler som i CLAUDE.md), og registrer byen i scraper/byer.py.
+3. Legg byen til i `BYER` i docs/app.js, og øk `?v=` i docs/index.html.
+4. Legg byen til i .github/workflows/update.yml, og kjør testene.
 
 Datoformat og tidssone er de samme (Europe/Oslo og Europe/Copenhagen har samme tid).
 

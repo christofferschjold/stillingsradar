@@ -22,7 +22,7 @@ _METADATA = re.compile(r"^(bransje|stillingstittel|yrke|omfang):", re.I)
 
 # Overskrifter over avsnittet om arbeidsoppgaver.
 _OPPGAVER = re.compile(
-    r"arbeidsoppgave|hovedoppgave|(dine|viktigste|ansvar og) oppgaver|ansvarsområde|"
+    r"arbejdsopgave|dine opgaver|ansvarsområder|arbeidsoppgave|hovedoppgave|(dine|viktigste|ansvar og) oppgaver|ansvarsområde|"
     r"(skal du|du skal) gjøre|(vil|skal|kan|får) (du )?(få )?jobbe med|"
     r"responsibilities|what you.ll do|what you will do|your tasks|key tasks", re.I)
 # «Om stillingen» er nest best: ofte litt innledning før oppgavene.
@@ -35,13 +35,13 @@ _NESTE_DEL = re.compile(
     r"about (us|you)|who you are|who we|why |what you.ll bring|how to apply|what we", re.I)
 # I løpende tekst uten overskrifter: setninger som forteller hva man skal gjøre.
 _OM_ARBEIDET = re.compile(
-    r"\bdu (får|vil|skal|kommer til å)\b|\b(vil|får|skal) du\b|oppgave|\bbistå|jobbe med|som (summer )?intern\b|"
+    r"\bdu (får|vil|skal|bliver|kommer til (å|at))\b|\bopgave|\b(vil|får|skal) du\b|oppgave|\bbistå|jobbe med|som (summer )?intern\b|"
     r"you will|you.ll|responsib|\btasks\b", re.I)
 
 # Setninger med dette handler om kontakt eller nevner en person.
 _KONTAKT = re.compile(
     r"kontakt(e|er|person)?\b|fjernet\]|spørsmål (om|til|vedr)|\btlf|telefon|\bmobil\b|e-?post|\bmail|@|https?:|www\.|"
-    r"jeg heter|mitt navn|my name|\bcontact|questions|\bring\b|\bhilsen\b|regards|send (din )?søknad", re.I)
+    r"spørgsmål|\bsend din ansøgning|jeg hedder|mit navn|jeg heter|mitt navn|my name|\bcontact|questions|\bring\b|\bhilsen\b|regards|send (din )?søknad", re.I)
 
 # Ord med stor forbokstav som ikke er personnavn, selv om de står etter hverandre.
 _IKKE_NAVN = set("""
@@ -53,6 +53,7 @@ _IKKE_NAVN = set("""
     januar februar mars april mai juni juli august september oktober november desember
     january february march may june july october december monday friday
     as asa ab sa kf sf the and our we you your this in at as for with to of i vi du som hos har vil er
+    københavn danmark danmarks dansk danske styrelsen ministeriet januar marts maj du dit dine vores til en et er hos
     med på for til fra og av om ved din ditt dine vår våre vårt den det de dette her hver når hva
 """.split())
 _STORT_ORD = r"[^\W\d_a-zæøå][^\W\d_]*(?:['’\-][^\W\d_]+)*"

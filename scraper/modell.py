@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 # Feltene som skrives til docs/jobs.json, i fast rekkefølge (se CLAUDE.md).
 DATAMODELL_FELT = (
-    "id", "tittel", "selskap", "stillingstype", "omrade", "sted", "oppstart",
+    "id", "tittel", "selskap", "stillingstype", "kategori", "omrade", "sted", "oppstart",
     "frist", "lopende_frist", "kilde", "url", "forst_sett", "publisert",
     "sjekk_krav", "sjekk_krav_forklaring", "relevans",
 )
@@ -23,7 +23,8 @@ class Annonse:
     url: str                         # lenke til den originale annonsen
     selskap: str | None = None
     stillingstype: str | None = None # f.eks. «Sommerinternship» (slik kilden skriver det)
-    omrade: str | None = None        # utledes fra relevansgruppen i filtrering.py
+    kategori: str | None = None      # «internship» eller «deltid» (scraper/kategori.py), til filteret på siden
+    omrade: str | None = None        # fagområdet (vurder_fag i filtrering.py)
     sted: str | None = None
     oppstart: str | None = None      # fritekst, f.eks. «Juni 2027»
     # Frist i ISO 8601: «2026-12-21» (bare dato) eller «2026-12-21T12:00:00+01:00».

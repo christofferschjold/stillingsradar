@@ -52,7 +52,7 @@ def test_praksis_bare_i_tittel_og_typefelt(regler):
 
 def test_engasjement_folger_arbeidsperiode_regelen(regler):
     assert "engasjement" in {o for o, _ in regler.korttid_typer.monstre}
-    v = vurder(lag("Engasjement som økonomirådgiver",
+    v = vurder(lag("Engasjement i økonomiavdelingen",
                    tekst="Engasjementet varer fra 4. januar til 30. april 2027."), regler)
     assert not v.med
     assert v.grunn == "Arbeidsperiode til 30. april 2027 (etter 28. februar 2027)"
@@ -71,14 +71,9 @@ def test_engasjement_folger_arbeidsperiode_regelen(regler):
     ("Tax Intern", "Økonomi og regnskap"),
     ("Summer Internship – Private Equity", "Finans og investering"),
     ("Summer Intern M&A", "Finans og investering"),
-    ("Risk Analyst Intern", "Bank og risiko"),             # Bank og risiko før Analyse
+    ("Credit Risk Analyst Intern", "Bank og risiko"),      # Bank og risiko før Analyse
     ("Sommerjobb i Compliance", "Bank og risiko"),
     ("Business Development Intern", "Forretningsutvikling"),
-    ("Summer Intern 2027 Operations", "Logistikk og innkjøp"),
-    ("Innkjøpsassistent – vikariat", "Logistikk og innkjøp"),
-    ("Summer Internship i BearingPoint sitt Strategy-team!", "Rådgivning og strategi"),
-    ("Konsulent – vikariat", "Rådgivning og strategi"),
-    ("Dataanalytiker – sommerjobb", "Analyse"),
     ("Business Analyst Intern", "Analyse"),
 ])
 def test_karriereord_gir_omrade(regler, tittel, omrade):
@@ -93,23 +88,50 @@ def test_konsulent_er_hele_ordet(regler):
 
 
 def test_vanlig_jobb_uten_fagord_faller_ut(regler):
-    v = vurder(lag("Sommerjobb i kundeservice"), regler)
+    v = vurder(lag("Sommerjobb i parken"), regler)
     assert not v.med and v.grunn == "Ingen karriereord i tittelen"
 
 
-def test_internship_i_relevant_bransje_slipper_gjennom(regler):
-    v = vurder(lag("Summer Internship 2027", bransje="Økonomi og finans"), regler)
-    assert v.med and v.omrade == "Økonomi og regnskap"
-    v = vurder(lag("Visiting Associate, Internship", bransje="Consulting"), regler)
-    assert v.med and v.omrade == "Rådgivning og strategi"
+OPPGAVER = "Du skal jobbe med budsjett, regnskap og verdsettelse."
 
 
-def test_internship_i_relevant_selskap_slipper_gjennom(regler):
+def test_internship_i_relevant_bransje_maa_ha_tydelige_oppgaver(regler):
+    uten = lag("Summer Internship 2027", bransje="Økonomi og finans", tekst="Et spennende internship.")
+    assert vurder(uten, regler).grunn.startswith("Usikkert fagområde")
+    v = vurder(lag("Summer Internship 2027", bransje="Økonomi og finans", tekst=OPPGAVER), regler)
+    assert v.med and v.omrade == "Økonomi og regnskap" and v.fag_fra.startswith("oppgavene")
+
+
+def test_internship_i_selskap_som_lever_av_faget(regler):
     v = vurder(lag("EY søker interns til Elevate@EY | Vinter 2027", selskap="EY",
-                   tekst="Som intern i Elevate@EY blir du en del av revisjonsavdelingen."), regler)
-    assert v.med and v.omrade == "Revisjon"
-    v = vurder(lag("Summer Internship 2027", selskap="Equinor ASA", bransje="Teknologi"), regler)
-    assert v.med and v.omrade == "Energi"
+                   tekst="Som intern i Elevate@EY blir du en del av laget."), regler)
+    assert v.med and v.omrade == "Revisjon" and v.fag_fra == "selskapet (EY)"
+    # Et energiselskap har alle slags internships, så der må oppgavene vise faget.
+    energi = dict(selskap="Equinor ASA", bransje="Teknologi")
+    assert not vurder(lag("Summer Internship 2027", **energi), regler).med
+    assert vurder(lag("Summer Internship 2027", tekst=OPPGAVER, **energi), regler).med
+
+
+@pytest.mark.parametrize("tittel", ["Rådgiver – vikariat", "Konsulent – vikariat", "Strategi – engasjement",
+                                    "Dataanalytiker – sommerjobb", "Commercial vikar"])
+def test_svake_tittelord_maa_stottes_av_oppgavene(regler, tittel):
+    v = vurder(lag(tittel, tekst="Du jobber med planer etter plan- og bygningsloven."), regler)
+    assert not v.med and v.grunn.startswith("Usikkert fagområde")
+    assert vurder(lag(tittel, tekst=OPPGAVER + " Periode: januar–februar 2027."), regler).med
+
+
+@pytest.mark.parametrize("by", ["oslo", "kobenhavn"])
+@pytest.mark.parametrize("tittel", [
+    "Marketing Internship Finance", "HR Intern Finance", "Sales Intern, Banking", "Legal Intern, Compliance",
+    "IT support student, Finance", "Logistics Student Assistant, Finance", "Recruitment Intern, Audit"])
+def test_alltid_ut_selv_med_fagord(by, tittel):
+    v = vurder(lag(tittel, sted="Oslo" if by == "oslo" else "København"), last_regler(by=by))
+    assert not v.med and v.grunn.startswith("Tittel: ")
+
+
+def test_sales_and_trading_er_finans(regler):
+    v = vurder(lag("Summer Internship – Sales & Trading", selskap="Pareto Securities"), regler)
+    assert v.med and v.omrade == "Finans og investering"
 
 
 def test_selskap_kommer_foran_bransje_for_omrade(regler):
@@ -155,13 +177,10 @@ def test_unntaket_gjelder_bare_internships(regler):
     assert not v.med and v.grunn == "Ingen karriereord i tittelen"
 
 
-def test_omrade_aldri_fra_annonseteksten(regler):
+def test_omrade_fra_selskapet_foran_oppgavene(regler):
     v = vurder(lag("Summer Internship 2027", selskap="EY",
-                   tekst="Du jobber med finans, bank og strategi."), regler)
-    assert v.omrade == "Revisjon"                 # fra selskapet, ikke teksten
-    v = vurder(lag("Summer Internship 2027", bransje="Økonomi og finans",
-                   tekst="Du jobber med strategi."), regler)
-    assert v.omrade == "Økonomi og regnskap"      # fra bransjen, ikke teksten
+                   tekst="Du jobber med investering og private equity."), regler)
+    assert v.omrade == "Revisjon"
 
 
 def test_fast_stilling_fra_kilden_utelukkes(regler):
@@ -270,12 +289,12 @@ def test_utelukk_tekst_typografisk_apostrof(regler):
     ("Jordmor Barselavdeling Oslo - Sommervikariat", "jordmor"),
     ("Sykepleierstudenter ønskes som tilkallingsvikarer", "sykepleier*"),
     ("Er du 3. års barnevern-, vernepleie- eller sosionomstudent?", "vernepleie*"),
-    ("Barnehagelærer- Vikariat", "barnehagelærer*"),
+    ("Barnehagelærer- Vikariat", "*lærer"),
     ("Pedagogisk leder - 60% vikariat", "pedagogisk leder"),
     ("Ergoterapeut 1 Vikariat", "ergoterapeut*"),
     ("Fysioterapeut 1- Vikariater", "fysioterapeut*"),
     ("Bioingeniører til spennende vikaroppdrag", "bioingeniør*"),
-    ("Tannhelsesekretær Vikariat", "*helsesekretær*"),
+    ("Tannhelsesekretær Vikariat", "*sekretær"),
     ("Fastlegevikariater i Innlandet", "fastlege*"),
     ("Tannlegevikar", "tannlege*"),
     ("Barne- og ungdomspsykiater søkes til vikariater", "*psykiater*"),
@@ -290,19 +309,18 @@ def test_helse_og_fagstillinger_utelukkes(regler, tittel, ord_):
 
 
 @pytest.mark.parametrize("tittel", [
-    "Lærervikariat - Lindeberg skole",
     "Vikariat. Stilling som assistent i Holmenkollen",
     "Renholdsmedarbeider (tilkallingsvikar) søkes til Oslo",
     "Vikariat som pedagogisk medhjelper",
     "Miljøarbeider/skoleassistent - vikariat",
     "Tilkallingsvikar til Realfag",
 ])
-def test_lærervikar_assistent_og_renhold_utelukkes_ikke(regler, tittel):
+def test_assistent_og_renhold_utelukkes_ikke_i_forfilteret(regler, tittel):
     assert forfilter_tittel(tittel, regler) is None
 
 
 def test_ingen_stillingstype(regler):
-    v = vurder(lag("Butikkmedarbeider"), regler)
+    v = vurder(lag("Medarbeider"), regler)
     assert not v.med and v.grunn == "Ingen aktuell stillingstype"
 
 
@@ -466,37 +484,6 @@ def test_kildemerknader_gir_sjekk_krav(regler):
     assert vurder(a, regler).sjekk_krav_grunner == v.sjekk_krav_grunner   # dobles ikke
 
 
-# --- Brede sommerinternships (punkt 2) ---
-
-BRED_TEKST = ("Som sommerstudent jobber du med prosjekter innen økonomi, innkjøp og logistikk, "
-              "forretningsutvikling og analyse. Noen prosjekter handler om IT.")
-
-
-def test_bredt_sommerinternship_slipper_gjennom_med_sjekk_krav(regler):
-    v = vurder(lag("Søk Summer Internship i BAMA!", selskap="BAMA Gruppen AS",
-                   bransje="Teknologi", tekst=BRED_TEKST), regler)
-    assert v.med
-    assert "Bredt sommerinternship – sjekk at prosjektene passer" in v.sjekk_krav_grunner
-    assert v.omrade is None                      # område aldri fra teksten
-
-
-def test_rent_teknisk_sommerinternship_faller_ut(regler):
-    tekst = ("Du jobber med software, maskinlæring og infrastruktur sammen med ingeniører. "
-             "Noe økonomi og analyse.")
-    v = vurder(lag("Summer Internship 2027", selskap="Tenix", bransje="Ingeniør", tekst=tekst), regler)
-    assert not v.med and v.grunn == "Internship uten relevant bransje eller selskap"
-
-
-def test_bredt_gjelder_bare_sommerinternships(regler):
-    v = vurder(lag("Product and go-to-market internship", bransje="Teknologi", tekst=BRED_TEKST), regler)
-    assert not v.med
-
-
-def test_for_faa_fagord_i_teksten(regler):
-    v = vurder(lag("Summer Internship 2027", bransje="Ingeniør", tekst="Litt økonomi og analyse."), regler)
-    assert not v.med
-
-
 # --- Forklaring av «Sjekk krav» (punkt 7) ---
 
 def test_forklar_sjekk_krav(regler):
@@ -534,14 +521,59 @@ def test_alle_brudd_nesten_kvalifisert(regler):
 
 # --- Byer ---
 
-def test_kobenhavn_har_egne_stedsregler():
-    r = last_regler(by="kobenhavn")
-    assert r.bynavn == "København"
-    assert vurder(lag("Audit Intern", sted="København K"), r).med
-    assert vurder(lag("Audit Intern", sted="Kongens Lyngby"), r).sjekk_krav_grunner == [
-        "Usikkert sted: Kongens Lyngby"]
-    v = vurder(lag("Audit Intern", sted="Oslo"), r)
+@pytest.fixture(scope="module")
+def kbh():
+    return last_regler(by="kobenhavn")
+
+
+def test_kobenhavn_har_egne_stedsregler(kbh):
+    assert kbh.bynavn == "København"
+    for sted in ("København K", "Kongens Lyngby", "Ballerup", "Kastrup"):
+        assert vurder(lag("Audit Internship", sted=sted), kbh).sjekk_krav_grunner == []
+    assert vurder(lag("Audit Internship", sted="Danmark"), kbh).sjekk_krav_grunner == ["Usikkert sted: Danmark"]
+    v = vurder(lag("Audit Internship", sted="Oslo"), kbh)
     assert not v.med and v.grunn == "Ikke København: Oslo"
+
+
+@pytest.mark.parametrize("tittel, omrade", [
+    ("Studentermedhjælper til Business Controlling", "Økonomi og regnskap"),
+    ("Studentermedhjælper til Økonomiafdelingen", "Økonomi og regnskap"),
+    ("Studentermedhjælper til Intern Revision", "Revisjon"),
+    ("Student Assistant, Corporate Finance", "Finans og investering"),
+    ("Summer Internship 2027 – M&A", "Finans og investering"),
+    ("Sommerpraktikant i revision", "Revisjon"),
+    ("Revisorpraktikant", "Revisjon"),
+    ("Praktikplads i regnskab", "Økonomi og regnskap"),
+    ("Finance Internship", "Finans og investering"),
+    ("Studentermedhjælper til AML og Compliance", "Bank og risiko"),
+])
+def test_kobenhavn_studiejobber_og_praktik_i_faget(kbh, tittel, omrade):
+    v = vurder(lag(tittel, sted="København"), kbh)
+    assert v.med and v.omrade == omrade, v.grunn
+
+
+@pytest.mark.parametrize("tittel", [
+    "Studentermedhjælper til frontservice", "Humanitarian Intern Finance", "Praktikant til klimadiplomati",
+    "Student Assistant, Digital Assurance", "Studentermedhjælper til analyse og koordination",
+    "Finance Graduate Programme", "Trainee i revision", "Student Assistant - CMC Investment Project Office",
+    "Økonomi- og Indenrigsministeriet søger studenter", "Controller", "Intern revisor"])
+def test_kobenhavn_usikre_og_uaktuelle_faller_ut(kbh, tittel):
+    assert not vurder(lag(tittel, sted="København"), kbh).med
+
+
+def test_kobenhavn_tydelige_oppgaver_holder_uten_fagord_i_tittelen(kbh):
+    tekst = "Du analyserer virksomheders regnskaber og arbejder med virksomhedsøkonomi."
+    a = lag("Studentermedhjælper til politisk afdeling", sted="København", tekst=tekst)
+    v = vurder(a, kbh)
+    assert v.med and v.omrade == "Økonomi og regnskap"
+    ngo = lag("Student Assistant", sted="København", selskap="Dansk Flygtningehjælp", tekst=tekst)
+    assert vurder(ngo, kbh).grunn.startswith("Usikkert fagområde")
+
+
+def test_kobenhavn_har_ingen_arbeidsperiode_regel(kbh, regler):
+    tekst = "Periode: 1. februar 2027 – 31. december 2027."
+    assert vurder(lag("Studentermedhjælper i regnskab", sted="København", tekst=tekst), kbh).med
+    assert not vurder(lag("Vikariat i regnskap", tekst="Periode: 1. februar 2027 – 31. desember 2027."), regler).med
 
 
 def test_byens_fil_overstyrer_felles_regler(tmp_path):
@@ -571,3 +603,60 @@ def test_anvend_skriver_til_annonsen(regler):
     assert "sjekk_krav_grunner" not in a.til_dict()   # interne koder, ikke i jobs.json
     assert "sjekk_krav_forklaring" in a.til_dict()    # de lesbare grunnene er med
     assert "publisert" in a.til_dict()
+
+
+def test_sekretariat_er_ute_uten_tydelig_fagord(kbh):
+    ut = "Tittel: «*sekretariat*»"
+    assert forfilter_tittel("Studentermedhjælper til Dansk Metals Formandssekretariat", kbh) == ut
+    assert forfilter_tittel("Studentermedhjælper til sekretariatet", kbh) == ut
+    for tittel in ("Studentermedhjælper til Økonomisekretariatet", "Studentermedhjælper til regnskab i sekretariatet"):
+        assert forfilter_tittel(tittel, kbh) is None
+        assert vurder(lag(tittel, sted="København"), kbh).med
+
+
+# --- Brede sommerinternships: minst ett prosjekt må være i faget ---
+
+@pytest.mark.parametrize("linje", [
+    "9. Økonomistyring, automatisering og prognose", "Økonomi, regnskap, finans", "Strategi, forretningsutvikling",
+    "Du får erfaring med budsjett, prognoser og lønnsomhet, og lager et verktøy som økonomiteamet skal bruke videre."])
+def test_bredt_sommerinternship_med_prosjekt_i_faget(regler, linje):
+    v = vurder(lag("Summer Internship 2027", selskap="Falsk Bygg", bransje="Bygg",
+                   tekst=f"Vi har flere prosjekter.\nSkyteknologi og DevOps\n{linje}"), regler)
+    assert v.med and v.omrade == "Flere fagområder"
+    assert v.sjekk_krav_grunner[0].startswith("Bredt sommerinternship")
+
+
+@pytest.mark.parametrize("tittel, tekst", [
+    ("Summer Internship 2027", "Vi har flere prosjekter.\nSkyteknologi og DevOps\nByggingeniør"),
+    ("Summer Internship 2027", "Vi har flere prosjekter.\nIndustriell økonomi, prosjektledelse"),
+    ("Summer Internship 2027", "Vi har flere prosjekter.\nNoe økonomi og analyse."),
+    ("Summer Internship 2027", "Økonomi, regnskap, finans"),                   # ikke flere prosjekter
+    ("Product Internship", "Vi har flere prosjekter.\nØkonomi, regnskap, finans"),  # ikke sommer
+])
+def test_bredt_uten_prosjekt_i_faget_er_ute(regler, tittel, tekst):
+    assert not vurder(lag(tittel, selskap="Falsk Bygg", bransje="Bygg", tekst=tekst), regler).med
+
+
+def test_usikker_avdeling_hos_riktig_selskap_gir_sjekk_krav(regler):
+    v = vurder(lag("Søk internship i Commercial-avdelingen", selskap="BDO AS"), regler)
+    assert v.med and v.sjekk_krav_grunner == ["Usikkert om avdelingen er innen fagområdet"]
+    assert vurder(lag("Strategy Internship", selskap="Boston Consulting Group"), regler).sjekk_krav_grunner == []
+
+
+# --- Kategori (filteret på nettsiden) ---
+
+@pytest.mark.parametrize("tittel, type_, kategori", [
+    ("Summer analyst", "Sommerjobb", "internship"),
+    ("Internships", "Internship", "internship"),
+    ("Revisorpraktikanter til januar", "Praktik", "internship"),
+    ("EY Winternship", None, "internship"),
+    ("Finance Intern", None, "internship"),
+    ("Intern controller", "Vikariat", "deltid"),
+    ("Studentermedhjælper til Intern Revision", "Studiejobb", "deltid"),
+    ("Student Assistant, Finance", "Studiejobb", "deltid"),
+    ("Rådgiver økonomi (vikariat)", "Vikariat", "deltid"),
+    ("Revisjonsmedarbeider", "Deltid", "deltid"),
+])
+def test_kategori(tittel, type_, kategori):
+    from scraper.kategori import finn_kategori
+    assert finn_kategori(tittel, type_) == kategori

@@ -13,10 +13,11 @@
 #   3. utelukk_tekst:   treff i hele annonseteksten -> ut.
 #   4. stillingstype:   minst ett treff i tittel, typefelt eller tekst, ellers ut.
 #                       (stillingstype_tittel: bare tittel og typefelt.)
-#   5. karriereord:     HOVEDREGEL. Tittelen må ha minst ett fagord, ellers ut.
-#                       Unntak (internship_unntak): internships slipper gjennom hvis
-#                       kildens bransje er økonomi/finans/rådgivning, eller selskapet
-#                       står i relevante_selskaper.
+#   5. fagområde:       HOVEDREGEL (karriereord + fagkrav). Selve stillingen må være innen
+#                       fagområdene mine. Sterkt fagord i tittelen holder. Svake ord
+#                       («rådgiver», «konsulent», «analyse») må støttes av arbeidsoppgavene.
+#                       Internships: selskapet må leve av faget, eller bransjen/selskapet
+#                       må passe OG arbeidsoppgavene vise det.
 #   6. sjekk_krav:      treff -> med, men merket «Sjekk krav».
 #   6b. mine_trinn:     annonsen oppgir trinn, men ingen av mine -> «Sjekk krav».
 #   7. arbeidsperiode:  vikariat/midlertidig o.l.: sluttdato etter siste_sluttdato -> ut.
@@ -27,8 +28,7 @@
 #   8. relevans:        summen av vektene = relevansscore (brukes ved lik frist).
 #                       type_bonus sjekkes mot tittel og typefelt.
 #
-# Område: gruppen i karriereord som treffer tittelen. Ellers fra selskapet
-# (relevante_selskaper), ellers fra kildens bransje (bransje_omrade). Aldri fra annonseteksten.
+# Område: gruppen i karriereord som treffer tittelen, ellers selskapet, ellers oppgavene.
 #
 # Prinsipp: heller få og gode stillinger enn mange middelmådige. Ved tvil skal stillingen ut.
 #
@@ -72,6 +72,48 @@ utelukk_tittel:
   - "*redaksjon*"
   - "*kokk"
   - bartender
+  # Alltid ut, også når tittelen har et fagord i tillegg
+  - kommunikasjon*
+  - communications
+  - hr
+  - hr-*
+  - "human resources"
+  - rekruttering*
+  - recruit*
+  - "talent acquisition"
+  - salg
+  - salgs*
+  - "*salg"
+  - sales
+  - selger*
+  - "*selger"
+  - kundeservice*
+  - kundebehandler*
+  - "customer service"
+  - "customer success"
+  - "it support*"
+  - "it consult*"
+  - "it operations"
+  - juss*
+  - jus
+  - juridisk*
+  - legal
+  - logistikk*
+  - logistics
+  - warehouse*
+  - teaching
+  - humanitarian*
+  - bistand*
+  - lager*
+  - butikk*
+  - undervisning*
+  - lærer*
+  - "*lærer"
+  - sekretær*
+  - "*sekretær"
+  - administrativ*
+  - resepsjon*
+  - kontormedarbeider*
   # Nivå og fagkrav jeg ikke oppfyller
   - senior*            # også «seniorrådgiver», «Senior Analyst»
   - erfaren
@@ -257,8 +299,6 @@ karriereord:
   Forretningsutvikling: [forretningsutvikl*, forretningsanalyse, "business development",
                          "business developer", "corporate development", kommersiell*,
                          commercial]
-  Logistikk og innkjøp: [logistikk*, logistics, innkjøp*, "*innkjøper", procurement, purchasing,
-                         sourcing, "supply chain", operations, speditør*]
   Rådgivning og strategi: [konsulent, konsulenter, consultant*, consulting, rådgivning*,
                            rådgiver*, "*rådgiver", advisory, advisor*, strategi*, "*strategi",
                            strategy, strategic]
@@ -273,19 +313,54 @@ internship_unntak:
           praksis*, praktikant*, "summer intern*", "winter intern*"]
   bransjer: [Revisjon, Økonomi og regnskap, Finans og investering, Bank og risiko,
              Rådgivning og strategi]
-  # Brede sommerinternships (f.eks. BAMA, Statsbygg): prosjekter i mange fag, også
-  # økonomi, innkjøp, analyse og forretningsutvikling, men tittelen har ikke fagord.
-  # Slipper gjennom med «Sjekk krav» hvis tittel/type sier sommer/summer OG annonseteksten
-  # nevner minst min_fagord ULIKE ord fra karriereord OG flere fagord enn tekniske_ord.
-  # Rene IT-, ingeniør- og laboratorieinternships har få fagord og flere tekniske ord.
-  bredt_sommerinternship:
-    min_fagord: 3
-    tekniske_ord: [software, programvare*, programmering, koding, utvikler*, developer*,
-                   "*ingeniør*", engineer*, engineering, laboratori*, lab, kjemi*, biotek*,
-                   elektro*, maskin*, mekanikk, hardware, embedded, "machine learning",
-                   maskinlæring, "kunstig intelligens", "data science", backend, frontend,
-                   fullstack, geolog*, geofysikk, hydrologi, konstruksjon*, byggteknikk,
-                   vannbehandling, infrastruktur, automasjon, robotikk, fysikk]
+
+# Utelukket i tittelen, med mindre tittelen også har et av ordene i «unntatt».
+utelukk_tittel_med_unntak:
+  ord: ["*sekretariat*"]
+  unntatt: [økonomi*, "*økonomi", regnskap*, finans*, finance, controlling, controller*]
+
+# Brede sommerinternships (flere prosjekter hos samme arbeidsgiver, f.eks. BAMA og Statsbygg).
+# Slipper gjennom med «Sjekk krav» når minst ett prosjekt eller én fagretning er innen fagområdene:
+#   - en kort linje (overskrift eller listepunkt) har et ord fra prosjektord, eller
+#   - en linje har minst to ulike ord fra prosjektord og stotteord.
+# Teksten må også ha et ord fra kjennetegn, så vanlige internships ikke regnes som brede.
+bredt_sommerinternship:
+  kjennetegn: [prosjekter, prosjektene, temaer, fagområder, studieretninger, caser]
+  prosjektord: [økonomistyring*, regnskap*, finans, finansiell*, finance, controlling, controller*, budsjett*,
+                innkjøp*, "kommersiell analyse", "kommersielle analyser", forretningsutvikling,
+                "business development", accounting, procurement]
+  stotteord: [økonomi, prognose*, lønnsomhet*, kommersiell*]
+  ikke: ["industriell økonomi"]      # ingeniørstudium, teller ikke som økonomi
+
+fagkrav:
+  # Fagord som er for brede til å være nok alene i tittelen. Da må arbeidsoppgavene støtte dem.
+  svake_tittelord: [konsulent, konsulenter, consultant*, consulting, rådgivning*, rådgiver*, "*rådgiver",
+                    advisor*, strategi*, "*strategi", strategy, strategic, analyse*, "*analyse",
+                    analytics, "data analyst*", "media analyst*", dataanalyse*, dataanalytiker*,
+                    kommersiell*, commercial, risiko*, risk]
+  # Fraser som inneholder et utelukket ord, men som er riktig fagområde.
+  tittel_fraser_ok: ["sales & trading", "sales and trading"]
+  # Så mange ULIKE ord under må stå i annonseteksten.
+  min_ord: 2
+  # Selskaper i disse gruppene i relevante_selskaper lever av faget, så internships der holder.
+  kjerneomrader: [Revisjon, Finans og investering, Rådgivning og strategi]
+  oppgaveord:
+    Økonomi og regnskap: [regnskap*, årsregnskap*, budsjett*, økonomistyring*, virksomhetsstyring,
+                          controlling, controller*, prognose*, lønnsomhet*, nøkkeltall, accounting,
+                          budgeting, forecast*, "financial reporting"]
+    Finans og investering: [finansiell*, "corporate finance", "financial analysis", "financial model*",
+                            investering*, investment*, verdsettelse*, valuation, kapitalforvaltning,
+                            "asset management", "private equity", "venture capital", "m&a",
+                            transaksjon*, transaction*, "due diligence", treasury, portefølje*, portfolio]
+    Revisjon: [revisjon*, audit*, assurance]
+    Bank og risiko: [risikostyring, "risk management", kreditt*, "credit risk", compliance, kyc, aml,
+                     hvitvasking*]
+    Rådgivning og strategi: ["management consulting", "strategisk rådgivning", "strategy consulting",
+                             "strategic advice", konsulentoppdrag*]
+    Forretningsutvikling: [forretningsutvikling, "business development", "business case*",
+                           forretningsmodell*, "business model*"]
+    Analyse: [forretningsanalyse*, markedsanalyse*, "market analys*", "kommersiell analyse",
+              "commercial analysis", "økonomiske analyser", "business intelligence"]
 
 bransje_omrade:
   # Kildens bransje -> område. Brukes når tittelen ikke har et fagord.
@@ -296,7 +371,6 @@ bransje_omrade:
   Finans og investering: [finans*, finance, investment*, investering*]
   Bank og risiko: [bank*, forsikring*, insurance]
   Rådgivning og strategi: [consulting, konsulent*, rådgivning*, "*rådgivning", strategi*]
-  Logistikk og innkjøp: [logistikk*, logistics, innkjøp*, speditør*, "supply chain"]
   Energi: [energi*, energy, petroleum, olje*, "oil and gas"]
 
 relevante_selskaper:

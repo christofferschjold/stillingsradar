@@ -77,11 +77,11 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Kjør skriptet for Oslo
+      - name: Kjør skriptet for Oslo og København
         env:
           PYTHONUNBUFFERED: "1"
           NAV_TOKEN: ${{ secrets.NAV_TOKEN }}   # tom til jeg får eget token; da brukes det offentlige
-        run: python -m scraper.main oslo
+        run: python -m scraper.main oslo kobenhavn
 
       - name: Kontroller resultatet
         run: |
@@ -90,12 +90,17 @@ jobs:
             echo "::error::jobs_oslo.json ble ikke oppdatert. Ingen av kildene svarte."
             exit 1
           fi
+          # København har én kilde. Svarer den ikke, skal Oslo likevel lagres, så dette er bare et varsel.
+          if [ -z "$(git status --porcelain -- docs/jobs_kobenhavn.json)" ]; then
+            echo "::warning::jobs_kobenhavn.json ble ikke oppdatert. Jobindex svarte ikke."
+          fi
           python - <<'PY'
           import json
-          meta = json.load(open("docs/jobs_oslo.json", encoding="utf-8"))["meta"]
-          for kilde, status in meta["kilder"].items():
-              if status != "ok":
-                  print(f"::warning::Kilden {kilde} svarte ikke. Forrige annonser derfra er beholdt.")
+          for by in ("oslo", "kobenhavn"):
+              meta = json.load(open(f"docs/jobs_{by}.json", encoding="utf-8"))["meta"]
+              for kilde, status in meta["kilder"].items():
+                  if status != "ok":
+                      print(f"::warning::Kilden {kilde} svarte ikke. Forrige annonser derfra er beholdt.")
           PY
 
       - name: Lagre datafilene i repoet
@@ -114,6 +119,15 @@ jobs:
         with:
           name: forkastet_oslo
           path: data/forkastet_oslo.md
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Last opp rapporten for København
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: forkastet_kobenhavn
+          path: data/forkastet_kobenhavn.md
           retention-days: 14
           if-no-files-found: warn
 

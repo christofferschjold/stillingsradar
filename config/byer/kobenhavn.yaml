@@ -1,16 +1,342 @@
-# Byregler for København (under arbeid – ingen kilder ennå, se SPEC.md).
-# Legges over de felles reglene i config/filters.yaml.
+# Regler for København. Nøklene her ERSTATTER samme nøkkel i config/filters.yaml.
+# Oslo påvirkes ikke av noe i denne fila. Annonsene er på dansk og engelsk.
+
 navn: København
 
 sted:
-  # Foreløpig forslag. Gås gjennom når kildene legges til.
-  by: [københavn, kobenhavn, copenhagen, frederiksberg, "københavn k", "københavn v",
-       "københavn ø", "københavn n", "københavn s", nørrebro, østerbro, vesterbro,
-       amager, ørestad, nordhavn, hellerup]
-  usikker: [danmark, denmark, "hele danmark", "flere byer", "multiple cities",
-            "multiple locations", remote, hybrid, lyngby, "kongens lyngby", ballerup,
-            glostrup, hvidovre, gentofte, søborg, herlev]
+  by: [københavn*, kobenhavn, copenhagen, storkøbenhavn, frederiksberg, nørrebro, østerbro, vesterbro,
+       amager, ørestad*, nordhavn, sydhavn*, valby, vanløse, brønshøj, hellerup, gentofte, charlottenlund,
+       klampenborg, søborg, gladsaxe, bagsværd, lyngby, virum, holte, nærum, birkerød, hørsholm,
+       ballerup, skovlunde, måløv, herlev, rødovre, glostrup, albertslund, brøndby*, hvidovre, vallensbæk,
+       ishøj, taastrup, "høje-taastrup", hedehusene, kastrup, tårnby, dragør]
+  usikker: [danmark, denmark, "hele danmark", "flere byer", "flere lokationer", "multiple cities",
+            "multiple locations", remote, hybrid, hillerød, allerød, roskilde, køge, helsingør, greve]
 
-# Senere kan København få egne regler her, f.eks.:
-# utelukk_tittel: [...]          # erstatter hele lista i filters.yaml
-# relevante_selskaper: {...}      # danske selskaper
+utelukk_tittel:
+  # Markedsføring, kommunikasjon og innhold
+  - marketing*
+  - "*marketing"
+  - markedsføring*
+  - some
+  - "some-*"
+  - "sociale medier"
+  - "social media"
+  - content*
+  - kommunikation*
+  - communication*
+  - presse*
+  - pr
+  - seo
+  - sem
+  - influencer*
+  - brand*
+  - e-commerce
+  - webshop*
+  - grafisk*
+  - grafiker*
+  - design*
+  - "*designer"
+  - ux
+  - video*
+  - foto*
+  - journalist*
+  - event*
+  # IT og tekniske fag
+  - "it-*"
+  - "it support*"
+  - "it consult*"
+  - "it operations"
+  - software*
+  - udvikler*
+  - "*udvikler"
+  - developer*
+  - programmør*
+  - "data science"
+  - "data scientist"
+  - "data engineer*"
+  - "machine learning"
+  - "*ingeniør*"
+  - engineer*
+  - cyber*
+  - datalog*
+  - laborant*
+  - laboratori*
+  # Jus og helse
+  - jurist*
+  - juridisk*
+  - jura*
+  - advokat*
+  - legal
+  - lawyer
+  - sygeplej*
+  - læge*
+  - pædagog*
+  - farmaceut*
+  - psykolog*
+  # Salg, HR, NGO, logistikk, undervisning og administrasjon
+  - salg
+  - salgs*
+  - "*salg"
+  - sales
+  - hr
+  - "hr-*"
+  - "human resources"
+  - rekruttering*
+  - recruit*
+  - "talent acquisition"
+  - marcom
+  - humanitarian*
+  - peacebuilding
+  - fundraising
+  - "tech-*"
+  - logistik*
+  - logistics
+  - lager*
+  - warehouse*
+  - undervisning*
+  - underviser*
+  - lærer*
+  - teaching
+  - educational
+  - administration
+  - rejseadministration
+  - administrativ*
+  - administrative
+  - administrator*
+  - "*sekretær"
+  - sekretær*
+  - frontservice
+  - frontdesk
+  - "*reception"
+  - sælger*
+  - "*sælger"
+  - telemarketing
+  - kundeservice*
+  - "customer service"
+  - "customer support"
+  - reception*
+  - butik*
+  # Nivå, fast heltid, graduate og læretid
+  - senior*
+  - erfaren
+  - erfarne
+  - experienced
+  - direktør
+  - director
+  - "head of"
+  - chef
+  - "*chef"
+  - principal
+  - partner
+  - lead
+  - fuldmægtig*
+  - specialkonsulent*
+  - chefkonsulent*
+  - graduate*
+  - trainee*
+  - nyuddannet*
+  - dimittend*
+  - kandidat
+  - "*elev"
+  - elevplads*
+  - lærling*
+  - ph.d*
+  - phd*
+  - postdoc*
+  - fuldtid*
+  - "full-time"
+  - "full time"
+
+utelukk_tekst:
+  - "færdiguddannet kandidat"
+  - "afsluttet kandidatuddannelse"
+  - "afsluttet kandidatgrad"
+  - "krav om kandidatgrad"
+  - "du har en kandidatgrad"
+  - "du er kandidatstuderende"
+  - "minimum 2 års erfaring"
+  - "minimum 3 års erfaring"
+  - "mindst 2 års erfaring"
+  - "mindst 3 års erfaring"
+  - "flere års erfaring"
+  - "flere års relevant erfaring"
+  - "fuldtidsstilling"
+  - "37 timer om ugen"
+  - "37 timer/uge"
+  - "completed master's degree"
+  - "master's degree required"
+  - "master's degree is required"
+  - "several years of experience"
+  - "at least 2 years"
+  - "at least 3 years"
+  - "minimum 2 years"
+  - "minimum 3 years"
+  - "2+ years"
+  - "3+ years"
+  - "5+ years"
+  - "full-time position"
+
+# Bare tittel og typefelt teller. Teksten i faste jobber nevner ofte «student» eller «praktikant».
+stillingstype: []
+stillingstype_tittel:
+  # Internships og praktikplasser. «intern» alene er ikke med, fordi det også er et vanlig
+  # dansk ord («Intern Revision»). Kilden setter typen «Internship» når det betyr internship.
+  - internship*
+  - interns
+  - "*praktikant*"
+  - praktik
+  - praktikplads*
+  - praktikophold*
+  - studentermedhjælp*
+  - studentermedarbejder*
+  - studentmedhjælp*
+  - studentermedhj*
+  - studiejob*
+  - studiemedhjælp*
+  - studentjob*
+  - studenteransat*
+  - studerende
+  - "*studerende"
+  - "stud.merc*"
+  - "student assistant*"
+  - "student worker*"
+  - "student analyst*"
+  - "student consultant*"
+  - "student job*"
+  - "student position*"
+  - "student helper*"
+  - student
+  - students
+  - sommerinternship*
+  - sommerpraktik*
+  - sommerjob*
+  - "summer intern*"
+  - "summer internship*"
+  - "summer analyst*"
+  - "summer associate*"
+  - "summer job*"
+
+sjekk_krav:
+  tittel:
+    "Starter først i 2028 eller senere": ["2028", "2029"]
+    "Tittelen tyder på lederansvar": [leder, teamleder, manager, koordinator, coordinator, ansvarlig]
+    "Tittelen tyder på salg": [salg*, sales]
+    "Tittelen tyder på en teknisk eller faglig retning": [tech*, sql, "power bi", data, hr, payroll, løn]
+  tekst:
+    "Nevner utdanningskrav eller studieår": [kandidatstuderende, "kandidatuddannelse", kandidatgrad,
+        "master's", msc, cand.merc, "gode karakterer", karakterudskrift, gpa, transcript, "final year"]
+    "Nevner krav om erfaring": ["års erfaring", "års relevant erfaring", "proven track record",
+        "year of experience", "years of experience", "extensive experience"]
+    "Nevner tekniske ferdigheter": [python, sql, vba, "power bi", tableau, sap, erp, programmering,
+        coding, programming, navision, "business central"]
+    "Nevner praktiske krav": [kørekort, "egen bil", sikkerhedsgodkend*, "driver's license",
+        "security clearance", weekendarbejde]
+    "Nevner språkkrav": [tysk, svensk, fransk, spansk, finsk, german, swedish, french, spanish, finnish]
+    "Kan være full tid eller provisjon": [fuldtid, provision, provisionsbaseret, commission, "full-time"]
+
+arbeidsperiode:
+  siste_sluttdato: null         # regelen gjelder ikke i København
+  internship_biter: [intern, sommer, summer, praktik]
+  sommer_biter: [sommer, summer]
+
+karriereord:
+  Revisjon: [revision*, "*revision", revisor*, audit*, assurance]
+  Økonomi og regnskap: [økonomi*, "*økonomi", "*økonom", økonomer, regnskab*, "*regnskab", bogholder*,
+                        bogføring*, controller*, "*controller", controlling, accounting, accountant*,
+                        skat, skatte*, moms, tax, vat, debitor*, kreditor*, fakturering, budget*,
+                        "accounts payable", "accounts receivable", årsafslutning]
+  Finans og investering: [finans*, finance, financial, fp&a, investering*, investment*, investor*,
+                          kapitalforvaltning, formueforvaltning, "asset management", "wealth management",
+                          "private equity", "venture capital", equity, aktie*, "m&a", transaktion*,
+                          transaction*, deals, valuation, værdiansættelse, treasury, portefølje*,
+                          portfolio, markets, trading, fondsadministration, pension*]
+  Bank og risiko: [bank*, "*bank", banking, kredit*, credit, risiko*, risk, compliance, kyc, aml,
+                   hvidvask*, "financial crime", forsikring, insurance]
+  Forretningsutvikling: [forretningsudvikl*, forretningsanalyse, "business development",
+                         "business developer", "corporate development", kommerciel*, commercial]
+  Rådgivning og strategi: [konsulent, konsulenter, managementkonsulent*, consultant*, consulting,
+                           rådgivning*, rådgiver*, advisory, strategi*, "*strategi", strategy, strategic]
+  Analyse: [analyse*, "*analyse", "*analyser", analytiker*, "*analytiker", analyst*, analytics,
+            "business analyst", "business intelligence"]
+
+internship_unntak:
+  # Hva som regnes som internship. Fagområdet må stemme i tillegg (se fagkrav).
+  typer: [internship*, interns, "*praktikant*", praktik, praktikplads*, praktikophold*, sommerinternship*,
+          sommerpraktik*, "summer intern*", "summer analyst*", "summer associate*"]
+  bransjer: [Revisjon, Økonomi og regnskap, Finans og investering, Bank og risiko, Rådgivning og strategi]
+
+# Utelukket i tittelen, med mindre tittelen også har et av ordene i «unntatt».
+utelukk_tittel_med_unntak:
+  ord: ["*sekretariat*"]
+  unntatt: [økonomi*, "*økonomi", regnskab*, "*regnskab", finans*, finance, controlling, controller*]
+
+bredt_sommerinternship:
+  kjennetegn: [projekter, projekterne, temaer, fagområder, studieretninger, projects, cases]
+  prosjektord: [økonomistyring*, regnskab*, finans, finansiel*, finance, controlling, controller*, budget*,
+                indkøb*, "kommerciel analyse", "kommercielle analyser", "commercial analysis",
+                forretningsudvikling, "business development", accounting, procurement]
+  stotteord: [økonomi, prognose*, lønsomhed*, kommerciel*, commercial]
+  ikke: ["industriel økonomi"]
+
+fagkrav:
+  # For brede til å være nok alene i tittelen. Da må arbeidsoppgavene støtte dem.
+  svake_tittelord: [økonomi, konsulent, konsulenter, consultant*, consulting, rådgivning*, rådgiver*,
+                    strategi*, "*strategi", strategy, strategic, analyse*, "*analyse", "*analyser",
+                    analytics, "data analyst*", "media analyst*", dataanaly*, kommerciel*, commercial,
+                    risiko*, risk, assurance, pension*, "investment project*", markets, trading, transaktion*]
+  tittel_fraser_ok: ["sales & trading", "sales and trading"]
+  min_ord: 2                 # så mange ULIKE ord under må stå i teksten
+  uten_tittelord: true       # danske titler sier ofte bare avdelingen, så tydelige oppgaver holder
+  # Bistand og NGO: der må fagordet stå i tittelen.
+  ikke_selskap: ["*flygtningehjælp*", "røde kors", "red cross", unicef, undp, unep, "united nations*", wwf,
+                 "red barnet", "læger uden grænser", folkekirkens*, oxfam*, "mellemfolkeligt samvirke", care]
+  kjerneomrader: [Revisjon, Finans og investering, Rådgivning og strategi]
+  oppgaveord:
+    Økonomi og regnskap: [regnskab*, årsregnskab*, bogholderi*, bogføring*, budget*, økonomistyring*,
+                          "økonomisk styring", "økonomiske styring", virksomhedsøkonomi*, økonomisystem*,
+                          controlling*, "*controller", "*controllere", prognose*, nøgletal, accounting,
+                          forecast*, "financial reporting", "month-end"]
+    Finans og investering: [finansiel*, "corporate finance", "financial analysis", "financial model*",
+                            investering*, investment*, værdiansættelse*, valuation, kapitalforvaltning,
+                            "asset management", "private equity", "venture capital", "m&a", transaktion*,
+                            transaction*, "due diligence", treasury, porteføljeforvaltning, "portfolio management"]
+    Revisjon: [revision, revisor*, audit*]
+    Bank og risiko: [risikostyring, "risk management", kreditvurdering*, "credit risk", compliance, kyc, aml,
+                     hvidvask*]
+    Rådgivning og strategi: ["management consulting", "strategisk rådgivning", "strategy consulting",
+                             konsulentopgaver]
+    Forretningsutvikling: [forretningsudvikling, "business development", "business case*",
+                           forretningsmodel*, "business model*"]
+    Analyse: [forretningsanalyse*, markedsanalyse*, "market analys*", "kommerciel analyse",
+              "commercial analysis", "økonomiske analyser", "business intelligence",
+              "analyser af virksomheder", "analyser af konjunkturer"]
+
+relevante_selskaper:
+  Revisjon: [Deloitte, PwC, PricewaterhouseCoopers, EY, "Ernst & Young", KPMG, BDO, "Grant Thornton", RSM,
+             Crowe, "Baker Tilly", Beierholm, Redmark, "Christensen Kjærulff"]
+  Rådgivning og strategi: [McKinsey*, "Boston Consulting Group", BCG, Bain*, Kearney, Accenture,
+                           "Capgemini Invent", "Oliver Wyman", "Implement Consulting*", "Roland Berger",
+                           "Arthur D. Little", "Simon-Kucher*", "Copenhagen Economics", QVARTZ, "Valcon",
+                           "Højbjerre Brauer Schultz", "Damvad*", "Struensee*", "Deloitte Consulting"]
+  Bank og risiko: ["Danske Bank", Nordea, "Jyske Bank", Sydbank, Nykredit, "Realkredit Danmark", "Spar Nord",
+                   "Arbejdernes Landsbank", "Lån & Spar*", "Saxo Bank", "Danmarks Nationalbank",
+                   Nationalbanken, Tryg, Topdanmark, "Alm. Brand", Codan, "Finanstilsynet", SEB, Handelsbanken]
+  Finans og investering: [ATP, PFA, PensionDanmark, Danica, Velliv, PKA, Sampension, Industriens*, AkademikerPension,
+                          "Carnegie", "ABG Sundal Collier", "Axcel", "Polaris", "EQT", "Nordic Capital",
+                          "Copenhagen Infrastructure Partners", "BankInvest", "Novo Holdings", "Maj Invest",
+                          "Nordnet", "Nasdaq", "FSN Capital", "Verdane", "Goldman Sachs", "J.P. Morgan", "VækstFonden", EIFO]
+  Forretningsutvikling: ["A.P. Møller*", Maersk, "Novo Nordisk", Carlsberg, "LEGO*", DSV, "ISS", Pandora, Coloplast]
+  Energi: [Ørsted, Orsted, Energinet, "Andel"]
+
+bransje_omrade: {}
+
+relevans:
+  type_bonus:
+    2: [sommerinternship*, "summer intern*", "summer internship*"]
+  vekt:
+    3: [finans*, finance, financial, controlling, controller*, økonomi*, regnskab*, revision*, audit, accounting,
+        investering*, investment*, "private equity", "m&a", værdiansættelse, valuation, kapitalforvaltning,
+        "asset management", analyse*, analytiker*, analyst, rådgivning*, consulting, konsulent*, strategi*,
+        strategy, forretningsudvikl*, "business development"]
+    2: [bank*, kredit*, credit, risiko*, risk, compliance, kyc, aml, hvidvask*, logistik*, indkøb*, procurement,
+        "supply chain", excel, budget*]

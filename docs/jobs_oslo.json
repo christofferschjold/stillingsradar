@@ -15,6 +15,7 @@
       "tittel": "Rådgiver økonomi og analyse av helsetjenester (vikariat)",
       "selskap": "Økonomi, Oslo kommune, Bydel Vestre Aker",
       "stillingstype": "Vikariat",
+      "kategori": "deltid",
       "omrade": "Økonomi og regnskap",
       "sted": "Oslo",
       "oppstart": null,
@@ -36,6 +37,7 @@
       "tittel": "Internships",
       "selskap": "HitecVision",
       "stillingstype": "Internship",
+      "kategori": "internship",
       "omrade": "Finans og investering",
       "sted": "Stavanger / Oslo",
       "oppstart": null,
@@ -54,6 +56,7 @@
       "tittel": "Revisjonsmedarbeider",
       "selskap": "StudentConsulting (for Halfdan Nitter AS)",
       "stillingstype": "Deltid",
+      "kategori": "deltid",
       "omrade": "Revisjon",
       "sted": "Asker",
       "oppstart": null,
@@ -72,51 +75,11 @@
       "relevans": 9
     },
     {
-      "id": "6a419e5df5e8",
-      "tittel": "Rådgiver i DN Executive Network - Vikariat",
-      "selskap": "DN Media Group AS",
-      "stillingstype": "Vikariat",
-      "omrade": "Rådgivning og strategi",
-      "sted": "Oslo",
-      "oppstart": null,
-      "frist": null,
-      "lopende_frist": true,
-      "kilde": "NAV / arbeidsplassen.no",
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/7ac62758-54fd-43e3-99b0-77c1539ce79c",
-      "forst_sett": "2026-12-17T18:32:57+01:00",
-      "publisert": "2026-12-17",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Arbeidsperiode ikke oppgitt"
-      ],
-      "relevans": 8
-    },
-    {
-      "id": "0c1a43c4bbc3",
-      "tittel": "Rådgiver PKKM - Planavdelingen vikariat",
-      "selskap": "Akershus fylkeskommune",
-      "stillingstype": "Vikariat",
-      "omrade": "Rådgivning og strategi",
-      "sted": "Oslo",
-      "oppstart": null,
-      "frist": "2026-12-26",
-      "lopende_frist": false,
-      "kilde": "NAV / arbeidsplassen.no",
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/3269981d-72a2-4154-bf61-0df850d6dc98",
-      "forst_sett": "2026-12-08T09:23:14+01:00",
-      "publisert": "2026-11-25",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Arbeidsperiode ikke oppgitt",
-        "Nevner utdanningskrav eller studieår: «master»"
-      ],
-      "relevans": 6
-    },
-    {
       "id": "9a2d3e0c555a",
       "tittel": "Gi karrieren et forsprang – søk internship i Commercial avdelingen til BDO",
       "selskap": "BDO AS",
       "stillingstype": "Internship",
+      "kategori": "internship",
       "omrade": "Forretningsutvikling",
       "sted": "Oslo",
       "oppstart": null,
@@ -128,27 +91,8 @@
       "publisert": "2026-12-09",
       "sjekk_krav": true,
       "sjekk_krav_forklaring": [
+        "Usikkert om avdelingen er innen fagområdet",
         "Nevner utdanningskrav eller studieår: «master», «bachelorgrad», «karakterutskrift»"
-      ],
-      "relevans": 6
-    },
-    {
-      "id": "99a596629307",
-      "tittel": "Studentmedarbeider(konsulent)",
-      "selskap": "Justis- og beredskapsdepartementet ",
-      "stillingstype": "Engasjement",
-      "omrade": "Rådgivning og strategi",
-      "sted": "Oslo",
-      "oppstart": null,
-      "frist": "2027-01-08",
-      "lopende_frist": false,
-      "kilde": "NAV / arbeidsplassen.no",
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/912744ce-5125-40bc-94a0-fdd1906aff33",
-      "forst_sett": "2026-12-06T10:57:45+01:00",
-      "publisert": "2026-12-03",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Arbeidsperiode ikke oppgitt"
       ],
       "relevans": 6
     },
@@ -157,7 +101,8 @@
       "tittel": "Summer Internship 2027 - bruk kunnskapen din til å løse utfordringer som betyr noe!",
       "selskap": "Statsbygg",
       "stillingstype": "Internship",
-      "omrade": null,
+      "kategori": "internship",
+      "omrade": "Flere fagområder",
       "sted": "Oslo",
       "oppstart": null,
       "frist": "2027-01-10",
@@ -168,7 +113,7 @@
       "publisert": "2026-10-30",
       "sjekk_krav": true,
       "sjekk_krav_forklaring": [
-        "Bredt sommerinternship – sjekk at prosjektene passer",
+        "Bredt sommerinternship. Treffet er: «Strategi, forretningsutvikling»",
         "Nevner utdanningskrav eller studieår: «masterløp», «karakterutskrift»"
       ],
       "relevans": 19
@@ -178,7 +123,8 @@
       "tittel": "Summer Internship 2027",
       "selskap": "Oslo kommune, Oslobygg KF",
       "stillingstype": "Internship",
-      "omrade": null,
+      "kategori": "internship",
+      "omrade": "Flere fagområder",
       "sted": "Oslo",
       "oppstart": null,
       "frist": "2027-01-10",
@@ -189,7 +135,7 @@
       "publisert": "2026-10-13",
       "sjekk_krav": true,
       "sjekk_krav_forklaring": [
-        "Bredt sommerinternship – sjekk at prosjektene passer",
+        "Bredt sommerinternship. Treffet er: «Økonomi, regnskap, finans»",
         "Nevner utdanningskrav eller studieår: «master», «karakterutskrift»"
       ],
       "relevans": 16
@@ -199,6 +145,7 @@
       "tittel": "Summer analyst",
       "selskap": "Elkem",
       "stillingstype": "Sommerjobb",
+      "kategori": "internship",
       "omrade": "Analyse",
       "sted": "Oslo",
       "oppstart": null,
@@ -217,6 +164,7 @@
       "tittel": "Visiting Associate, Internship, Norway",
       "selskap": "Boston Consulting Group",
       "stillingstype": "Internship",
+      "kategori": "internship",
       "omrade": "Rådgivning og strategi",
       "sted": "Oslo",
       "oppstart": null,
