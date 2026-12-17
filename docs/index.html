@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- ?v=… er et versjonsnummer. Øk det når style.css eller app.js endres,
        så nettleseren henter den nye fila i stedet for en gammel kopi fra hurtigbufferen. -->
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <!-- Vises når du ikke er innlogget. app.js viser ett av skjemaene om gangen. -->
@@ -91,23 +91,23 @@
   <main class="ramme">
     <p id="melding" class="melding" hidden></p>
 
-    <section class="seksjon" aria-labelledby="overskrift-aktuelle">
-      <div class="seksjon-hode">
-        <h2 id="overskrift-aktuelle">Aktuelle <span class="teller" id="teller-aktuelle"></span></h2>
-        <div class="seksjon-verktoy">
+    <section class="seksjon" aria-label="Aktuelle stillinger">
+      <!-- Verktøylinja: sortering til venstre, «Legg til» og filteret til høyre. -->
+      <div class="verktoylinje">
+        <label class="sortering">
+          <span class="sortering-tekst">Sorter etter:</span>
+          <select id="sortering" aria-label="Sorter etter" class="nedtrekk glass glass-lys">
+            <option value="frist">Frist</option>
+            <option value="nyeste">Nyeste først</option>
+          </select>
+        </label>
+        <div class="verktoy-knapper">
           <button type="button" id="legg-til-knapp" class="knapp glass glass-lys">+ Legg til stilling</button>
           <div class="filtervalg segment glass glass-lys" role="group" aria-label="Vis stillingstype">
             <button type="button" class="filter-knapp segment-knapp" data-filter="alle" aria-pressed="true">Alle</button>
             <button type="button" class="filter-knapp segment-knapp" data-filter="deltid" aria-pressed="false">Deltidsstillinger</button>
             <button type="button" class="filter-knapp segment-knapp" data-filter="internship" aria-pressed="false">Internships</button>
           </div>
-          <label class="sortering">
-            <span class="sortering-tekst">Sorter etter:</span>
-            <select id="sortering" aria-label="Sorter etter" class="nedtrekk glass glass-lys">
-              <option value="frist">Frist</option>
-              <option value="nyeste">Nyeste først</option>
-            </select>
-          </label>
         </div>
       </div>
       <div id="liste-aktuelle" class="liste"></div>
@@ -179,7 +179,7 @@
 
   <!-- Supabase-biblioteket (fast versjon), så oppsettet, så selve siden. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js?v=22"></script>
-  <script src="app.js?v=22"></script>
+  <script src="config.js?v=23"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>

@@ -275,16 +275,15 @@ input.glass.felt { cursor: text; }
   margin: 0 0 10px;
   display: inline;
 }
-.seksjon-hode {
+/* Verktøylinja over lista. Delene har samme høyde (--kontroll-hoyde) og midtstilles loddrett. */
+.verktoylinje {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
   margin-bottom: 14px;
 }
-.seksjon-hode h2 { margin: 0; }
-.seksjon-verktoy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.verktoy-knapper { display: flex; align-items: center; gap: 10px; }
 
 /* Skjemaet «Legg til stilling» */
 .legg-til {
@@ -513,11 +512,19 @@ button.merke:focus-visible { outline: 2px solid var(--sjekk); outline-offset: 1p
       rgb(8 16 20 / 0.85) 0%, rgb(8 16 20 / 0.62) 55%, rgb(8 16 20 / 0.5) 100%);
   }
 }
-/* Verktøylinja på mobil: «Legg til» og «Sorter etter» på én linje, filteret i full bredde under. */
-@media (max-width: 640px) {
-  .seksjon-verktoy { width: 100%; justify-content: space-between; }
-  .filtervalg { order: 1; width: 100%; }
+/* Smale vinduer: to linjer, med sorteringen først og knappene under. */
+@media (max-width: 740px) {
+  .verktoylinje { flex-wrap: wrap; }
+  .verktoy-knapper { width: 100%; }
+  .filtervalg { flex: 1; }
   .filtervalg .segment-knapp { flex: 1 1 auto; }
+}
+/* Mobil: de to knappene får ikke plass ved siden av hverandre. «Legg til» flyttes opp ved
+   siden av sorteringen, så det fortsatt blir to linjer. display: contents fjerner boksen
+   rundt knappene, så de plasseres rett i verktøylinja. */
+@media (max-width: 500px) {
+  .verktoy-knapper { display: contents; }
+  .filtervalg { flex: none; width: 100%; }
 }
 /* Fingre trenger større flater enn en musepeker. */
 @media (pointer: coarse) {

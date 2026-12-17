@@ -430,7 +430,7 @@ function tegn() {
 
   const valg = { naa, forrige: tilstand.forrige };
   const maate = tilstand.sortering;
-  // Filteret gjelder bare «Aktuelle». Telleren viser antallet etter filtrering.
+  // Filteret gjelder bare «Aktuelle».
   const filter = tilstand.filter;
   const viste = aktuelle.filter((a) => filter === "alle" || kategoriAv(a) === filter);
   fyll("aktuelle", sorter(viste, naa, maate), null, valg, FILTRE[filter]);
@@ -443,7 +443,9 @@ function fyll(navn, annonser, status, valg, tomTekst) {
   liste.replaceChildren(...(annonser.length
     ? annonser.map((a) => lagKort(a, status, valg))
     : [el("p", { class: "tom", text: tomTekst })]));
-  document.getElementById(`teller-${navn}`).textContent = `(${annonser.length})`;
+  // «Aktuelle» har ingen overskrift, og dermed ingen teller.
+  const teller = document.getElementById(`teller-${navn}`);
+  if (teller) teller.textContent = `(${annonser.length})`;
 }
 
 async function endreStatus(annonse, nyStatus) {

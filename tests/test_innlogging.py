@@ -221,7 +221,7 @@ def test_brukermenyen_aapnes_og_lukkes(kjor_i_chrome):
         await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
         const meny = () => [bilde().meny, $("konto-knapp").getAttribute("aria-expanded")];
         $("konto-knapp").click(); ut.push(meny());
-        document.querySelector("h2").click(); ut.push(meny());
+        document.querySelector(".banner h1").click(); ut.push(meny());
         $("konto-knapp").click(); ut.push(meny());
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); ut.push(meny());
         ut.push(document.activeElement.id);
@@ -241,7 +241,7 @@ def test_bare_offentlig_nokkel_og_ingen_epostlenke():
 
 
 def test_filter_paa_stillingstype(kjor_i_chrome):
-    """Filteret styrer lista og telleren i «Aktuelle», huskes, og gjelder begge byene."""
+    """Filteret styrer hvilke aktuelle annonser som vises, huskes, og gjelder begge byene."""
     (alle, deltid, internship, kbh, lagret, valgt), _ = kjor_i_chrome("""
         const jobb = (id, by, tittel, stillingstype, kategori) => ({ id, by, tittel, stillingstype, kategori,
           selskap: "Falsk AS", frist: null, relevans: 1, url: "https://example.com/" + id });
@@ -252,8 +252,7 @@ def test_filter_paa_stillingstype(kjor_i_chrome):
                                                jobb("e", "kobenhavn", "Praktikant", "Praktik", "internship")] };
         const ekte = window.fetch;
         window.fetch = async (u, v) => data[u] ? { ok: true, json: async () => ({ annonser: data[u], meta: {} }) } : ekte(u, v);
-        const status = () => [$("teller-aktuelle").textContent,
-          [...document.querySelectorAll("#liste-aktuelle h3")].map((h) => h.textContent).sort()];
+        const status = () => ([...document.querySelectorAll("#liste-aktuelle h3")].map((h) => h.textContent).sort());
         const filter = (f) => document.querySelector(`[data-filter=${f}]`).click();
         await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
         ut.push(status());
@@ -263,10 +262,10 @@ def test_filter_paa_stillingstype(kjor_i_chrome):
         ut.push(localStorage.getItem("stillingsradar.filter.v1"));
         ut.push([...document.querySelectorAll(".filter-knapp[aria-pressed=true]")].map((k) => k.textContent));
     """)
-    assert alle == ["(3)", ["Finance Intern", "Summer analyst", "Vikar i regnskap"]]
-    assert deltid == ["(1)", ["Vikar i regnskap"]]
-    assert internship == ["(2)", ["Finance Intern", "Summer analyst"]]      # også uten kategori i fila
-    assert kbh == ["(1)", ["Praktikant"]]
+    assert alle == ["Finance Intern", "Summer analyst", "Vikar i regnskap"]
+    assert deltid == ["Vikar i regnskap"]
+    assert internship == ["Finance Intern", "Summer analyst"]      # også uten kategori i fila
+    assert kbh == ["Praktikant"]
     assert lagret == "internship" and valgt == ["Internships"]
 
 

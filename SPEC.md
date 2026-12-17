@@ -137,9 +137,9 @@ Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de sam
 
 - Rent og ryddig: lys bakgrunn, god luft, én dempet aksentfarge, moderne skrift.
 - Toppen: tittelen «Schjolds stillingsradar» (også i fanen, med et radarikon som favicon), «Sist oppdatert» og et byvalg med to knapper: **Oslo** (standard) og **København**. Byen bytter uten at siden lastes på nytt, adressen får #oslo eller #kobenhavn (så bokmerker virker), og siste valg huskes på enheten.
-- Over annonsene, til høyre: «Sorter etter: Frist» (standard) eller «Nyeste først» (etter samme dato som «Lagt ut …»; samme dag sorteres etter frist). Valget huskes på enheten.
-- Ved siden av: et filter med **Alle** (standard), **Deltidsstillinger** og **Internships**. Det gjelder «Aktuelle», og telleren følger filteret. Valget huskes på enheten og gjelder begge byene. Kategorien settes i scraper/kategori.py: «internship» (også sommerjobb, praktikant og praktikplass) eller «deltid» (studiejobb, deltid, vikariat og resten).
-- Tre seksjoner: **Aktuelle** (hovedlisten), **Søkt** og **Krysset ut** (sammenfoldet nederst). Søkt og Krysset ut viser bare annonser fra byen som er valgt.
+- Over annonsene står en verktøylinje uten overskrift eller antall. Til venstre: «Sorter etter: Frist» (standard) eller «Nyeste først» (etter samme dato som «Lagt ut …»; samme dag sorteres etter frist). Valget huskes på enheten.
+- Til høyre på samme linje: «+ Legg til stilling» og et filter med **Alle** (standard), **Deltidsstillinger** og **Internships**. Det gjelder bare de aktuelle annonsene. Valget huskes på enheten og gjelder begge byene. Kategorien settes i scraper/kategori.py: «internship» (også sommerjobb, praktikant og praktikplass) eller «deltid» (studiejobb, deltid, vikariat og resten).
+- Tre seksjoner: **Aktuelle** (hovedlisten, uten overskrift), **Søkt** og **Krysset ut** (sammenfoldet nederst). Søkt og Krysset ut viser bare annonser fra byen som er valgt.
 - Kortene ligger to i bredden på PC og ett på mobil. Kortene i samme rad er like høye. Kilden vises ikke på kortet.
 - Alle knapper og kontroller bruker én felles liquid glass-stil (`.glass` i docs/style.css): mørkt glass oppå bildet, klart hvitt glass på lys bakgrunn, samme høyde og hjørner, og ensfarget reserve for nettlesere uten backdrop-filter.
 - Fungerer på både PC og mobil.
