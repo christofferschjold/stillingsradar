@@ -253,19 +253,52 @@ def regler_oslo():
     return last_regler(by="oslo")
 
 
-def test_vurder_epost_uten_fagkrav(regler_oslo):
-    # Ingen fagord i tittelen og ingen stillingstype: likevel med (jeg har filtrert selv i varselet).
-    a = Annonse("Studentassistent", "LinkedIn (e-postvarsel)", "u", selskap="Eksempel AS", sted="Oslo")
-    v = vurder_epost(a, regler_oslo)
-    assert v.med and v.sjekk_krav_grunner == []
+def vurder_tittel(tittel, regler, selskap="Eksempel AS", **felt):
+    return vurder_epost(Annonse(tittel, "LinkedIn (e-postvarsel)", "u", selskap=selskap, sted="Oslo", **felt), regler)
 
 
-def test_vurder_epost_alltid_ut(regler_oslo):
-    for tittel in ("Marketing Intern", "HR-trainee", "Sommerjobb i salg", "Senior Analyst", "Software Engineer Intern"):
-        a = Annonse(tittel, "FINN (e-postvarsel)", "u", sted="Oslo")
-        assert not vurder_epost(a, regler_oslo).med, tittel
-    a = Annonse("Analyst", "FINN (e-postvarsel)", "u", sted="Oslo", tekst="We require at least 3 years of experience.")
-    assert vurder_epost(a, regler_oslo).grunn == "Tekst: «at least 3 years»"
+@pytest.mark.parametrize("tittel", [
+    "Finance Intern", "Student Worker Data Analyst", "Internship: Procurement Technology & Operations",
+    "Student Worker, Vendor Management, Global Drug Safety", "Student til data og digitale løsninger",
+    "Student Assistant, AI Adoption", "Studentassistent", "Commercial Team Intern", "HR-trainee",
+    "Studentermedhjælper til analyse, kommunikation og forretningsudvikling", "Saksbehandler, deltid",
+    "Forretningsudvikler, student", "Business Developer Intern", "Sales Analyst Intern", "Sales & Trading Intern",
+    "Projektmedarbejder"])
+def test_vurder_epost_nesten_alt_er_med(tittel, regler_oslo):
+    assert vurder_tittel(tittel, regler_oslo).med
+
+
+@pytest.mark.parametrize("tittel, fag", [
+    ("Studiejob inden for Power Systems", "Ingeniør- og naturfag"),
+    ("Quantum Computing Summer Internship", "Ingeniør- og naturfag"),
+    ("Student, Lab Operations", "Ingeniør- og naturfag"),
+    ("Drug Development Intern", "Ingeniør- og naturfag"),
+    ("Software Engineer Intern, Finance", "IT-utvikling"),
+    ("Center for Modernisering af Legacy", "IT-utvikling"),
+    ("Studentudvikler", "IT-utvikling"),
+    ("Legal Intern", "Jus"),
+    ("Sommerjobb i salg", "Salg"),
+    ("Customer Success Student", "Kundeservice"),
+    ("Marketing Intern", "Markedsføring"),
+    ("Senior Analyst", "Krever erfaring")])
+def test_vurder_epost_tydelig_annet_fag_er_ute(tittel, fag, regler_oslo):
+    v = vurder_tittel(tittel, regler_oslo)
+    assert not v.med and v.grunn.startswith(fag)
+
+
+def test_vurder_epost_ngo_og_krav_i_teksten(regler_oslo):
+    for selskap in ("Danish Refugee Council / Dansk Flygtningehjælp", "Røde Kors"):
+        assert vurder_tittel("Finance Intern", regler_oslo, selskap).grunn.startswith("Humanitær")
+    v = vurder_tittel("Analyst", regler_oslo, tekst="We require at least 3 years of experience.")
+    assert v.grunn == "Tekst: «at least 3 years»"
+    # Full tid er ikke blant det som tar ut en e-poststilling, men det nevnes.
+    v = vurder_tittel("Analyst", last_regler(by="kobenhavn"), tekst="Det er en fuldtidsstilling.")
+    assert v.med and "Tekst: «fuldtidsstilling»" in v.sjekk_krav_grunner
+
+
+def test_vurder_epost_uklar_tittel_gir_sjekk_krav(regler_oslo):
+    assert "Fagområdet er ikke tydelig i tittelen" in vurder_tittel("Studentassistent", regler_oslo).sjekk_krav_grunner
+    assert vurder_tittel("Finance Intern", regler_oslo).sjekk_krav_grunner == []
 
 
 def test_vurder_epost_ved_tvil_sjekk_krav(regler_oslo):
@@ -349,18 +382,18 @@ def test_hele_lopet_oslo_og_kobenhavn(tmp_path, uten_nav_og_jobindex):
     rapport = (tmp_path / "oslo" / "forkastet_oslo.md").read_text(encoding="utf-8")
     assert "## Fra e-postvarslene – fjernet (2)" in rapport
     assert "Utenfor Oslo og København: Bergen, Vestland, Norge" in rapport
-    assert "Sommerjobb i salg" in rapport and "Tittel: «salg»" in rapport
+    assert "Sommerjobb i salg" in rapport and "Salg: «salg» i tittelen" in rapport
     assert "## Fant ikke karriereside (2)" in rapport
     assert "- Eksempel Regnskap AS" in rapport and "- Eksempel Industri AS" in rapport
 
     kbh = kjor_by(tmp_path, "kobenhavn", k)
     assert {a.tittel for a in kbh} == {"Studentermedhjælper i Finance", "Student Assistant – Group Finance",
                                        "Commercial Finance Intern", "Internship at Eksempel Copenhagen"}
-    # Bare regionen som sted: København, men «Sjekk krav» for stedet.
-    ef = next(a for a in kbh if a.tittel == "Internship at Eksempel Copenhagen")
-    assert "Usikkert sted: Midtjylland, Danmark" in ef.sjekk_krav_forklaring
     rapport = (tmp_path / "kobenhavn" / "forkastet_kobenhavn.md").read_text(encoding="utf-8")
     assert "Student Assistant – Marketing" in rapport
+    ef = next(a for a in kbh if a.tittel == "Internship at Eksempel Copenhagen")
+    assert "Usikkert sted: Midtjylland, Danmark" in ef.sjekk_krav_forklaring
+    assert "Fagområdet er ikke tydelig i tittelen" in ef.sjekk_krav_forklaring
 
     # Lageret: bare stillingsfelt og hasher, ingen e-postinnhold.
     k.lagre()
@@ -476,3 +509,40 @@ def test_gjett_type():
     assert ev.gjett_type("Controller-vikar") == "Vikariat"
     assert ev.gjett_type("Sommerjobb i regnskap") == "Sommerjobb"
     assert ev.gjett_type("Analytiker") is None
+
+
+def test_sted_uten_danske_bokstaver():
+    # LinkedIn skrev «Bronshoj-Husum», og stillingen ble regnet som utenfor København.
+    assert ev.by_for_sted("Bronshoj-Husum, Midtjylland, Danmark") == "kobenhavn"
+
+
+def test_samme_stilling_med_selskapet_i_tittelen():
+    from scraper.arbeidsgiver import samme_stilling
+    assert samme_stilling("Studentermedhjælpere til Økonomienheden ved Københavns Politi", "Politi",
+                          "Studentermedhjælpere til Økonomienheden", "Københavns Politi")
+    assert not samme_stilling("Finance Intern - Padel", "Eksempel AS", "Finance Intern - Handball", "Eksempel AS")
+    assert not samme_stilling("Finance Intern", "Eksempel AS", "Finance Intern", "Annen AS")
+
+
+def test_dublett_mot_annonse_fra_forrige_kjoring(tmp_path, uten_nav_og_jobindex, monkeypatch):
+    """Jobindex ble hoppet over: e-posten skal likevel ikke vises ved siden av den samme annonsen derfra."""
+    from scraper.modell import Annonse as A
+    monkeypatch.setenv("HOPP_OVER", "jobindex")
+    sti = tmp_path / "jobs.json"
+    sti.write_text(json.dumps({"annonser": [A("Studentermedhjælpere til Økonomienheden", "Jobindex", "https://j/1",
+                   selskap="Københavns Politi", kategori="deltid", id="1").til_dict()]}), encoding="utf-8")
+
+    class Epost:
+        KILDE, status = "LinkedIn (e-postvarsel)", "ok"
+        kjoring = type("K", (), {"uten_karriereside": set()})
+
+        def hent(self, klient):
+            return [A("Studentermedhjælpere til Økonomienheden ved Københavns Politi", self.KILDE, "https://l/1",
+                      selskap="Politi", sted="København")]
+
+        def behandle(self, a, regler, klient, cache, naa):
+            return None
+    med = kjor([jobindex, Epost()], NAA, jobs_sti=sti, logg_sti=tmp_path / "l.json", cache_sti=tmp_path / "c.json",
+               forst_sett_sti=tmp_path / "f.json", by="kobenhavn")
+    assert [a.url for a in med] == ["https://j/1"]
+    assert "Duplikat av Jobindex" in (tmp_path / "forkastet_kobenhavn.md").read_text(encoding="utf-8")

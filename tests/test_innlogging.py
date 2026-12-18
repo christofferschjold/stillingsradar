@@ -356,3 +356,41 @@ def test_legg_til_naar_siden_ikke_kan_hentes(kjor_i_chrome):
     for felt in (ut[1], ut[3]):
         assert felt.pop("url") == "https://www.linkedin.com/jobs/view/1"
         assert felt.pop("fristtype") == "dato" and not any(felt.values())
+
+
+def test_kategorien_er_lik_i_python_og_paa_siden(kjor_i_chrome):
+    """kategoriAv i app.js gir samme svar som scraper/kategori.py, også for stillinger uten (gyldig) kategori."""
+    from tests.test_filtrering import KATEGORITILFELLER
+    (svar, ugyldig), _ = kjor_i_chrome(
+        "ut.push(" + json.dumps([t[:2] for t in KATEGORITILFELLER])
+        + """.map(([tittel, stillingstype]) => kategoriAv({ tittel, stillingstype })));
+        ut.push(kategoriAv({ tittel: "Summer Associate", kategori: "noe annet" }));""")
+    assert svar == [k for _, _, k in KATEGORITILFELLER] and ugyldig == "internship"
+
+
+def test_filteret_deler_de_ekte_annonsene_i_to(kjor_i_chrome):
+    """Med annonsene som ligger på siden nå: «Alle» = «Deltidsstillinger» + «Internships» i begge byene."""
+    filer = {f"jobs_{by}.json": json.loads((DOCS / f"jobs_{by}.json").read_text(encoding="utf-8"))
+             for by in ("oslo", "kobenhavn")}
+    for d in filer.values():                         # uten frister, så testen ikke avhenger av dagens dato
+        for a in d["annonser"]:
+            a["frist"] = None
+    resultat, _ = kjor_i_chrome("const data = " + json.dumps(filer) + """;
+        const ekte = window.fetch;
+        window.fetch = async (u, v) => data[u] ? { ok: true, json: async () => data[u] } : ekte(u, v);
+        const titler = () => [...document.querySelectorAll("#liste-aktuelle h3")].map((h) => h.textContent).sort();
+        await fyll("logg-inn-skjema", { epost: "test@example.com", passord: "riktig-passord" });
+        for (const by of ["oslo", "kobenhavn"]) {
+          document.querySelector(`[data-by=${by}]`).click(); await vent();
+          const r = {};
+          for (const f of ["alle", "deltid", "internship"]) {
+            document.querySelector(`[data-filter=${f}]`).click(); r[f] = titler();
+          }
+          ut.push(r);
+        }""")
+    for (navn, d), r in zip(filer.items(), resultat):
+        assert len(r["alle"]) == len(d["annonser"]), navn
+        assert sorted(r["deltid"] + r["internship"]) == r["alle"], navn
+        for f in ("deltid", "internship"):
+            assert r[f] == sorted((a["tittel"] for a in d["annonser"] if a["kategori"] == f),
+                                  key=lambda s: s.encode("utf-16-be")), (navn, f)

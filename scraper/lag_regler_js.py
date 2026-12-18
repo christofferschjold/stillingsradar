@@ -80,6 +80,7 @@ def lag() -> str:
             "selskapEtter": beskrivelse._SELSKAP_ETTER,
             "epost": tekst._EPOST, "telefon": tekst._TELEFON,
             "internship": kategori._INTERNSHIP, "intern": kategori._INTERN, "deltid": kategori._DELTID,
+            "internType": kategori._INTERN_TYPE, "deltidTittel": kategori._DELTID_TITTEL,
             "lopende": datoer._LOPENDE, "fristOrd": datoer._FRIST_ORD,
             "datoTall": datoer._DATO_TALL, "datoOrd": datoer._DATO_ORD,
             "datoUtenAar": datoer._DATO_UTEN_AAR, "datoIso": datoer._DATO_ISO,

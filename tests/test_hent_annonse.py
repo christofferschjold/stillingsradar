@@ -16,6 +16,7 @@ import pytest
 from scraper import lag_regler_js
 from scraper.beskrivelse import KUTTET_LENGDE, kort_beskrivelse
 from scraper.kategori import finn_kategori
+from tests.test_filtrering import KATEGORITILFELLER
 from scraper.modell import Annonse
 from tests.test_innlogging import CHROME
 
@@ -154,5 +155,6 @@ def test_samme_svar_som_python(js):
     ulike = [(a, b) for a, b in zip(fasit, svar) if a != b]
     assert len(tekster) > 20 and not ulike, (len(ulike), len(tekster), ulike[:2])
 
-    par = [("Finance Intern", None), ("Intern vikar", "Vikariat"), ("Revisorpraktikant", None), ("Controller", "Deltid"), ("X", "Praktik")]
+    par = [("Finance Intern", None), ("Intern vikar", "Vikariat"), ("Revisorpraktikant", None), ("Controller", "Deltid"), ("X", "Praktik"),
+           *[(t, s) for t, s, _ in KATEGORITILFELLER]]
     assert js("d.map(([t, s]) => T.finnKategori(t, s))", par) == [finn_kategori(*p) for p in par]

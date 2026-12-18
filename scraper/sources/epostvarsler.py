@@ -22,9 +22,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from scraper import epost
-from scraper.arbeidsgiver import Arbeidsgiveroppslag, selskap_likt, selskapsnokkel, tittel_lik
+from scraper.arbeidsgiver import Arbeidsgiveroppslag, samme_stilling, selskap_likt, selskapsnokkel, tittel_lik
 from scraper.datoer import er_utlopt, frist_tidspunkt, parse_frist
-from scraper.filtrering import anvend, forfilter_tittel, les_config, vurder_epost
+from scraper.filtrering import anvend, epost_ut, les_config, med_ascii, vurder_epost
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.tekst import Ordliste, masker_kontakt, normaliser
@@ -70,7 +70,7 @@ def _stedsord() -> dict[str, tuple[Ordliste, Ordliste]]:
         for by in ("oslo", "kobenhavn"):
             sted = les_config(by=by)["sted"]
             naer = [o for o in sted["usikker"] if not _GENERELLE.forste_treff(normaliser(str(o)))]
-            _STEDSORD[by] = (Ordliste(sted["by"]), Ordliste(naer))
+            _STEDSORD[by] = (Ordliste(med_ascii(sted["by"])), Ordliste(med_ascii(naer)))
     return _STEDSORD
 
 
@@ -187,6 +187,9 @@ class Kjoring:
                 print(f"  E-poster uten stillingslenker: LinkedIn {res.uten_lenker[epost.LINKEDIN]}, "
                       f"FINN {res.uten_lenker[epost.FINN]}")
             print(f"  Stillinger i e-postene: LinkedIn {li}, FINN {fi} ({nye} nye)")
+        # Stillinger uten by prøves på nytt, i tilfelle stedsreglene er utvidet siden sist.
+        for rad in self.lager["stillinger"].values():
+            rad["by"] = rad["by"] or by_for_sted(rad.get("sted"))
         rydd(self.lager, self.naa)
         return self.lager
 
@@ -239,7 +242,7 @@ class EpostKilde:
         rad = k.lager["stillinger"][a.url]
         if rad["by"] is None:
             return f"Utenfor Oslo og København: {a.sted or 'sted ikke oppgitt'}"
-        if grunn := forfilter_tittel(a.tittel, regler):
+        if grunn := epost_ut(a, regler):
             return grunn
         # Detaljene: slå opp hvis vi ikke har dem (og det er på tide å prøve igjen).
         if rad["detaljer"] is None:
@@ -369,7 +372,8 @@ def _fra_nav(tittel: str, selskap: str | None) -> dict | None:
 
 def _fra_jobindex(tittel: str, selskap: str | None) -> dict | None:
     """Samme stilling blant Jobindex-treffene fra denne kjøringen (ingen ekstra kall)."""
-    treff = [a for a in jobindex.SISTE_TREFF if selskap_likt(a.selskap, selskap) and tittel_lik(a.tittel, tittel)]
+    treff = [a for a in jobindex.SISTE_TREFF if samme_stilling(a.tittel, a.selskap, tittel, selskap)
+             or (selskap_likt(a.selskap, selskap) and tittel_lik(a.tittel, tittel))]
     if len({a.url for a in treff}) != 1:
         return None
     a = treff[0]

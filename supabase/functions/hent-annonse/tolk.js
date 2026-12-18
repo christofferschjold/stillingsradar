@@ -201,8 +201,9 @@ function finnStillingstype(tittel, jobb, linjer) {
 /** Samme regler som scraper/kategori.py. */
 export function finnKategori(tittel, stillingstype) {
   const t = normaliser(tittel), type = normaliser(stillingstype);
-  if (M.internship.test(`${t} ${type}`) || M.intern.test(type)) return "internship";
-  return M.intern.test(t) && !M.deltid.test(type) ? "internship" : "deltid";
+  if (M.internship.test(`${t} ${type}`) || M.internType.test(type)) return "internship";
+  if (M.deltid.test(type)) return "deltid";
+  return M.intern.test(t) && !M.deltidTittel.test(t) ? "internship" : "deltid";
 }
 
 // Ordene i filters.yaml: hele ord, og * betyr «hvilke som helst bokstaver».

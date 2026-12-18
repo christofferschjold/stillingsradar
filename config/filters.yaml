@@ -416,3 +416,57 @@ relevans:
     2: [energi*, energy, "market analysis", bank, banking, kreditt, credit, risiko,
         risk, compliance, kyc, aml, hvitvasking, operations, logistikk, logistics,
         innkjøp, procurement, "supply chain"]
+
+# Unntak fra utelukk_tittel (alle byer): ordene stopper ikke en stilling når tittelen også
+# har et av ordene i «naar». «Specialist (Part-time Student/Graduate Position)» -> ikke stoppet.
+utelukk_tittel_unntak:
+  ord: [graduate*]
+  naar: [student*, "part-time", "part time", deltid*]
+
+epostvarsler:
+  # Egne regler for stillinger fra e-postvarslene (LinkedIn og FINN), brukt av vurder_epost.
+  # Jeg har allerede filtrert selv i varslene, så ALLE i Oslo-området og Storkøbenhavn er med,
+  # bortsett fra stillinger som tydelig er i et annet fag:
+  #   - utelukk_selskap:   humanitære organisasjoner, NGO-er og bistand
+  #   - alltid_ut_tittel:  ut uansett hva annet som står i tittelen
+  #   - annet_fag_tittel:  ut, men ikke når tittelen også har et ord i fagord_tittel
+  #   - erfaring_tittel:   ut (krever flere års erfaring). Det samme gjør utelukk_tekst,
+  #                        unntatt tekst_bare_sjekk, som bare gir «Sjekk krav».
+  # De vanlige listene (utelukk_tittel osv.) tar IKKE ut e-poststillinger. Treff der, eller en
+  # tittel som ikke viser fagområdet, gir «Sjekk krav». Ved tvil: med.
+  alltid_ut_tittel:
+    Humanitært arbeid: [humanitær*, humanitarian*, peacebuilding, nødhjelp*, nødhjælp*, bistand*]
+    IT-utvikling og systemmodernisering: [software*, backend, "back-end", frontend, "front-end",
+        "full-stack", fullstack, "full stack", devops, programmør*, programmerer*, datalog*, legacy,
+        systemutvikl*, systemudvikl*, webutvikl*, webudvikl*, "web developer*", "web development"]
+    Kundeservice: [kundeservice*, kundesupport*, kundesenter*, kundecenter*, "customer service",
+        "customer support", "customer success", "customer care"]
+  annet_fag_tittel:
+    Ingeniør- og naturfag: ["*ingeniør*", engineer*, "power systems", quantum, kvante*, lab, labs,
+        laborator*, laborant*, "drug development", "drug discovery", clinical, klinisk*, chemical,
+        chemistry, kemi, kemisk*, kjemi*, biolog*, bioteknolog*, physics, fysikk, fysiker*,
+        mechanical, electrical, elektro*, geolog*]
+    IT-utvikling og systemmodernisering: [developer*, "*utvikler", "*utviklere", "*udvikler", "*udviklere"]
+    Jus: [jus, juss*, jurist*, juridisk*, jura*, advokat*, legal, lawyer*, law]
+    Salg: [salg, salgs*, "*salg", sales, selger*, "*selger", sælger*, "*sælger", telemarketing]
+    Markedsføring: [marketing*, "*marketing", markedsføring*, "social media", "sosiale medier",
+        "sociale medier", "some-*", seo]
+  fagord_tittel: [finans*, finance*, financial, "*økonomi*", økonom, økonomer, economics, economist*,
+                  regnskap*, regnskab*, accounting, accountant*, controlling, controller*,
+                  revisjon*, revision*, revisor*, audit*, skatt*, skat, skatte*, tax,
+                  "*analyse", analys*, analyst*, analytics, analytiker*, strategi*, strategy,
+                  treasury, investment*, investering*, pricing, "m&a", "fp&a", compliance,
+                  "business development", "business developer*", forretningsutvik*, forretningsudvik*]
+  erfaring_tittel: [senior*, erfaren, erfarne, experienced, "head of", director, direktør*, chef, "*chef"]
+  tekst_bare_sjekk: ["fuldtidsstilling", "37 timer om ugen", "37 timer/uge", "full-time position",
+                     "førerkort klasse c", "førerkort klasse ce", "førerkort klasse d"]
+  utelukk_selskap: ["Dansk Flygtningehjælp", "Danish Refugee Council", flygtning*, flyktning*,
+                    refugee*, "Røde Kors", "Red Cross", "Red Barnet", "Redd Barna",
+                    "Save the Children", "Leger uden grænser", "Leger uten grenser",
+                    "Médecins Sans Frontières", "Doctors Without Borders", "Kirkens Nødhjelp",
+                    "Folkekirkens Nødhjælp", nødhjælp*, nødhjelp*, "Norsk Folkehjelp",
+                    "Mellemfolkeligt Samvirke", "SOS Børnebyerne", "SOS-barnebyer", UNICEF, UNHCR,
+                    UNDP, UNOPS, WFP, "World Food Programme", Amnesty*, Caritas, "CARE Danmark",
+                    "CARE Norge", "Plan International", "Care International", WWF, Greenpeace,
+                    "Danmission", "DanChurchAid", "Norwegian Church Aid", humanitær*, humanitarian,
+                    bistand*, ngo, "non-profit", nonprofit, almennyttig*, ideell*]

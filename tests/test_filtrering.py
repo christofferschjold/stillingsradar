@@ -645,7 +645,8 @@ def test_usikker_avdeling_hos_riktig_selskap_gir_sjekk_krav(regler):
 
 # --- Kategori (filteret på nettsiden) ---
 
-@pytest.mark.parametrize("tittel, type_, kategori", [
+# Brukes også av testene for nettsiden og Edge Function-en, så alle tre gir samme svar.
+KATEGORITILFELLER = [
     ("Summer analyst", "Sommerjobb", "internship"),
     ("Internships", "Internship", "internship"),
     ("Revisorpraktikanter til januar", "Praktik", "internship"),
@@ -656,7 +657,40 @@ def test_usikker_avdeling_hos_riktig_selskap_gir_sjekk_krav(regler):
     ("Student Assistant, Finance", "Studiejobb", "deltid"),
     ("Rådgiver økonomi (vikariat)", "Vikariat", "deltid"),
     ("Revisjonsmedarbeider", "Deltid", "deltid"),
-])
+    ("Summer Associate", None, "internship"),
+    ("Student Analyst", "Studiejobb", "deltid"),
+    ("Student Analyst", None, "deltid"),
+    ("Business Analyst (Student assistant)", "Studiejobb", "deltid"),
+    ("Revisorpraktikant", None, "internship"),
+    ("Sommerjobb økonomi", None, "internship"),
+    ("Summer Trainee, Finance", None, "internship"),
+    ("Praktikplads i økonomi", None, "internship"),
+    ("Vinterinternship", None, "internship"),
+    ("Vikariat", None, "deltid"),
+    ("Student Worker, Finance", None, "deltid"),
+    ("Part-time Business Analyst", "Deltid", "deltid"),
+    ("Part-time Finance Intern", "Internship", "internship"),
+    ("Intern vikar", None, "deltid"),
+    ("Medarbejder til Intern Revision", None, "deltid"),
+    ("Studentermedhjælper i Finance - AI i praksis", "Studiejobb", "deltid"),
+    ("Regnskap i praksis", None, "deltid"),
+    ("Praksis i regnskap", None, "internship"),
+    ("Økonomistudent", "Praksis", "internship"),
+]
+
+
+@pytest.mark.parametrize("tittel, type_, kategori", KATEGORITILFELLER)
 def test_kategori(tittel, type_, kategori):
     from scraper.kategori import finn_kategori
     assert finn_kategori(tittel, type_) == kategori
+
+
+def test_graduate_stopper_ikke_studentstillinger():
+    from scraper.filtrering import forfilter_tittel
+    kbh = last_regler(by="kobenhavn")
+    for tittel in ("Business Development Specialist (Part-time Student/Graduate Position)", "Graduate, part-time",
+                   "Graduate (deltid)"):
+        assert forfilter_tittel(tittel, kbh) is None, tittel
+    assert forfilter_tittel("Finance Graduate", kbh) == "Tittel: «graduate*»"
+    assert forfilter_tittel("Marketing Specialist (Student/Graduate)", kbh) == "Tittel: «marketing*»"
+    assert forfilter_tittel("Student Assistant, Customer Success", kbh) == "Tittel: «customer success»"

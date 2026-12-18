@@ -98,6 +98,21 @@ def selskap_likt(a: str | None, b: str | None) -> bool:
     return len(kort) >= 4 and re.search(rf"(^| ){re.escape(kort)}( |$)", lang) is not None
 
 
+def samme_stilling(tittel_a, selskap_a, tittel_b, selskap_b) -> bool:
+    """Samme selskap, og samme tittel når selskapsnavnet på slutten er tatt bort:
+    «… til Økonomienheden ved Københavns Politi» (Politi) = «… til Økonomienheden» (Københavns Politi)."""
+    if not selskap_likt(selskap_a, selskap_b):
+        return False
+
+    def uten_selskap(tittel):
+        t = _rens(tittel)
+        for s in sorted((selskapsnokkel(selskap_a), selskapsnokkel(selskap_b)), key=len, reverse=True):
+            t = re.sub(rf" (ved|hos|i|at|til|for|in) {re.escape(s)}$", "", t)
+        return t
+    a = uten_selskap(tittel_a)
+    return bool(a) and a == uten_selskap(tittel_b)
+
+
 def _slugger(selskap: str) -> list[str]:
     """Adressenavn å prøve: «Copenhagen Airports» -> ["copenhagenairports", "copenhagen-airports"]."""
     ord_ = [o for o in re.sub(r"[^a-z0-9æøå ]", " ", selskapsnokkel(selskap)).split() if o]

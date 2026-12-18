@@ -33,6 +33,8 @@ class Regler:
     sted_by: Ordliste                # stedsord som betyr «i byen»
     sted_usikker: Ordliste
     utelukk_tittel: Ordliste
+    tittel_unntak_ord: Ordliste      # ord i utelukk_tittel som ikke gjelder ...
+    tittel_unntak_naar: Ordliste     # ... når tittelen også har et av disse
     sekretariat_ord: Ordliste        # utelukket i tittelen ...
     sekretariat_unntatt: Ordliste    # ... med mindre tittelen også har et av disse
     utelukk_tekst: Ordliste
@@ -64,6 +66,31 @@ class Regler:
     relevante_selskaper: Grupper
     type_bonus: list[tuple[int, Ordliste]]
     vekt: list[tuple[int, Ordliste]]
+    epost: "EpostRegler | None" = None   # egne regler for e-postvarslene (seksjonen «epostvarsler»)
+
+
+@dataclass
+class EpostRegler:
+    """Seksjonen «epostvarsler» i filters.yaml (se forklaringen der)."""
+    utelukk_selskap: Ordliste        # humanitære organisasjoner, NGO-er og bistand
+    alltid_ut_tittel: Grupper        # (faget, ordene): ut uansett
+    annet_fag_tittel: Grupper        # (faget, ordene): ut når tittelen ikke også har et fagord
+    fagord_tittel: Ordliste
+    erfaring_tittel: Ordliste
+    tekst_bare_sjekk: set[str]       # ord i utelukk_tekst som her bare gir «Sjekk krav»
+
+
+def _epost_regler(e: dict | None) -> EpostRegler | None:
+    if not e:
+        return None
+    return EpostRegler(
+        utelukk_selskap=Ordliste(e["utelukk_selskap"]),
+        alltid_ut_tittel=_grupper(e["alltid_ut_tittel"]),
+        annet_fag_tittel=_grupper(e["annet_fag_tittel"]),
+        fagord_tittel=Ordliste(e["fagord_tittel"]),
+        erfaring_tittel=Ordliste(e["erfaring_tittel"]),
+        tekst_bare_sjekk={str(o) for o in e["tekst_bare_sjekk"]},
+    )
 
 
 @dataclass
@@ -74,6 +101,13 @@ class Vurdering:
     relevans: int = 0
     omrade: str | None = None
     fag_fra: str = ""                            # hva som viste fagområdet (til filterloggen)
+
+
+def med_ascii(ord_: list) -> list[str]:
+    """Stedsordene pluss utgaven uten æøå: LinkedIn skriver «Bronshoj-Husum» for Brønshøj-Husum."""
+    uten = str.maketrans({"æ": "ae", "ø": "o", "å": "a"})
+    alle = [str(o) for o in ord_]
+    return alle + [u for o in alle if (u := o.lower().translate(uten)) != o.lower()]
 
 
 def _grupper(d: dict) -> Grupper:
@@ -134,9 +168,11 @@ def last_regler(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = B
     sekretariat = c["utelukk_tittel_med_unntak"]
     return Regler(
         bynavn=str(c["navn"]),
-        sted_by=Ordliste(c["sted"]["by"]),
-        sted_usikker=Ordliste(c["sted"]["usikker"]),
+        sted_by=Ordliste(med_ascii(c["sted"]["by"])),
+        sted_usikker=Ordliste(med_ascii(c["sted"]["usikker"])),
         utelukk_tittel=Ordliste(c["utelukk_tittel"]),
+        tittel_unntak_ord=Ordliste((c.get("utelukk_tittel_unntak") or {}).get("ord")),
+        tittel_unntak_naar=Ordliste((c.get("utelukk_tittel_unntak") or {}).get("naar")),
         sekretariat_ord=Ordliste(sekretariat["ord"]),
         sekretariat_unntatt=Ordliste(sekretariat["unntatt"]),
         utelukk_tekst=Ordliste(c["utelukk_tekst"]),
@@ -168,6 +204,7 @@ def last_regler(sti: Path = STANDARD_STI, by: str = "oslo", byer_mappe: Path = B
         relevante_selskaper=_grupper(c["relevante_selskaper"]),
         type_bonus=[(int(v), Ordliste(o)) for v, o in rel["type_bonus"].items()],
         vekt=[(int(v), Ordliste(o)) for v, o in rel["vekt"].items()],
+        epost=_epost_regler(c.get("epostvarsler")),
     )
 
 
@@ -297,9 +334,12 @@ def tittel_kan_passe(tittel: str | None, typefelt: str | None, r: Regler) -> boo
 
 def forfilter_tittel(tittel: str, regler: Regler) -> str | None:
     """Grunnen hvis tittelen utelukker annonsen, ellers None."""
-    if ord_ := regler.utelukk_tittel.forste_treff(_uten(normaliser(tittel), regler.tittel_fraser_ok)):
-        return f"Tittel: «{ord_}»"
     t = normaliser(tittel)
+    renset = _uten(t, regler.tittel_fraser_ok)
+    if regler.tittel_unntak_naar.forste_treff(t):        # «student/graduate» stoppes ikke av «graduate»
+        renset = _uten(renset, regler.tittel_unntak_ord)
+    if ord_ := regler.utelukk_tittel.forste_treff(renset):
+        return f"Tittel: «{ord_}»"
     if (ord_ := regler.sekretariat_ord.forste_treff(t)) and not regler.sekretariat_unntatt.forste_treff(t):
         return f"Tittel: «{ord_}»"
     return None
@@ -392,14 +432,31 @@ def vurder(a: Annonse, r: Regler) -> Vurdering:
     return Vurdering(True, None, sjekk, relevans, fag.omrade, fag.begrunnelse)
 
 
+def epost_ut(a: Annonse, r: Regler) -> str | None:
+    """Grunnen hvis en e-poststilling tydelig er i et annet fag (ut fra selskap og tittel), ellers None."""
+    e, tittel = r.epost, _uten(normaliser(a.tittel), r.tittel_fraser_ok)
+    if o := e.utelukk_selskap.forste_treff(normaliser(a.selskap)):
+        return f"Humanitær organisasjon, NGO eller bistand: «{o}»"
+    for fag, liste in e.alltid_ut_tittel:
+        if o := liste.forste_treff(tittel):
+            return f"{fag}: «{o.strip('*')}» i tittelen"
+    if o := e.erfaring_tittel.forste_treff(tittel):
+        return f"Krever erfaring: «{o.strip('*')}» i tittelen"
+    if not e.fagord_tittel.forste_treff(tittel):
+        for fag, liste in e.annet_fag_tittel:
+            if o := liste.forste_treff(tittel):
+                return f"{fag}: «{o.strip('*')}» i tittelen"
+    return None
+
+
 def vurder_epost(a: Annonse, r: Regler) -> Vurdering:
     """Reglene for stillinger fra e-postvarslene mine (LinkedIn og FINN).
 
-    Jeg har allerede filtrert dem selv i varslene, så fagområdet trenger IKKE stå tydelig
-    i tittel eller oppgaver, og stillingstypen er ikke et krav. Bare «alltid ut» gjelder:
-    - utelukk_tittel (markedsføring, kommunikasjon, salg, HR, IT, jus, logistikk osv.)
-    - utelukk_tekst (krav om fullført master eller flere års erfaring), når vi har annonseteksten.
-    Ved tvil: med, men «Sjekk krav» (sjekk_krav-listene og usikkert sted).
+    Jeg har allerede filtrert selv i varslene, så alt er med, bortsett fra:
+    - tydelig annet fag: NGO-er, ingeniør- og naturfag, IT-utvikling, jus, salg, kundeservice
+      og markedsføring (epost_ut)
+    - krav om fullført master eller flere års erfaring i annonseteksten (utelukk_tekst)
+    Ved tvil: med, men «Sjekk krav» (f.eks. når tittelen ikke viser fagområdet).
     """
     tittel = normaliser(a.tittel)
     tekst = normaliser(a.tekst)
@@ -412,20 +469,32 @@ def vurder_epost(a: Annonse, r: Regler) -> Vurdering:
     elif utfall == "ut":
         sjekk.append(f"Usikkert sted: {a.sted}")
 
-    if grunn := forfilter_tittel(a.tittel, r):
+    if grunn := epost_ut(a, r):
         return Vurdering(False, grunn)
-    if ord_ := r.utelukk_tekst.forste_treff(f"{tittel} {tekst}"):
-        return Vurdering(False, f"Tekst: «{ord_}»")
-
-    sjekk += [f"Tittel: «{o}»" for o in r.sjekk_tittel.treff(tittel)]
-    sjekk += [f"Tekst: «{o}»" for o in r.sjekk_tekst.treff(tekst)]
+    i_teksten = r.utelukk_tekst.treff(f"{tittel} {tekst}")
+    if krav := [o for o in i_teksten if o not in r.epost.tekst_bare_sjekk]:
+        return Vurdering(False, f"Tekst: «{krav[0]}»")
 
     # Område: som ellers, men uten krav. Finnes det ikke, står det «Ikke oppgitt».
     fag = vurder_fag(a, r)
     omrade = fag.omrade if fag.ok else (omrade_fra_tittel(a.tittel, r) or omrade_fra_selskap(a.selskap, r)
                                         or fagord_i_oppgavene(a.tekst, r)[1])
+    fagord = r.epost.fagord_tittel.forste_treff(tittel)
+    if fagord:
+        hvorfor = f"Fagord i tittelen: «{fagord.strip('*')}»"
+    elif fag.ok:
+        hvorfor = f"Fagområdet vises av {fag.begrunnelse}"
+    else:
+        hvorfor = "Tvil om fagområdet, ikke tydelig annet fag"
+        sjekk.append("Fagområdet er ikke tydelig i tittelen")
+
+    # Ord som ville stoppet en vanlig kilde («kommunikation», «trainee»), nevnes i «Sjekk krav».
+    if grunn := forfilter_tittel(a.tittel, r):
+        sjekk.append(grunn.replace("*", ""))
+    sjekk += [g for o in r.sjekk_tittel.treff(tittel) if (g := f"Tittel: «{o}»") not in sjekk]
+    sjekk += [f"Tekst: «{o}»" for o in i_teksten + r.sjekk_tekst.treff(tekst)]
     relevans = _regn_relevans(f"{tittel} {tekst}", f"{tittel} {normaliser(a.stillingstype)}", r)
-    return Vurdering(True, None, sjekk, relevans, omrade, "e-postvarsel")
+    return Vurdering(True, None, sjekk, relevans, omrade, hvorfor)
 
 
 def _sjekk_arbeidsperiode(a: Annonse, tittel_og_type: str, alt: str,

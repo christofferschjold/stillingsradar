@@ -19,6 +19,7 @@ og valgfritt (hvis lista ikke har alt vi trenger):
   DETALJ_VERSJON              versjonsnummer for cachen
   hent_detaljer(url, klient)  -> dict fra annonsesiden
   berik(annonse, detaljer)    legger detaljene inn i annonsen
+  avklar_sted(annonse, klient, cache)  slår opp stedet, bare for annonser som passerte reglene
 """
 
 import json
@@ -29,10 +30,12 @@ from datetime import datetime
 from pathlib import Path
 
 from scraper import lagring
+from scraper.arbeidsgiver import samme_stilling
 from scraper.behandling import dedup, lag_nokkel, sett_forst_sett, sorter
 from scraper.byer import BYER
 from scraper.datoer import er_utlopt, naa_oslo, vis_frist
 from scraper.filtrering import alle_brudd, anvend, forfilter, forklar_sjekk_krav, last_regler, vurder
+from scraper.kategori import finn_kategori
 from scraper.modell import Annonse
 from scraper.nett import Klient
 from scraper.sources import epostvarsler
@@ -152,6 +155,13 @@ def kjor(kilder=None, naa: datetime | None = None,
     for a in [a for a in med if a.samme_som and a.samme_som in i_lista and a.samme_som != a.url]:
         med.remove(a)
         duplikater.append((i_lista[a.samme_som], a))
+    # Samme e-poststilling kan også ha litt annen tittel enn hos en annen kilde (eller i et annet varsel).
+    for a in [a for a in med if a.kilde.endswith("(e-postvarsel)")]:
+        lik = next((b for b in med if b is not a
+                    and samme_stilling(a.tittel, a.selskap, b.tittel, b.selskap)), None)
+        if lik:
+            med.remove(a)
+            duplikater.append((lik, a))
     logg_per_url = {rad["url"]: rad for rad in logg}
     for beholdt, fjernet in duplikater:
         rad = logg_per_url[fjernet.url]
@@ -237,8 +247,11 @@ def _forrige_annonser(jobs_sti: Path, kilder: list[str], naa: datetime) -> list[
     if not jobs_sti.exists():
         return []
     data = json.loads(jobs_sti.read_text(encoding="utf-8"))
-    return [Annonse.fra_dict(d) for d in data["annonser"]
-            if d["kilde"] in kilder and not er_utlopt(d.get("frist"), naa)]
+    annonser = [Annonse.fra_dict(d) for d in data["annonser"]
+                if d["kilde"] in kilder and not er_utlopt(d.get("frist"), naa)]
+    for a in annonser:                  # kategorireglene kan være endret siden forrige kjøring
+        a.kategori = finn_kategori(a.tittel, a.stillingstype)
+    return annonser
 
 
 def _kategori(grunn: str | None) -> str:
@@ -280,6 +293,15 @@ def _vurder_en(a: Annonse, kilde, regler, klient: Klient, cache: lagring.Detaljc
     v = vurder(a, regler)
     if not v.med:
         return v.grunn
+    # Stedet kan kreve et eget oppslag (The Hub). Det gjøres bare for stillinger som ellers er med.
+    if hasattr(kilde, "avklar_sted"):
+        if er_utlopt(a.frist, naa):
+            return "Utløpt"
+        if grunn := kilde.avklar_sted(a, klient, cache):
+            return grunn
+        v = vurder(a, regler)
+        if not v.med:
+            return v.grunn
     anvend(a, v)
     if er_utlopt(a.frist, naa):          # fristen kan ha kommet fra annonsesiden
         return "Utløpt"

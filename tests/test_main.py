@@ -264,12 +264,32 @@ def test_byene_har_egne_datafiler():
     assert BYER["kobenhavn"].jobs_sti.name == "jobs_kobenhavn.json"
     assert BYER["oslo"].forst_sett_sti.name == "forst_sett_oslo.json"
     assert [k.KILDE for k in BYER["kobenhavn"].kilder] == [
-        "Jobindex", "LinkedIn (e-postvarsel)", "FINN (e-postvarsel)"]
+        "Jobindex", "The Hub", "LinkedIn (e-postvarsel)", "FINN (e-postvarsel)"]
     # E-postvarslene står sist, etter kildene de slår opp detaljer i (NAV og Jobindex).
-    assert [k.KILDE for k in BYER["oslo"].kilder][-3:] == [
-        "NAV / arbeidsplassen.no", "LinkedIn (e-postvarsel)", "FINN (e-postvarsel)"]
+    assert [k.KILDE for k in BYER["oslo"].kilder][-4:] == [
+        "NAV / arbeidsplassen.no", "The Hub", "LinkedIn (e-postvarsel)", "FINN (e-postvarsel)"]
 
 
 def test_ingen_annonser_endrer_ikke_jobs_json(tmp_path):
     kjor([kilde_som_feiler()], NAA, **stier(tmp_path))
     assert not (tmp_path / "jobs.json").exists()
+
+
+def test_forrige_annonser_faar_ny_kategori(tmp_path):
+    """Kilden svarte ikke: annonsene beholdes, men kategorien regnes ut med dagens regler."""
+    s = stier(tmp_path)
+    gammel = Annonse("Studentermedhjælper i Finance - AI i praksis", "Nede", "https://x", stillingstype="Studiejobb",
+                     kategori="internship", sted="Oslo", id="1").til_dict()
+    s["jobs_sti"].write_text(json.dumps({"annonser": [gammel]}), encoding="utf-8")
+    med = kjor([falsk_kilde()[0], kilde_som_feiler()], NAA, **s)
+    assert next(a for a in med if a.url == "https://x").kategori == "deltid"
+
+
+def test_jobbfilene_har_gyldig_kategori():
+    """Hver annonse på siden har nøyaktig én kategori, så «Alle» = «Deltidsstillinger» + «Internships»."""
+    from scraper.byer import BYER
+    for by in BYER.values():
+        annonser = json.loads(by.jobs_sti.read_text(encoding="utf-8"))["annonser"]
+        assert [a["tittel"] for a in annonser if a["kategori"] not in ("internship", "deltid")] == [], by.navn
+        antall = [sum(a["kategori"] == k for a in annonser) for k in ("internship", "deltid")]
+        assert sum(antall) == len(annonser) == len({a["id"] for a in annonser})

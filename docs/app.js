@@ -154,15 +154,19 @@ const FILTRE = {
   deltid: "Ingen aktuelle deltidsstillinger akkurat nå.",
   internship: "Ingen aktuelle internships akkurat nå.",
 };
-const ER_INTERNSHIP = /internship|praktikant|praktikplads|praksisplass|sommerintern|vinterintern|sommerpraktik|sommerstudent|sommerjobb?|winternship|\b(summer|winter) (analyst|associate|intern|job)|\bpraktik\b|\bpraksis\b/;
-const ER_INTERN = /\binterns?\b/;       // også et vanlig norsk ord («intern vikar»)
+const ER_INTERNSHIP = /internship|praktikant|praktikplads|praksisplass|sommerintern|vinterintern|sommerpraktik|sommerstudent|sommerjobb?|sommervikar|sommertrainee|sommerprogram|winternship|\b(summer|winter) (analyst|associate|intern|job|trainee|program)/;
+const ER_INTERN_TYPE = /\binterns?\b|\bpraktik\b|\bpraksis\b/;
 const ER_DELTID = /vikar|deltid|engasjement|midlertidig|studiejob|student|part-time/;
+// «Intern Revision» betyr «internal», og «AI i praksis» er ikke en praksisplass.
+const ER_INTERN = /\binterns?\b(?! (revis|kontrol|service|kommunik|it\b|audit|drift|controller))|\bpraktik\b|(?<!\bi )\bpraksis\b/;
+const ER_DELTID_TITTEL = /vikar|deltid|engasjement|midlertidig/;
 
 function kategoriAv(a) {
-  if (a.kategori) return a.kategori;
+  if (a.kategori === "deltid" || a.kategori === "internship") return a.kategori;
   const tittel = (a.tittel || "").toLowerCase(), type = (a.stillingstype || "").toLowerCase();
-  if (ER_INTERNSHIP.test(`${tittel} ${type}`) || ER_INTERN.test(type)) return "internship";
-  return ER_INTERN.test(tittel) && !ER_DELTID.test(type) ? "internship" : "deltid";
+  if (ER_INTERNSHIP.test(`${tittel} ${type}`) || ER_INTERN_TYPE.test(type)) return "internship";
+  if (ER_DELTID.test(type)) return "deltid";
+  return ER_INTERN.test(tittel) && !ER_DELTID_TITTEL.test(tittel) ? "internship" : "deltid";
 }
 
 // Valget huskes per enhet og gjelder begge byene.

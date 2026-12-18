@@ -14,9 +14,11 @@ Vi åpner ikke annonsesidene og lagrer ikke hele annonser.
 import copy
 import json
 import re
+import time
 from datetime import datetime, timedelta
 from urllib.parse import quote
 
+import requests
 from bs4 import BeautifulSoup
 
 from scraper.datoer import OSLO
@@ -25,6 +27,7 @@ from scraper.nett import Klient
 from scraper.tekst import normaliser
 
 KILDE = "Jobindex"
+VENT_NYTT_FORSOK = 20      # sekunder før det ene nye forsøket ved tidsavbrudd
 SOK_URL = "https://www.jobindex.dk/jobsoegning/storkoebenhavn?q="
 
 # Ett eller to ord per søk (robots.txt tillater ikke flere).
@@ -50,8 +53,18 @@ def hent(klient: Klient | None = None) -> list[Annonse]:
     global SISTE_TREFF
     klient = klient or Klient()
     annonser: dict[str, Annonse] = {}
+    nytt_forsok = True              # høyst ett nytt forsøk i hele kjøringen
     for sok in SOK:
-        for a in tolk_side(klient.hent(lag_url(sok)).text):
+        try:
+            svar = klient.hent(lag_url(sok))
+        except (requests.Timeout, requests.ConnectionError):
+            if not nytt_forsok:
+                raise
+            nytt_forsok = False
+            print(f"  Jobindex svarte ikke i tide. Prøver én gang til om {VENT_NYTT_FORSOK} sekunder.")
+            time.sleep(VENT_NYTT_FORSOK)
+            svar = klient.hent(lag_url(sok))
+        for a in tolk_side(svar.text):
             annonser.setdefault(a.url, a)       # beholder den første hvis den finnes fra før
     # copy.copy: filtreringen endrer annonsene, men oppslaget skal se dem slik Jobindex ga dem.
     SISTE_TREFF = [copy.copy(a) for a in annonser.values()]

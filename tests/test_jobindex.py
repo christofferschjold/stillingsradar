@@ -78,3 +78,26 @@ def test_samme_annonse_fra_flere_sok_kommer_en_gang(monkeypatch):
 def test_endret_side_gir_feil():
     with pytest.raises(RuntimeError):
         tolk_side("<html>Ingen data</html>")
+
+
+def test_ett_nytt_forsok_ved_tidsavbrudd(monkeypatch):
+    import requests
+    monkeypatch.setattr(jobindex.time, "sleep", lambda s: None)
+    monkeypatch.setattr(jobindex, "SISTE_TREFF", [])
+
+    class Klient:
+        def __init__(self, feil):
+            self.feil, self.kall = feil, 0
+
+        def hent(self, url):
+            self.kall += 1
+            if self.kall <= self.feil:
+                raise requests.ReadTimeout("tregt")
+            return type("Svar", (), {"text": side(treff(1, "Studentermedhjælper"))})
+
+    k = Klient(1)
+    assert len(hent(k)) == 1 and k.kall == len(SOK) + 1
+    k = Klient(2)                                   # også det nye forsøket feiler: kilden meldes som feilet
+    with pytest.raises(requests.ReadTimeout):
+        hent(k)
+    assert k.kall == 2
