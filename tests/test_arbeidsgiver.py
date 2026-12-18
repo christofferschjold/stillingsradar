@@ -133,3 +133,78 @@ def test_greenhouse_api(tmp_path):
         "Eksempel Transport A/S", "Student Assistant - Group Finance", "kobenhavn")
     assert svar.funn.url == "https://boards.greenhouse.io/eks/jobs/1"
     assert svar.funn.frist == "2027-01-10"
+
+
+# ---------------------------------------------------------------- JavaScript-lister (nettleser)
+
+class FalskNettleser:
+    """Som scraper.nettleser.Nettleser, men svarer fra en ordbok {url: (endelig url, html)}."""
+
+    def __init__(self, sider: dict):
+        self.sider, self.aapnet = sider, []
+
+    def hent_html(self, url):
+        self.aapnet.append(url)
+        return self.sider.get(url)
+
+    def lukk(self):
+        pass
+
+
+TOM_LISTE = """<html><body><h1>Ledige stillinger</h1><div id="app">Laster …</div></body></html>"""
+NEDE = {"api.lever.co", "boards-api.greenhouse.io", "api.smartrecruiters.com", "eksempelkapital.teamtailor.com"}
+
+
+def test_javascript_liste_bare_naar_vanlig_henting_ikke_gir_stillingen(tmp_path):
+    basis = "https://www.eksempelkapital.no"
+    klient = FalskKlient({f"{basis}/": FORSIDE, f"{basis}/karriere": TOM_LISTE,
+                          f"{basis}/karriere/summer-analyst-2027": ANNONSE}, nede=NEDE)
+    nettleser = FalskNettleser({f"{basis}/karriere": (f"{basis}/karriere", KARRIERE)})
+    oppslag = ag.Arbeidsgiveroppslag(klient, sti=tmp_path / "k.yaml", nettleser=nettleser)
+    svar = oppslag.finn("Eksempel Kapital ASA", "Summer Analyst 2027", "oslo")
+    assert svar.funn is not None and svar.funn.frist == "2027-01-15"
+    assert nettleser.aapnet == [f"{basis}/karriere"]        # bare lista; annonsen ble hentet vanlig
+    assert oppslag.js_treff == 1 and oppslag.js_sider == 1
+    # Samme regel for sikre treff: en annen tittel gir ingen detaljer, også etter JavaScript.
+    oppslag2 = ag.Arbeidsgiveroppslag(klient, sti=tmp_path / "k2.yaml", nettleser=nettleser)
+    assert oppslag2.finn("Eksempel Kapital ASA", "Summer Associate", "oslo").funn is None
+
+
+def test_nettleseren_brukes_ikke_naar_vanlig_henting_virker(tmp_path):
+    basis = "https://www.eksempelkapital.no"
+    klient = FalskKlient({f"{basis}/": FORSIDE, f"{basis}/karriere": KARRIERE,
+                          f"{basis}/karriere/summer-analyst-2027": ANNONSE}, nede=NEDE)
+    nettleser = FalskNettleser({})
+    oppslag = ag.Arbeidsgiveroppslag(klient, sti=tmp_path / "k.yaml", nettleser=nettleser)
+    assert oppslag.finn("Eksempel Kapital ASA", "Summer Analyst 2027", "oslo").funn is not None
+    assert nettleser.aapnet == []
+
+
+def test_nettleseren_respekterer_robots_og_forbudte_sider(tmp_path):
+    basis = "https://www.eksempelkapital.no"
+    # robots.txt forbyr lista: den åpnes verken vanlig eller i nettleseren.
+    klient = FalskKlient({f"{basis}/robots.txt": "User-agent: *\nDisallow: /karriere\n",
+                          f"{basis}/": FORSIDE, f"{basis}/karriere": TOM_LISTE}, nede=NEDE)
+    nettleser = FalskNettleser({f"{basis}/karriere": (f"{basis}/karriere", KARRIERE)})
+    oppslag = ag.Arbeidsgiveroppslag(klient, sti=tmp_path / "k.yaml", nettleser=nettleser)
+    assert oppslag.finn("Eksempel Kapital ASA", "Summer Analyst 2027", "oslo").funn is None
+    assert nettleser.aapnet == []
+    # Siden sender nettleseren videre til LinkedIn: svaret brukes ikke.
+    klient = FalskKlient({f"{basis}/": FORSIDE, f"{basis}/karriere": TOM_LISTE}, nede=NEDE)
+    nettleser = FalskNettleser({f"{basis}/karriere": ("https://www.linkedin.com/company/x/jobs", KARRIERE)})
+    oppslag = ag.Arbeidsgiveroppslag(klient, sti=tmp_path / "k2.yaml", nettleser=nettleser)
+    assert oppslag.finn("Eksempel Kapital ASA", "Summer Analyst 2027", "oslo").funn is None
+
+
+def test_maks_sider_i_nettleseren(tmp_path, monkeypatch):
+    monkeypatch.setattr(ag, "MAKS_JS_SIDER", 0)
+    basis = "https://www.eksempelkapital.no"
+    klient = FalskKlient({f"{basis}/": FORSIDE, f"{basis}/karriere": TOM_LISTE}, nede=NEDE)
+    nettleser = FalskNettleser({f"{basis}/karriere": (f"{basis}/karriere", KARRIERE)})
+    oppslag = ag.Arbeidsgiveroppslag(klient, sti=tmp_path / "k.yaml", nettleser=nettleser)
+    assert oppslag.finn("Eksempel Kapital ASA", "Summer Analyst 2027", "oslo").funn is None
+    assert nettleser.aapnet == []
+
+
+def test_falsk_klient_starter_aldri_ekte_nettleser(tmp_path):
+    assert ag.Arbeidsgiveroppslag(FalskKlient({}), sti=tmp_path / "k.yaml").nettleser is None

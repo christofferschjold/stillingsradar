@@ -7,5 +7,7 @@ lxml==5.3.0
 PyYAML==6.0.2
 # Tidssonedata, så Europe/Oslo virker også på Windows
 tzdata==2024.2
+# Headless Chromium til arbeidsgiversider som krever JavaScript (e-postvarslene)
+playwright==1.66.0
 # Tester
 pytest==8.3.4

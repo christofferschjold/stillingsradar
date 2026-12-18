@@ -40,6 +40,7 @@ ROT = Path(__file__).resolve().parent.parent
 KARRIERESIDER_STI = ROT / "config" / "karrieresider.yaml"
 ROBOT_NAVN = "Stillingsradar"           # første ord i User-Agent (det robots.txt sammenlignes med)
 MAKS_TEKST = 4000                       # så mye av annonseteksten som lagres
+MAKS_JS_SIDER = 30                      # maks sider åpnet i nettleseren per kjøring (de er tunge)
 
 # Nettsteder vi aldri åpner: LinkedIn og FINN forbyr automatisk innhenting, og søkemotorer brukes ikke.
 FORBUDT = re.compile(r"(^|\.)(linkedin\.com|lnkd\.in|finn\.no|google\.[a-z.]+|bing\.com|duckduckgo\.com|"
@@ -180,13 +181,25 @@ class Robots:
 class Arbeidsgiveroppslag:
     """Slår opp stillinger hos arbeidsgiverne. Ett objekt per kjøring (robots.txt huskes)."""
 
-    def __init__(self, klient: Klient | None = None, sti: Path = KARRIERESIDER_STI):
+    def __init__(self, klient: Klient | None = None, sti: Path = KARRIERESIDER_STI, nettleser="auto"):
         # Kortere tidsavbrudd enn ellers: mange av adressene vi gjetter, finnes ikke.
         self.klient = klient or Klient(pause=1.5, timeout=10)
         self.robots = Robots(self.klient)
         self.sti = sti
         self.karrieresider = les_karrieresider(sti)
         self.lister: dict[str, str | None] = {}          # selskapsnøkkel -> liste-URL funnet i denne kjøringen
+        # Headless Chromium for lister som bare vises med JavaScript. «auto»: bare i ekte
+        # kjøringer (ikke når testene gir en falsk klient), og bare hvis Playwright finnes.
+        if nettleser == "auto":
+            from scraper.nettleser import Nettleser
+            nettleser = Nettleser.hvis_tilgjengelig(self.klient, FORBUDT) if klient is None else None
+        self.nettleser = nettleser
+        self.js_sider = 0          # sider åpnet i nettleseren (til rapporten)
+        self.js_treff = 0          # stillinger funnet først etter JavaScript
+
+    def lukk(self) -> None:
+        if self.nettleser is not None:
+            self.nettleser.lukk()
 
     def finn(self, selskap: str | None, tittel: str, by: str) -> Oppslag:
         """Leter etter stillingen. Lagrer adressen i karrieresider.yaml når stillingen ble funnet."""
@@ -349,12 +362,39 @@ class Arbeidsgiveroppslag:
                         liste_url, side = neste, ny
                         lenke = _finn_lenke(side, liste_url, tittel)
                     break
+        via_js = False
         if lenke is None:
+            # Vanlig henting ga ikke stillingen. Kanskje lista lastes med JavaScript:
+            # åpne den samme siden (og eventuelt «Se ledige stillinger» derfra) i nettleseren.
+            lenke = self._lenke_med_js(liste_url, tittel)
+            via_js = lenke is not None
+        if lenke is None or not self._kan_hente(lenke):
             return liste_url, None
-        if not self._kan_hente(lenke) or (annonse := self._side(lenke)) is None:
-            return liste_url, None
-        funn = _funn_fra_side(annonse, lenke, tittel)
+        annonse = self._side(lenke)
+        funn = _funn_fra_side(annonse, lenke, tittel) if annonse is not None else None
+        if funn is None and (js := self._side_js(lenke)) is not None:
+            funn = _funn_fra_side(js, lenke, tittel)        # annonsen selv vises bare med JavaScript
+            via_js = via_js or funn is not None
+        if funn is not None and via_js:
+            self.js_treff += 1
         return liste_url, funn
+
+    def _lenke_med_js(self, liste_url: str | None, tittel: str) -> str | None:
+        """Lenken til stillingen på lista slik den ser ut etter JavaScript (sikkert treff), ellers None."""
+        if not liste_url or self.nettleser is None or not self._kan_hente(liste_url):
+            return None
+        side = self._side_js(liste_url)
+        if side is None:
+            return None
+        if (lenke := _finn_lenke(side, liste_url, tittel)) is not None:
+            return lenke
+        for a in side.find_all("a", href=True):
+            if _LISTE_LENKE.search(a.get_text(" ")):
+                neste = urljoin(liste_url, a["href"])
+                if neste != liste_url and self._kan_hente(neste) and (ny := self._side_js(neste)) is not None:
+                    return _finn_lenke(ny, neste, tittel)
+                break
+        return None
 
     def _finn_karriereside(self, forside_url: str, forside: BeautifulSoup):
         """Karrieresiden: lenken fra forsiden, ellers de vanlige adressene (/karriere, /jobs …)."""
@@ -388,6 +428,20 @@ class Arbeidsgiveroppslag:
         if FORBUDT.search((urlparse(svar.url).hostname or "").lower()):
             return None
         return BeautifulSoup(svar.text, "lxml")
+
+    def _side_js(self, url: str) -> BeautifulSoup | None:
+        """Siden etter at JavaScript har kjørt (headless Chromium). Samme regler som _side:
+        robots.txt må tillate den, og LinkedIn, FINN o.l. åpnes aldri (heller ikke via omdirigering)."""
+        if self.nettleser is None or self.js_sider >= MAKS_JS_SIDER or not self._kan_hente(url):
+            return None
+        self.js_sider += 1
+        svar = self.nettleser.hent_html(url)
+        if svar is None:
+            return None
+        endelig, innhold = svar
+        if FORBUDT.search((urlparse(endelig).hostname or "").lower()) or not self.robots.tillatt(endelig):
+            return None
+        return BeautifulSoup(innhold, "lxml")
 
     def _json(self, url: str):
         if not self.robots.tillatt(url):

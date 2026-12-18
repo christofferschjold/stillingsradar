@@ -82,6 +82,26 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # Headless Chromium til oppslagene hos arbeidsgiverne (bare sider som krever JavaScript).
+      # Nettleseren caches med Playwright-versjonen i nøkkelen, så den lastes ned bare når versjonen endres.
+      - name: Finn Playwright-versjonen
+        id: pw
+        run: echo "versjon=$(pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.versjon }}
+
+      - name: Installer Chromium (bare uten cache)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: python -m playwright install --with-deps --only-shell chromium
+
+      - name: Installer systempakkene til Chromium (ved cache-treff)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: python -m playwright install-deps chromium
+
       - name: Kjør skriptet for Oslo og København
         env:
           PYTHONUNBUFFERED: "1"

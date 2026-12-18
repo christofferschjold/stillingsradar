@@ -388,3 +388,8 @@ def avslutt() -> None:
     print(f"\nE-postvarsler – detaljer: NAV {s['nav']}, Jobindex {s['jobindex']}, "
           f"arbeidsgiverens side {s['arbeidsgiver']}, ikke funnet {s['ikke_funnet']}, "
           f"fra tidligere kjøringer {s['fra_for']}")
+    if k.oppslag is not None:
+        o = k.oppslag
+        print(f"Oppslag hos arbeidsgiverne: {o.klient.antall} vanlige forespørsler, "
+              f"{o.js_sider} sider åpnet i nettleser (JavaScript), {o.js_treff} treff via nettleseren")
+        o.lukk()
