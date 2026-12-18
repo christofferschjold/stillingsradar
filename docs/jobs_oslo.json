@@ -1,12 +1,12 @@
 {
-  "sist_oppdatert": "2026-12-18T00:50:42+01:00",
+  "sist_oppdatert": "2026-12-18T00:57:51+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
-      "NNU CBS": "ok",
-      "Internship Norge": "ok",
-      "Næringslivsutvalget NHHS": "ok",
-      "NAV / arbeidsplassen.no": "ok",
+      "NNU CBS": "hoppet over",
+      "Internship Norge": "hoppet over",
+      "Næringslivsutvalget NHHS": "hoppet over",
+      "NAV / arbeidsplassen.no": "hoppet over",
       "LinkedIn (e-postvarsel)": "ok",
       "FINN (e-postvarsel)": "ok"
     }
