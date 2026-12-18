@@ -1,40 +1,28 @@
 {
-  "generert": "2026-12-18T01:07:14+01:00",
+  "generert": "2026-12-18T03:34:36+01:00",
   "annonser": [
     {
-      "tittel": "Junior Business Analyst (Student assistant)",
-      "selskap": "Visibuilt",
+      "tittel": "Finansøkonomer til praktik i Danske Bank på Sjælland",
+      "selskap": "Danske Bank",
+      "stillingstype": "Praktik",
+      "omrade": "Finans og investering",
+      "sted": "København V",
+      "frist": null,
+      "lopende_frist": false,
+      "url": "https://www.jobindex.dk/vis-job/r14160356",
+      "forst_sett": "2026-12-18T03:34:36+01:00",
+      "kort_beskrivelse": "Vil du kickstarte din karriere i finansverdenen og arbejde med rådgivning, der gør en forskel?"
+    },
+    {
+      "tittel": "Student Worker Data Analyst, AID",
+      "selskap": "GN Group",
       "stillingstype": "Studiejobb",
       "omrade": "Analyse",
-      "sted": "København, Midtjylland, Danmark",
+      "sted": "Ballerup, Midtjylland, Danmark",
       "frist": null,
       "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4501935282",
-      "forst_sett": "2026-12-18T01:07:14+01:00",
-      "kort_beskrivelse": ""
-    },
-    {
-      "tittel": "Internship at EF Copenhagen",
-      "selskap": "EF",
-      "stillingstype": "Internship",
-      "omrade": null,
-      "sted": "Midtjylland, Danmark",
-      "frist": null,
-      "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4483611962",
-      "forst_sett": "2026-12-18T01:07:14+01:00",
-      "kort_beskrivelse": ""
-    },
-    {
-      "tittel": "Commercial Team Intern",
-      "selskap": "SKANDINAVISK",
-      "stillingstype": "Internship",
-      "omrade": "Forretningsutvikling",
-      "sted": "København, Midtjylland, Danmark",
-      "frist": null,
-      "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4503081107",
-      "forst_sett": "2026-12-18T01:07:14+01:00",
+      "url": "https://www.linkedin.com/jobs/view/4498742642",
+      "forst_sett": "2026-12-18T03:34:36+01:00",
       "kort_beskrivelse": ""
     }
   ]

@@ -6,7 +6,8 @@
   "fd5bbcebc404845f6063dea07415ee9bdaf924f53a0ef4aa88ae68adad335a08": "2026-12-18",
   "e8f80769bc1f81650836c7230addafd7cea042652bbdf0d2e211f1732ed880c5": "2026-12-18",
   "72379a9d816bcea3e70f99fb30f2b29b369e66e391c834164abd29bff56c767b": "2026-12-18",
-  "feb4906a70f85b5c5038fe2fb17699f224433bdf7ca9d1c085f8f0257cfbe7de": "2026-12-18"
+  "feb4906a70f85b5c5038fe2fb17699f224433bdf7ca9d1c085f8f0257cfbe7de": "2026-12-18",
+  "683c7a26525b18b90e0f6944bed2c3cbd24187791d4995c3ffa0504a634aa3d7": "2026-12-18"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -18,7 +19,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": "ikke_funnet"
+   "oppslag": "ikke_funnet",
+   "sist_sjekket": "2026-12-18T03:33:29+01:00"
   },
   "https://www.linkedin.com/jobs/view/4499701985": {
    "kilde": "linkedin",
@@ -29,7 +31,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": "ikke_funnet"
+   "oppslag": "ikke_funnet",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4502703444": {
    "kilde": "linkedin",
@@ -39,8 +42,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
-   "detaljer": null,
-   "oppslag": "ingen_karriereside"
+   "detaljer": {
+    "frist": "2027-01-11",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Er du interesseret i at prøve kræfter med at arbejde i en styrelse og arbejde med it-opgaver inden for drift og systemforvaltning?\nSom studentermedhjælper vil du få egne ansvarsområder, som du selv er drivende på og når i mål med.\nDu vil derved berøre flere arbejdsopgaver, som kommer til at udfordre og udvikle dig personligt og fagligt.",
+    "url": "https://www.jobindex.dk/vis-job/h1725328",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4499704739": {
    "kilde": "linkedin",
@@ -50,8 +60,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
-   "detaljer": null,
-   "oppslag": "ingen_karriereside"
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Har du lyst til at indgå i et team, hvis hovedopgave er at understøtte regnskab- og indkøbsprocessen i Kultur-, Fritids- og...",
+    "url": "https://www.jobindex.dk/vis-job/r14146603",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4502253692": {
    "kilde": "linkedin",
@@ -60,9 +77,10 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T01:06:33+01:00",
+   "sist_i_varsel": "2026-12-18T03:33:47+01:00",
    "detaljer": null,
-   "oppslag": "ingen_karriereside"
+   "oppslag": "ingen_karriereside",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4499995934": {
    "kilde": "linkedin",
@@ -72,8 +90,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
-   "detaljer": null,
-   "oppslag": "ikke_funnet"
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Are you curious about how financial insights help shape business decisions in a global supply chain?",
+    "url": "https://www.jobindex.dk/vis-job/r14152309",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4501258242": {
    "kilde": "linkedin",
@@ -84,7 +109,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": "ikke_funnet"
+   "oppslag": "ikke_funnet",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4494702071": {
    "kilde": "linkedin",
@@ -95,7 +121,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": "ingen_karriereside"
+   "oppslag": "ingen_karriereside",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4501319596": {
    "kilde": "linkedin",
@@ -106,7 +133,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": "ingen_karriereside"
+   "oppslag": "ingen_karriereside",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4483611962": {
    "kilde": "linkedin",
@@ -117,7 +145,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": "ikke_funnet"
+   "oppslag": "ikke_funnet",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4503081107": {
    "kilde": "linkedin",
@@ -128,7 +157,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": "ingen_karriereside"
+   "oppslag": "ingen_karriereside",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4502170253": {
    "kilde": "linkedin",
@@ -138,8 +168,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
-   "detaljer": null,
-   "oppslag": "ingen_karriereside"
+   "detaljer": {
+    "frist": "2027-01-04",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Are you looking for an exciting internship opportunity with one of the world’s largest NGOs? Then you might be our new intern starting in August 2026!\nYou will contribute to the development of communications, visibility, and fundraising materials, including presentations, case studies, donor-facing products, and other content that strengthens external engagement.",
+    "url": "https://www.jobindex.dk/vis-job/h1725941",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4484237998": {
    "kilde": "linkedin",
@@ -150,7 +187,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": null
+   "oppslag": "ikke_funnet",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4501354140": {
    "kilde": "linkedin",
@@ -171,8 +209,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
-   "detaljer": null,
-   "oppslag": null
+   "detaljer": {
+    "frist": "2027-01-05",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Kunne du tænke dig at lære om Skatteforvaltningens interne processer i Danmarks største styrelse, har du en skarp pen, og kan du holde blikket på det vigtigste, når der er travlt?\nDu vil komme til at samarbejde med kontorets anden student om at sikre og udvikle kontorets varemodtagelse, og du vil derudover få en opgaveportefølje, der matcher dine interesser og kompetencer.",
+    "url": "https://www.jobindex.dk/vis-job/h1724638",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4502369583": {
    "kilde": "linkedin",
@@ -181,9 +226,10 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T01:06:33+01:00",
+   "sist_i_varsel": "2026-12-18T03:33:47+01:00",
    "detaljer": null,
-   "oppslag": null
+   "oppslag": "ingen_karriereside",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4501239657": {
    "kilde": "linkedin",
@@ -193,8 +239,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
-   "detaljer": null,
-   "oppslag": null
+   "detaljer": {
+    "frist": "2027-01-10",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Vil du have praksiserfaring med generalistopgaver i centraladministrationen? Søger du faglige udfordringer, forskellige opgaver og en høj grad af autonomi på en arbejdsplads med mangeartede opgaver og højt til loftet?\nSå søger vi en student til at bistå med forskelligartede sekretariatsopgaver, understøttelse af projektledere og procesansvarlige samt andre generalistopgaver.",
+    "url": "https://www.jobindex.dk/vis-job/h1724798",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4501894624": {
    "kilde": "linkedin",
@@ -205,7 +258,8 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
-   "oppslag": null
+   "oppslag": "ingen_karriereside",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4499976155": {
    "kilde": "linkedin",
@@ -215,8 +269,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
-   "detaljer": null,
-   "oppslag": null
+   "detaljer": {
+    "frist": "2026-12-31",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Help teams at Tryg find practical ways to use AI in their day-to-day work.\nYou’ll help turn data and business questions into guidance on where and how to adopt AI across the Tryg Group. You’ll build your analytical and problem-solving skills alongside experienced colleagues and senior leadership.",
+    "url": "https://www.jobindex.dk/vis-job/h1724958",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4501935282": {
    "kilde": "linkedin",
@@ -225,9 +286,10 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T01:06:33+01:00",
+   "sist_i_varsel": "2026-12-18T03:33:47+01:00",
    "detaljer": null,
-   "oppslag": null
+   "oppslag": "ikke_funnet",
+   "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4494930340": {
    "kilde": "linkedin",
@@ -238,6 +300,42 @@
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4500305754": {
+   "kilde": "linkedin",
+   "tittel": "Student Assistant, Digital Partners (Global E-Commerce)",
+   "selskap": "Pandora",
+   "sted": "København, Midtjylland, Danmark",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-18T03:33:47+01:00",
+   "sist_i_varsel": "2026-12-18T03:33:47+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4498742642": {
+   "kilde": "linkedin",
+   "tittel": "Student Worker Data Analyst, AID",
+   "selskap": "GN Group",
+   "sted": "Ballerup, Midtjylland, Danmark",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-18T03:33:47+01:00",
+   "sist_i_varsel": "2026-12-18T03:33:47+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4501121199": {
+   "kilde": "linkedin",
+   "tittel": "Studentermedhjælper til analyse, kommunikation og forretningsudvikling",
+   "selskap": "Tryg",
+   "sted": "Ballerup, Midtjylland, Danmark",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-18T03:33:47+01:00",
+   "sist_i_varsel": "2026-12-18T03:33:47+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
    "oppslag": null
   }
  }
