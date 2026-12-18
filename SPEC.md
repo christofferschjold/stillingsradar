@@ -85,7 +85,7 @@ Merket «Sjekk krav» forklarer hvorfor i et lite tooltip (ved hover, og ved try
 
 ## Oppdatering
 
-- To ganger daglig i norsk tid (Europe/Oslo): **omtrent kl. 00:30 og kl. 13:00**. Tidene er omtrentlige fordi GitHub Actions kan forsinke planlagte kjøringer.
+- To ganger daglig i norsk tid (Europe/Oslo): **omtrent kl. 00:07 og kl. 12:37**. Tidene er omtrentlige fordi GitHub Actions kan forsinke planlagte kjøringer. De er lagt utenom hel og halv time, når køen hos GitHub er lengst.
 - Ved hver oppdatering:
   1. Hent annonser fra alle kildene.
   2. Sorter bort åpenbart uaktuelle titler. Åpne deretter annonsesiden for resten (med mellomlagring, så hver side hentes bare én gang), fordi filtreringen trenger hele annonseteksten.
@@ -167,7 +167,7 @@ Begge kan angres ved å klikke på nytt. Avhukingene lagres slik at de er de sam
 
 - Nettsiden er en statisk side på GitHub Pages (offentlig repo) som leser annonsene fra én fil per by: docs/jobs_oslo.json og docs/jobs_kobenhavn.json. Avhukingene lagres i en gratis Supabase-database med innlogging, slik at de synkes mellom PC og mobil.
 - Supabase-tabell: `job_status(user_id uuid default auth.uid(), job_id text, status text check in ('sokt','krysset_ut'), job jsonb, updated_at timestamptz default now(), primary key (user_id, job_id))`, med RLS for select/insert/update/delete på egne rader. Kolonnen `job` er øyeblikksbildet av annonsen.
-- Et Python-skript kjøres av GitHub Actions (.github/workflows/update.yml) omtrent kl. 00:30 og kl. 13:00 norsk tid, for Oslo og København. Det henter, filtrerer og sorterer annonsene og oppdaterer docs/jobs_<by>.json og docs/nye_<by>.json.
+- Et Python-skript kjøres av GitHub Actions (.github/workflows/update.yml) omtrent kl. 00:07 og kl. 12:37 norsk tid, for Oslo og København. Det henter, filtrerer og sorterer annonsene og oppdaterer docs/jobs_<by>.json og docs/nye_<by>.json.
   - Cron går i UTC, så det er to linjer per klokkeslett (sommertid og vintertid). Workflowen ser hvilken linje som startet den og slipper bare gjennom den som passer med Oslo-tid.
   - Datafilene som må huskes til neste gang (docs/jobs_*, docs/nye_*, data/forst_sett_*, data/detaljcache.json, data/nav_tilstand.json) committes, og siden publiseres i samme kjøring.
   - Rapporten over forkastede annonser ligger som artefaktene «forkastet_oslo» og «forkastet_kobenhavn» på kjøringen i 14 dager.

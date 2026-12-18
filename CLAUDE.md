@@ -12,7 +12,7 @@ Profilen min (grunnlaget for filtreringen) står i PROFIL.md. Den er gitignorert
 - E-postvarsler (LinkedIn og FINN fra Gmail, IMAP, bare lesetilgang): scraper/epost.py, scraper/sources/epostvarsler.py, oppslag hos arbeidsgiver i scraper/arbeidsgiver.py og config/karrieresider.yaml. Hemmelighetene GMAIL_USER og GMAIL_APP_PASSWORD skal aldri skrives til logg, filer eller commits, og e-postinnhold lagres aldri (bare stillingsfelt og hash av Message-ID i data/epostvarsler.json). LinkedIn- og FINN-sidene åpnes aldri.
 - Nettside: docs/ (ren HTML, CSS og JavaScript, ingen byggesteg), publisert med GitHub Pages
 - Avhukinger: Supabase (tabellen job_status), innlogging med e-post og passord (påkrevd for å se siden; passordet setter jeg selv)
-- Tidsstyring: GitHub Actions, .github/workflows/update.yml (kl. 00:30 og 13:00 norsk tid, og manuelt med `gh workflow run update.yml`; uten en kilde: `-f hopp_over=jobindex`)
+- Tidsstyring: GitHub Actions, .github/workflows/update.yml (kl. 00:07 og 12:37 norsk tid, og manuelt med `gh workflow run update.yml`; uten en kilde: `-f hopp_over=jobindex`)
 - Nettadresse: https://christofferschjold.github.io/stillingsradar/ (repo: christofferschjold/stillingsradar, offentlig)
 
 ## Arbeidsregler

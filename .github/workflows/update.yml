@@ -1,6 +1,6 @@
 # Henter nye annonser to ganger i døgnet og publiserer nettsiden på GitHub Pages.
 #
-#   planlagt kl. 00:30 og 13:00 norsk tid -> hent, commit data, publiser
+#   planlagt kl. 00:07 og 12:37 norsk tid -> hent, commit data, publiser
 #   startet manuelt (workflow_dispatch)   -> hent, commit data, publiser
 #   push som endrer docs/                 -> bare publiser (kildene spørres ikke)
 name: Oppdater stillingsradar
@@ -9,10 +9,11 @@ on:
   schedule:
     # Cron går i UTC og kjenner ikke sommertid. Derfor to linjer per klokkeslett;
     # jobben «plan» slipper bare gjennom den som passer med Oslo-tid akkurat nå.
-    - cron: "30 22 * * *"   # 00:30 sommertid (UTC+2)
-    - cron: "30 23 * * *"   # 00:30 vintertid (UTC+1)
-    - cron: "0 11 * * *"    # 13:00 sommertid
-    - cron: "0 12 * * *"    # 13:00 vintertid
+    # Minuttene er med vilje ikke hel eller halv time: da er køen hos GitHub lengst.
+    - cron: "7 22 * * *"    # 00:07 sommertid (UTC+2)
+    - cron: "7 23 * * *"    # 00:07 vintertid (UTC+1)
+    - cron: "37 10 * * *"   # 12:37 sommertid
+    - cron: "37 11 * * *"   # 12:37 vintertid
   workflow_dispatch:
     inputs:
       hopp_over:
@@ -54,8 +55,8 @@ jobs:
             push)              publiser=true ;;
             schedule)
               case "$offset $CRON" in
-                "+0200 30 22 * * *"|"+0200 0 11 * * *") hent=true; publiser=true ;;
-                "+0100 30 23 * * *"|"+0100 0 12 * * *") hent=true; publiser=true ;;
+                "+0200 7 22 * * *"|"+0200 37 10 * * *") hent=true; publiser=true ;;
+                "+0100 7 23 * * *"|"+0100 37 11 * * *") hent=true; publiser=true ;;
               esac ;;
           esac
           echo "Hendelse: $HENDELSE, cron: ${CRON:-ingen}, Oslo-offset: $offset -> hent=$hent, publiser=$publiser"

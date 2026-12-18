@@ -694,3 +694,12 @@ def test_graduate_stopper_ikke_studentstillinger():
     assert forfilter_tittel("Finance Graduate", kbh) == "Tittel: «graduate*»"
     assert forfilter_tittel("Marketing Specialist (Student/Graduate)", kbh) == "Tittel: «marketing*»"
     assert forfilter_tittel("Student Assistant, Customer Success", kbh) == "Tittel: «customer success»"
+
+
+def test_people_operations_er_ute_for_vanlige_kilder_i_kobenhavn():
+    from scraper.filtrering import forfilter_tittel, vurder_epost
+    kbh, tittel = last_regler(by="kobenhavn"), "People & Operations Specialist (Part-time Student/Graduate Position)"
+    assert forfilter_tittel(tittel, kbh) == "Tittel: «people & operations»"
+    # E-postvarslene har sin egen regel: der er stillingen med, men merket «Sjekk krav».
+    v = vurder_epost(Annonse(tittel, "LinkedIn (e-postvarsel)", "u", selskap="Eksempel ApS", sted="København"), kbh)
+    assert v.med and "Tittel: «people & operations»" in v.sjekk_krav_grunner
