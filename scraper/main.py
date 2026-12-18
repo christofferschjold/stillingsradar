@@ -178,7 +178,8 @@ def kjor(kilder=None, naa: datetime | None = None,
     lagring.skriv_nye_24t(med, naa, nye_24t_sti)
     epost_kilder = [k for k in kilder if hasattr(k, "behandle")]
     uten_karriereside = sorted({s for k in epost_kilder for s in k.kjoring.uten_karriereside
-                                if any(a.selskap == s for a in med)}) if epost_kilder else []
+                                if any(a.selskap == s and a.kilde.endswith("(e-postvarsel)") for a in med)}
+                               ) if epost_kilder else []
     lagring.skriv_forkastet(_forkastet_rader(forkastede, regler, naa), naa, b.navn, forkastet_sti,
                             epost_rader=[{"tittel": a.tittel, "selskap": a.selskap, "kilde": a.kilde,
                                           "url": a.url, "brudd": [g]} for a, g in epost_forkastet],

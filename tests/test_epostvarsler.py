@@ -76,6 +76,11 @@ def test_tolk_linkedin():
          "Hvidovre kommune, Midtjylland, Danmark", "https://www.linkedin.com/jobs/view/1000000002"),
         ("Student Assistant – Marketing", "Eksempel Brands ApS", "Frederiksberg, Hovedstaden, Danmark",
          "https://www.linkedin.com/jobs/view/1000000003"),
+        # Tillegget «Søk med CV og profil» etter stedet skal ikke forskyve feltene.
+        ("Commercial Finance Intern", "EKSEMPEL NORDISK", "København, Midtjylland, Danmark",
+         "https://www.linkedin.com/jobs/view/1000000006"),
+        ("Internship at Eksempel Copenhagen", "EKS", "Midtjylland, Danmark",
+         "https://www.linkedin.com/jobs/view/1000000007"),
         ("Summer Analyst 2027", "Eksempel Kapital ASA", "Oslo, Oslo, Norge",
          "https://www.linkedin.com/jobs/view/1000000004"),
         ("Studentassistent økonomi", "Eksempel Energi AS", "Bergen, Vestland, Norge",
@@ -90,7 +95,8 @@ def test_tolk_linkedin_med_windows_linjeskift():
     tekst = tekst.replace("\r\n", "\n").replace("\n", "\r\n")
     s = epost.tolk_linkedin(tekst, None)
     assert [x.tittel for x in s] == ["Studentermedhjælper i Finance", "Student Assistant – Group Finance",
-                                     "Student Assistant – Marketing", "Summer Analyst 2027",
+                                     "Student Assistant – Marketing", "Commercial Finance Intern",
+                                     "Internship at Eksempel Copenhagen", "Summer Analyst 2027",
                                      "Studentassistent økonomi"]
     assert s[0].sted == "København, Midtjylland, Danmark"
     assert not any("Administrer" in (x.selskap or "") or x.tittel.endswith(".") for x in s)
@@ -197,7 +203,7 @@ def test_les_varsler_bare_lesetilgang(falsk_gmail):
     res = epost.les_varsler(NAA, set(), bruker="ola@example.com", passord="abcd efgh")
     assert res.lest == {"linkedin": 1, "finn": 1}
     assert res.hoppet_over == 1                            # FINN Torget leses ikke videre
-    assert len(res.stillinger) == 8
+    assert len(res.stillinger) == 10
     assert ("select", '"LINKEDIN / FINN"', True) in falsk_gmail.kall          # readonly
     henting = [k[1] for k in falsk_gmail.kall if k[0] == "fetch"]
     assert all("PEEK" in h for h in henting)                                # merker ikke som lest
@@ -348,7 +354,11 @@ def test_hele_lopet_oslo_og_kobenhavn(tmp_path, uten_nav_og_jobindex):
     assert "- Eksempel Regnskap AS" in rapport and "- Eksempel Industri AS" in rapport
 
     kbh = kjor_by(tmp_path, "kobenhavn", k)
-    assert {a.tittel for a in kbh} == {"Studentermedhjælper i Finance", "Student Assistant – Group Finance"}
+    assert {a.tittel for a in kbh} == {"Studentermedhjælper i Finance", "Student Assistant – Group Finance",
+                                       "Commercial Finance Intern", "Internship at Eksempel Copenhagen"}
+    # Bare regionen som sted: København, men «Sjekk krav» for stedet.
+    ef = next(a for a in kbh if a.tittel == "Internship at Eksempel Copenhagen")
+    assert "Usikkert sted: Midtjylland, Danmark" in ef.sjekk_krav_forklaring
     rapport = (tmp_path / "kobenhavn" / "forkastet_kobenhavn.md").read_text(encoding="utf-8")
     assert "Student Assistant – Marketing" in rapport
 
@@ -356,7 +366,7 @@ def test_hele_lopet_oslo_og_kobenhavn(tmp_path, uten_nav_og_jobindex):
     k.lagre()
     lager = json.loads((tmp_path / "epostvarsler.json").read_text(encoding="utf-8"))
     assert set(lager) == {"behandlet", "stillinger"}
-    assert len(lager["stillinger"]) == 8
+    assert len(lager["stillinger"]) == 10
     assert "example.com" not in json.dumps(lager)
     assert lager["stillinger"]["https://www.finn.no/job/ad/400000001"]["oppslag"] == "ingen_karriereside"
 

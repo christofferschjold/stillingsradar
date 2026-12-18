@@ -132,7 +132,8 @@ _LI_STOY = re.compile(
     r"^(dette firmaet ansetter|this company is actively hiring|\d+ tidligere studiekamerat|"
     r"\d+ (school )?alum|\d+ forbindelse|\d+ connection|søk enkelt|easy apply|enkel søknad|"
     r"promoted$|promotert$|aktivt rekrutterende|actively recruiting|ny$|new$|"
-    r"\d+ søkere|\d+ applicants|vis stilling|view job|se alle stillinger|see all jobs)",
+    r"\d+ søkere|\d+ applicants|vis stilling|view job|se alle stillinger|see all jobs|"
+    r"søk med cv|apply with (your )?(cv|resume)|søg med cv)",
     re.I)
 
 
@@ -160,19 +161,32 @@ def _linkedin_tekst(tekst: str) -> list[Stilling]:
             continue
         lenke = next((l for m in re.finditer(r"https?://\S+", linje) if (l := rens_linkedin(m[0]))), None)
         if lenke is None:
-            if linje and "http" not in linje:
-                buffer.append(linje)
+            if "http" not in linje:
+                buffer.append(linje)          # tomme linjer tas med: de skiller avsnittene
             continue
-        # Innledningen («Stillingsvarselet er opprettet: … .») er hele setninger; de tas bort.
-        innhold = [l for l in buffer if not _LI_STOY.match(l) and not _er_setning(l) and not l.endswith(":")]
+        felt = _stillingsavsnitt(buffer)
         buffer = []
-        if len(innhold) < 2:
-            continue
-        innhold = innhold[-3:]       # de tre linjene rett før lenken: tittel, selskap, sted
-        tittel, selskap = innhold[0], innhold[1]
-        sted = innhold[2] if len(innhold) > 2 else None
-        stillinger.append(Stilling(LINKEDIN, tittel, selskap, sted, lenke))
+        if felt:
+            tittel, selskap, sted = (felt + [None])[:3]
+            stillinger.append(Stilling(LINKEDIN, tittel, selskap, sted, lenke))
     return stillinger
+
+
+def _stillingsavsnitt(linjer: list[str]) -> list[str] | None:
+    """Tittel, selskap og sted: de første linjene i det første avsnittet med minst to
+    brukbare linjer. Innledningen (hele setninger) og tillegg som «2 forbindelser» eller
+    «Søk med CV og profil» etter stedet hoppes over."""
+    avsnitt: list[list[str]] = [[]]
+    for l in linjer:
+        if l:
+            avsnitt[-1].append(l)
+        elif avsnitt[-1]:
+            avsnitt.append([])
+    for a in avsnitt:
+        brukbare = [l for l in a if not _LI_STOY.match(l) and not _er_setning(l) and not l.endswith(":")]
+        if len(brukbare) >= 2:
+            return brukbare[:3]
+    return None
 
 
 # ---------------------------------------------------------------- Tolking av FINN

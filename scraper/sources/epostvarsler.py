@@ -51,7 +51,10 @@ MAKS_TEKST = 4000
 _BARE_LAND = {"oslo": Ordliste(["norge", "norway"]), "kobenhavn": Ordliste(["danmark", "denmark"])}
 _GENERELLE = Ordliste(["norge", "norway", "danmark", "denmark", "hele norge", "hele danmark", "flere byer",
                        "flere steder", "flere lokationer", "multiple cities", "multiple locations",
-                       "remote", "hybrid", "on-site", "eksternt"])
+                       "remote", "hybrid", "on-site", "eksternt",
+                       # Bare regionen (LinkedIn skriver f.eks. «Midtjylland, Danmark» for København).
+                       "midtjylland", "hovedstaden", "region hovedstaden", "sjælland", "syddanmark",
+                       "nordjylland", "akershus", "viken", "østlandet"])
 
 
 # ---------------------------------------------------------------- Sortering til by
