@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/4fc6f42e-3f68-4e53-9f72-250e5ddce787",
+ "neste_url": "/api/v1/feed/4e81c7f2-7122-4a00-9eee-81da42fd0238",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -107,7 +107,19 @@
    "tittel": "Motiveres du av å bidra i utvikling av digitale løsninger for å etablere framtidens \"beste praksis\" innenfor offentlig forvaltning?",
    "selskap": "Tolletaten",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-18T01:19:02.321499+01:00"
+   "sist_endret": "2026-12-18T08:27:10.708497+01:00"
+  },
+  "778b63aa-c62c-4007-b715-d276a3431cce": {
+   "tittel": "Vikariat for HR-rådgiver karriereutvikling",
+   "selskap": "Universitetet i Oslo",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-18T12:59:53.694791+01:00"
+  },
+  "20544f85-da94-4897-9e24-3b44d19d8685": {
+   "tittel": "Inntil ett års vikariat som rådgiver/seniorrådgiver ",
+   "selskap": "Landbruksdirektoratet",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-18T15:54:59.003122+01:00"
   }
  }
 }
