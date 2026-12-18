@@ -15,7 +15,8 @@
   "619a62cca399377550c08541b92bd8566479c86f965333248c6fece21f2eb3f1": "2026-12-18",
   "e9e37958fe788897656867ffcd2c233dd072491df763b11b24c9f710e01de5f7": "2026-12-18",
   "c8ae6f0a7389ca1e257b8b7134d371ddb6b9a218be3c4a8b53ee008bb738eee8": "2026-12-18",
-  "ccb80d07b406b562fcf0cecc2e5b43e6b6bc01992f3aa862284293b285a546ab": "2026-12-18"
+  "ccb80d07b406b562fcf0cecc2e5b43e6b6bc01992f3aa862284293b285a546ab": "2026-12-18",
+  "bf7ec473f483ca2f37017c7b60b43095fa1bb895dbe4f379595254e598967ead": "2026-12-18"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -37,7 +38,7 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T18:16:59+01:00",
+   "sist_i_varsel": "2026-12-18T19:43:37+01:00",
    "detaljer": null,
    "oppslag": "ikke_funnet",
    "sist_sjekket": "2026-12-18T03:34:36+01:00"
@@ -67,7 +68,7 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T18:16:59+01:00",
+   "sist_i_varsel": "2026-12-18T19:43:37+01:00",
    "detaljer": {
     "frist": null,
     "lopende_frist": false,
@@ -85,7 +86,7 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T18:16:59+01:00",
+   "sist_i_varsel": "2026-12-18T19:43:37+01:00",
    "detaljer": null,
    "oppslag": "ingen_karriereside",
    "sist_sjekket": "2026-12-18T03:34:36+01:00"
@@ -216,7 +217,7 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T18:16:59+01:00",
+   "sist_i_varsel": "2026-12-18T19:43:37+01:00",
    "detaljer": {
     "frist": "2027-01-05",
     "lopende_frist": false,
@@ -234,7 +235,7 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T18:16:59+01:00",
+   "sist_i_varsel": "2026-12-18T19:43:37+01:00",
    "detaljer": null,
    "oppslag": "ingen_karriereside",
    "sist_sjekket": "2026-12-18T03:34:36+01:00"
@@ -294,7 +295,7 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
-   "sist_i_varsel": "2026-12-18T18:16:59+01:00",
+   "sist_i_varsel": "2026-12-18T19:43:37+01:00",
    "detaljer": null,
    "oppslag": "ikke_funnet",
    "sist_sjekket": "2026-12-18T03:34:36+01:00"
@@ -320,8 +321,8 @@
    "mottatt": "2026-12-18T03:33:47+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
    "detaljer": null,
-   "sist_sjekket": null,
-   "oppslag": null
+   "sist_sjekket": "2026-12-18T19:43:42+01:00",
+   "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4498742642": {
    "kilde": "linkedin",
@@ -344,8 +345,8 @@
    "mottatt": "2026-12-18T03:33:47+01:00",
    "sist_i_varsel": "2026-12-18T03:33:47+01:00",
    "detaljer": null,
-   "sist_sjekket": null,
-   "oppslag": null
+   "sist_sjekket": "2026-12-18T19:43:42+01:00",
+   "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4501243610": {
    "kilde": "linkedin",
@@ -383,24 +384,24 @@
    "tittel": "Student Assistant, Global Pricing",
    "selskap": "Radiometer",
    "sted": "Bronshoj-Husum, Midtjylland, Danmark",
-   "by": null,
+   "by": "kobenhavn",
    "mottatt": "2026-12-18T18:16:59+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
    "detaljer": null,
-   "sist_sjekket": null,
-   "oppslag": null
+   "sist_sjekket": "2026-12-18T19:43:42+01:00",
+   "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4500300709": {
    "kilde": "linkedin",
    "tittel": "Student assistant, Commercial Business Insights",
    "selskap": "Radiometer",
    "sted": "Bronshoj-Husum, Midtjylland, Danmark",
-   "by": null,
+   "by": "kobenhavn",
    "mottatt": "2026-12-18T18:16:59+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
    "detaljer": null,
-   "sist_sjekket": null,
-   "oppslag": null
+   "sist_sjekket": "2026-12-18T19:43:42+01:00",
+   "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4501255232": {
    "kilde": "linkedin",
