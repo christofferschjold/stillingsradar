@@ -118,8 +118,15 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T01:06:33+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
-   "detaljer": null,
-   "oppslag": "ikke_funnet",
+   "detaljer": {
+    "frist": "2027-01-10",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Hos os får du ikke blot et studiejob – du får mulighed for at omsætte din teoretiske viden til praksis og opbygge stærke kompetencer inden for data, analyse og offentlig økonomistyring.\nDet giver dig en alsidig værktøjskasse, som stiller dig rigtig stærkt, når du er færdiguddannet og skal tage det næste skridt i din karriere.",
+    "url": "https://www.jobindex.dk/vis-job/h1724943",
+    "kilde": "Jobindex"
+   },
+   "oppslag": "funnet",
    "sist_sjekket": "2026-12-18T03:34:36+01:00"
   },
   "https://www.linkedin.com/jobs/view/4494702071": {
@@ -345,9 +352,16 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T03:33:47+01:00",
    "sist_i_varsel": "2026-12-18T03:33:47+01:00",
-   "detaljer": null,
+   "detaljer": {
+    "frist": "2027-01-06",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Vil du kombinere din interesse for data og analyse med skriftlig og visuel formidling? Motiveres du af at omsætte komplekse budskaber til klare indsigter og bidrage til udviklingen af en kommerciel forretning?\nDu kommer til at arbejde i krydsfeltet mellem analyse, kommunikation og forretningsudvikling. Du får ansvar for egne opgaver og bliver en central støtte i teamets arbejde med at skabe værdi.",
+    "url": "https://www.jobindex.dk/vis-job/h1725641",
+    "kilde": "Jobindex"
+   },
    "sist_sjekket": "2026-12-18T19:43:42+01:00",
-   "oppslag": "ikke_funnet"
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4501243610": {
    "kilde": "linkedin",
