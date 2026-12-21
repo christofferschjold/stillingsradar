@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/cbeb3afe-def6-406e-9934-2a977135f211",
+ "neste_url": "/api/v1/feed/9d9eb4cc-476c-4c9a-972c-3bda0d17c444",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -120,6 +120,12 @@
    "selskap": "Landbruksdirektoratet",
    "kommune": "OSLO",
    "sist_endret": "2026-12-18T15:54:59.003122+01:00"
+  },
+  "dba33028-04c2-4363-8bbb-8bd54fb46f69": {
+   "tittel": "Seks sommerstudenter. Ett spill. Valg som får konsekvenser. ",
+   "selskap": "Skatteetaten, IT",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-20T23:17:58.280187+01:00"
   }
  }
 }
