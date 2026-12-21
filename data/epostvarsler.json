@@ -17,7 +17,9 @@
   "c8ae6f0a7389ca1e257b8b7134d371ddb6b9a218be3c4a8b53ee008bb738eee8": "2026-12-18",
   "ccb80d07b406b562fcf0cecc2e5b43e6b6bc01992f3aa862284293b285a546ab": "2026-12-18",
   "bf7ec473f483ca2f37017c7b60b43095fa1bb895dbe4f379595254e598967ead": "2026-12-18",
-  "4c86762861fd8e3eac7b19d79b86ebfeac8fdfb0aa05464f8ecf3db37d668228": "2026-12-19"
+  "4c86762861fd8e3eac7b19d79b86ebfeac8fdfb0aa05464f8ecf3db37d668228": "2026-12-19",
+  "7bed770a7c22ef5a597a6c370a44cded8e934f0ed63cd0803fdd25708d41f650": "2026-12-21",
+  "750d3a5974e9c653adbe278e91a6a38e6a4943024411ff75010bf3c1fb3f3367": "2026-12-21"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -484,6 +486,30 @@
    "detaljer": null,
    "sist_sjekket": "2026-12-18T18:17:06+01:00",
    "oppslag": "ikke_funnet"
+  },
+  "https://www.linkedin.com/jobs/view/4496030430": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Student Assistant – Vaccines (Student Worker)",
+   "sted": "Sanofi",
+   "by": null,
+   "mottatt": "2026-12-21T21:28:32+01:00",
+   "sist_i_varsel": "2026-12-21T21:28:32+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4204851102": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Student Digital Sales Associate",
+   "sted": "Saxo Bank",
+   "by": null,
+   "mottatt": "2026-12-21T21:28:32+01:00",
+   "sist_i_varsel": "2026-12-21T21:28:32+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
   }
  }
 }

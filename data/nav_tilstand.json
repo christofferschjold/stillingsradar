@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/9d9eb4cc-476c-4c9a-972c-3bda0d17c444",
+ "neste_url": "/api/v1/feed/f764c61d-7778-4df9-a64a-7971d0f3f4d4",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -113,19 +113,13 @@
    "tittel": "Vikariat for HR-rådgiver karriereutvikling",
    "selskap": "Universitetet i Oslo",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-18T12:59:53.694791+01:00"
+   "sist_endret": "2026-12-21T08:00:10.249043+01:00"
   },
   "20544f85-da94-4897-9e24-3b44d19d8685": {
    "tittel": "Inntil ett års vikariat som rådgiver/seniorrådgiver ",
    "selskap": "Landbruksdirektoratet",
    "kommune": "OSLO",
-   "sist_endret": "2026-12-18T15:54:59.003122+01:00"
-  },
-  "dba33028-04c2-4363-8bbb-8bd54fb46f69": {
-   "tittel": "Seks sommerstudenter. Ett spill. Valg som får konsekvenser. ",
-   "selskap": "Skatteetaten, IT",
-   "kommune": "OSLO",
-   "sist_endret": "2026-12-20T23:17:58.280187+01:00"
+   "sist_endret": "2026-12-21T08:50:18.764733+01:00"
   }
  }
 }
