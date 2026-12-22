@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/6086ec24-d665-4e79-b5cd-c19352902609",
+ "neste_url": "/api/v1/feed/fd9e82ca-865c-4ab5-9f69-c9f0a4fee1bd",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -114,6 +114,12 @@
    "selskap": "Landbruksdirektoratet",
    "kommune": "OSLO",
    "sist_endret": "2026-12-21T08:50:18.764733+01:00"
+  },
+  "3a915a6c-1040-4671-9067-71c501fd0be2": {
+   "tittel": "HR-konsulent - vikariat",
+   "selskap": "Administrasjon og digitale tjenester, Oslo kommune, Næringsetaten",
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-22T16:44:31.980836+01:00"
   }
  }
 }
