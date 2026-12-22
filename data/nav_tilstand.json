@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/f764c61d-7778-4df9-a64a-7971d0f3f4d4",
+ "neste_url": "/api/v1/feed/6086ec24-d665-4e79-b5cd-c19352902609",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -78,12 +78,6 @@
    "selskap": "Espira Gartnerløkka",
    "kommune": "OSLO",
    "sist_endret": "2026-12-09T08:43:45.900835+01:00"
-  },
-  "c9dc888a-fd94-414c-8e20-2fec05b73a0e": {
-   "tittel": "Rådgiver økonomi og analyse av helsetjenester (vikariat)",
-   "selskap": "Økonomi, Oslo kommune, Bydel Vestre Aker",
-   "kommune": "OSLO",
-   "sist_endret": "2026-12-14T08:02:04.33119+01:00"
   },
   "d676a60e-af7c-4194-9dc2-98f080b18ee1": {
    "tittel": "Vil du støtte og utvikle fremtidens  oppsøkende tjenester i Oslo i tråd med forskning, praksis og unges egne erfaringer? ",

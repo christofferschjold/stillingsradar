@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-21T21:28:05+01:00",
+  "sist_oppdatert": "2026-12-22T04:49:52+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -13,31 +13,6 @@
     }
   },
   "annonser": [
-    {
-      "id": "f7ee5ff759db",
-      "tittel": "Rådgiver økonomi og analyse av helsetjenester (vikariat)",
-      "selskap": "Økonomi, Oslo kommune, Bydel Vestre Aker",
-      "stillingstype": "Vikariat",
-      "kategori": "deltid",
-      "omrade": "Økonomi og regnskap",
-      "sted": "Oslo",
-      "oppstart": null,
-      "frist": "2026-12-21",
-      "lopende_frist": false,
-      "kilde": "NAV / arbeidsplassen.no",
-      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/c9dc888a-fd94-414c-8e20-2fec05b73a0e",
-      "forst_sett": "2026-12-12T05:58:24+01:00",
-      "publisert": "2026-12-11",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Arbeidsperiode ikke oppgitt",
-        "Nevner tekniske ferdigheter: «power bi»"
-      ],
-      "relevans": 17,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
-      "sjekk_frist": false
-    },
     {
       "id": "e215fe577d1a",
       "tittel": "Internships",
