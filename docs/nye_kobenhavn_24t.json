@@ -1,6 +1,30 @@
 {
-  "generert": "2026-12-22T19:16:45+01:00",
+  "generert": "2026-12-23T04:16:19+01:00",
   "annonser": [
+    {
+      "tittel": "Bliv studentermedhjælper i Non-Financial Risk med fokus på AI og udvikling af fremtidens risikostyring",
+      "selskap": "Nykredit",
+      "stillingstype": "Studiejobb",
+      "omrade": "Finans og investering",
+      "sted": "København",
+      "frist": null,
+      "lopende_frist": false,
+      "url": "https://www.linkedin.com/jobs/view/4501241686",
+      "forst_sett": "2026-12-23T04:16:19+01:00",
+      "kort_beskrivelse": "Du bliver også en del af Nykredit-koncernen, hvor vi bl.a. lover muligheder og udvikling til dig, der vil og kan. Det vil du også opleve gennem vores unge/studenternetværk, Nykredit Youth."
+    },
+    {
+      "tittel": "Digital studentermedhjælper til Indhold & Aktivering",
+      "selskap": "PFA",
+      "stillingstype": "Studiejobb",
+      "omrade": "Finans og investering",
+      "sted": "København kommune",
+      "frist": "2027-01-18",
+      "lopende_frist": false,
+      "url": "https://www.linkedin.com/jobs/view/4503675104",
+      "forst_sett": "2026-12-22T19:16:45+01:00",
+      "kort_beskrivelse": "Du får mulighed for at arbejde med digital kommunikation, der bliver set og brugt af rigtig mange mennesker. Du kan navigere i forskellige CMS og gøre vores digitale indhold lettere at finde og forstå."
+    },
     {
       "tittel": "Bliv studentermedhjælper i Nykredit Portefølje Administration",
       "selskap": "Nykredit",
@@ -23,7 +47,7 @@
       "lopende_frist": false,
       "url": "https://www.linkedin.com/jobs/view/4504030721",
       "forst_sett": "2026-12-22T19:16:45+01:00",
-      "kort_beskrivelse": ""
+      "kort_beskrivelse": "Vil du være med til at præge udviklingen i Danmarks største kommune?"
     },
     {
       "tittel": "Studentermedhjælper, Cash Management",
@@ -35,19 +59,7 @@
       "lopende_frist": false,
       "url": "https://www.linkedin.com/jobs/view/4504599351",
       "forst_sett": "2026-12-22T19:16:45+01:00",
-      "kort_beskrivelse": ""
-    },
-    {
-      "tittel": "Digital studentermedhjælper til Indhold & Aktivering",
-      "selskap": "PFA",
-      "stillingstype": "Studiejobb",
-      "omrade": "Finans og investering",
-      "sted": "København kommune",
-      "frist": null,
-      "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4503675104",
-      "forst_sett": "2026-12-22T19:16:45+01:00",
-      "kort_beskrivelse": ""
+      "kort_beskrivelse": "Er du nysgerrig efter at vide, hvordan store virksomheder håndterer deres likviditet på tværs af lande og konti?"
     },
     {
       "tittel": "Client Service Associate (Student Assistant) - Native Polish, Czech/Slovak Speaker",
@@ -71,7 +83,7 @@
       "lopende_frist": false,
       "url": "https://www.jobindex.dk/vis-job/h1727771",
       "forst_sett": "2026-12-22T04:50:32+01:00",
-      "kort_beskrivelse": ""
+      "kort_beskrivelse": "Her får du et studiejob, hvor du både bidrager til den daglige drift og får mulighed for at arbejde med økonomiske analyser og forretningsunderstøttelse."
     },
     {
       "tittel": "Studentermedhjælper til Business Partnering & Controlling",
@@ -83,7 +95,7 @@
       "lopende_frist": false,
       "url": "https://www.jobindex.dk/vis-job/h1727911",
       "forst_sett": "2026-12-22T04:50:32+01:00",
-      "kort_beskrivelse": ""
+      "kort_beskrivelse": "Du vil bl.a. medvirke i månedsgennemgang og budgetopfølgning sammen med teamet samt med support i udarbejdelse af forecast og budgetter. Du får en fleksibel deltidsstilling på 15 timer om ugen."
     },
     {
       "tittel": "Studentermedhjælper til Kontor for Budget i Økonomiforvaltningen, Københavns Kommune",
@@ -95,7 +107,7 @@
       "lopende_frist": false,
       "url": "https://www.jobindex.dk/vis-job/r14166505",
       "forst_sett": "2026-12-22T04:50:32+01:00",
-      "kort_beskrivelse": ""
+      "kort_beskrivelse": "Vil du arbejde med økonomi, politik og budgetlægning i Danmarks største kommune?"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "sist_oppdatert": "2026-12-22T19:16:45+01:00",
+  "sist_oppdatert": "2026-12-23T04:16:19+01:00",
   "meta": {
-    "alle_kilder_ok": false,
+    "alle_kilder_ok": true,
     "kilder": {
-      "Jobindex": "feil",
+      "Jobindex": "ok",
       "The Hub": "ok",
       "LinkedIn (e-postvarsel)": "ok",
       "FINN (e-postvarsel)": "ok"
@@ -313,6 +313,30 @@
       "sjekk_frist": false
     },
     {
+      "id": "c644dfbb21dc",
+      "tittel": "Digital studentermedhjælper til Indhold & Aktivering",
+      "selskap": "PFA",
+      "stillingstype": "Studiejobb",
+      "kategori": "deltid",
+      "omrade": "Finans og investering",
+      "sted": "København kommune",
+      "oppstart": null,
+      "frist": "2027-01-18",
+      "lopende_frist": false,
+      "kilde": "LinkedIn (e-postvarsel)",
+      "url": "https://www.linkedin.com/jobs/view/4503675104",
+      "forst_sett": "2026-12-22T19:16:45+01:00",
+      "publisert": "2026-12-22",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Fagområdet er ikke tydelig i tittelen"
+      ],
+      "relevans": 0,
+      "detaljer_url": "https://www.jobindex.dk/vis-job/h1727780",
+      "detaljer_kilde": "Jobindex",
+      "sjekk_frist": false
+    },
+    {
       "id": "c6e3b7cb33f6",
       "tittel": "Bliv studentermedhjælper i Nykredit Portefølje Administration",
       "selskap": "Nykredit",
@@ -338,9 +362,9 @@
       "sjekk_frist": true
     },
     {
-      "id": "ddee106f0e2b",
-      "tittel": "Student specialist",
-      "selskap": "PENSIONS",
+      "id": "7e80c4723ef9",
+      "tittel": "Bliv studentermedhjælper i Non-Financial Risk med fokus på AI og udvikling af fremtidens risikostyring",
+      "selskap": "Nykredit",
       "stillingstype": "Studiejobb",
       "kategori": "deltid",
       "omrade": "Finans og investering",
@@ -348,19 +372,18 @@
       "oppstart": null,
       "frist": null,
       "lopende_frist": false,
-      "kilde": "The Hub",
-      "url": "https://thehub.io/jobs/6af311e86c3b8defb092055d",
-      "forst_sett": "2026-12-18T19:43:42+01:00",
-      "publisert": "2026-11-10",
+      "kilde": "LinkedIn (e-postvarsel)",
+      "url": "https://www.linkedin.com/jobs/view/4501241686",
+      "forst_sett": "2026-12-23T04:16:19+01:00",
+      "publisert": "2026-12-23",
       "sjekk_krav": true,
       "sjekk_krav_forklaring": [
-        "Nevner utdanningskrav eller studieår: «kandidatuddannelse»",
-        "Nevner tekniske ferdigheter: «sql»"
+        "Nevner tekniske ferdigheter: «python», «sql», «programmering»"
       ],
-      "relevans": 15,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
-      "sjekk_frist": false
+      "relevans": 16,
+      "detaljer_url": "https://www.nykredit.com/karriere/stillinger/stilling/?jobId=2026-5641",
+      "detaljer_kilde": "Arbeidsgiverens nettside",
+      "sjekk_frist": true
     },
     {
       "id": "a5e619367f56",
@@ -387,28 +410,6 @@
       "sjekk_frist": true
     },
     {
-      "id": "8bc032c519e3",
-      "tittel": "Business Development Specialist (Part-time Student/Graduate Position)",
-      "selskap": "Millennial Consulting",
-      "stillingstype": "Studiejobb",
-      "kategori": "deltid",
-      "omrade": "Forretningsutvikling",
-      "sted": "København",
-      "oppstart": null,
-      "frist": null,
-      "lopende_frist": false,
-      "kilde": "The Hub",
-      "url": "https://thehub.io/jobs/6b1bdd819b8f26614c66477f",
-      "forst_sett": "2026-12-18T19:43:42+01:00",
-      "publisert": "2026-12-11",
-      "sjekk_krav": false,
-      "sjekk_krav_forklaring": [],
-      "relevans": 12,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
-      "sjekk_frist": false
-    },
-    {
       "id": "6fb3de194474",
       "tittel": "Finance & Accounting Analyst (Student job)",
       "selskap": "Crispa",
@@ -426,6 +427,28 @@
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
       "relevans": 9,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
+    },
+    {
+      "id": "964dceeac784",
+      "tittel": "Finansøkonomer til praktik i Danske Bank på Sjælland",
+      "selskap": "Danske Bank",
+      "stillingstype": "Praktik",
+      "kategori": "internship",
+      "omrade": "Finans og investering",
+      "sted": "København V",
+      "oppstart": null,
+      "frist": null,
+      "lopende_frist": false,
+      "kilde": "Jobindex",
+      "url": "https://www.jobindex.dk/vis-job/r14160356",
+      "forst_sett": "2026-12-18T03:34:36+01:00",
+      "publisert": "2026-12-17",
+      "sjekk_krav": false,
+      "sjekk_krav_forklaring": [],
+      "relevans": 8,
       "detaljer_url": null,
       "detaljer_kilde": null,
       "sjekk_frist": false
@@ -475,23 +498,45 @@
       "sjekk_frist": true
     },
     {
-      "id": "964dceeac784",
-      "tittel": "Finansøkonomer til praktik i Danske Bank på Sjælland",
-      "selskap": "Danske Bank",
-      "stillingstype": "Praktik",
-      "kategori": "internship",
-      "omrade": "Finans og investering",
-      "sted": "København V",
+      "id": "62750ec14a1d",
+      "tittel": "Studiejob: Studentermedhjælper i økonomi og regnskab",
+      "selskap": "Cand ApS",
+      "stillingstype": "Studiejobb",
+      "kategori": "deltid",
+      "omrade": "Økonomi og regnskap",
+      "sted": "København",
       "oppstart": null,
       "frist": null,
       "lopende_frist": false,
       "kilde": "Jobindex",
-      "url": "https://www.jobindex.dk/vis-job/r14160356",
-      "forst_sett": "2026-12-18T03:34:36+01:00",
-      "publisert": "2026-12-17",
+      "url": "https://www.jobindex.dk/vis-job/r14148908",
+      "forst_sett": "2026-12-17T14:05:39+01:00",
+      "publisert": "2026-12-11",
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
-      "relevans": 8,
+      "relevans": 6,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
+    },
+    {
+      "id": "8bc032c519e3",
+      "tittel": "Business Development Specialist (Part-time Student/Graduate Position)",
+      "selskap": "Millennial Consulting",
+      "stillingstype": "Studiejobb",
+      "kategori": "deltid",
+      "omrade": "Forretningsutvikling",
+      "sted": "Frederiksberg",
+      "oppstart": null,
+      "frist": null,
+      "lopende_frist": false,
+      "kilde": "Jobindex",
+      "url": "https://www.jobindex.dk/vis-job/r14148763",
+      "forst_sett": "2026-12-18T19:43:42+01:00",
+      "publisert": "2026-12-11",
+      "sjekk_krav": false,
+      "sjekk_krav_forklaring": [],
+      "relevans": 6,
       "detaljer_url": null,
       "detaljer_kilde": null,
       "sjekk_frist": false
@@ -517,28 +562,6 @@
       "detaljer_url": null,
       "detaljer_kilde": null,
       "sjekk_frist": true
-    },
-    {
-      "id": "62750ec14a1d",
-      "tittel": "Studiejob: Studentermedhjælper i økonomi og regnskab",
-      "selskap": "Cand ApS",
-      "stillingstype": "Studiejobb",
-      "kategori": "deltid",
-      "omrade": "Økonomi og regnskap",
-      "sted": "København",
-      "oppstart": null,
-      "frist": null,
-      "lopende_frist": false,
-      "kilde": "Jobindex",
-      "url": "https://www.jobindex.dk/vis-job/r14148908",
-      "forst_sett": "2026-12-17T14:05:39+01:00",
-      "publisert": "2026-12-11",
-      "sjekk_krav": false,
-      "sjekk_krav_forklaring": [],
-      "relevans": 6,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
-      "sjekk_frist": false
     },
     {
       "id": "46d5b436e063",
@@ -692,8 +715,8 @@
         "Tittelen tyder på en teknisk eller faglig retning: «data»"
       ],
       "relevans": 3,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
+      "detaljer_url": "https://www.jobindex.dk/vis-job/r14146740",
+      "detaljer_kilde": "Jobindex",
       "sjekk_frist": true
     },
     {
@@ -736,8 +759,8 @@
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
       "relevans": 3,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
+      "detaljer_url": "https://www.jobindex.dk/vis-job/r14166504",
+      "detaljer_kilde": "Jobindex",
       "sjekk_frist": true
     },
     {
@@ -977,32 +1000,8 @@
         "Fagområdet er ikke tydelig i tittelen"
       ],
       "relevans": 0,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
-      "sjekk_frist": true
-    },
-    {
-      "id": "c644dfbb21dc",
-      "tittel": "Digital studentermedhjælper til Indhold & Aktivering",
-      "selskap": "PFA",
-      "stillingstype": "Studiejobb",
-      "kategori": "deltid",
-      "omrade": "Finans og investering",
-      "sted": "København kommune",
-      "oppstart": null,
-      "frist": null,
-      "lopende_frist": false,
-      "kilde": "LinkedIn (e-postvarsel)",
-      "url": "https://www.linkedin.com/jobs/view/4503675104",
-      "forst_sett": "2026-12-22T19:16:45+01:00",
-      "publisert": "2026-12-22",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Fagområdet er ikke tydelig i tittelen"
-      ],
-      "relevans": 0,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
+      "detaljer_url": "https://www.jobindex.dk/vis-job/r14167567",
+      "detaljer_kilde": "Jobindex",
       "sjekk_frist": true
     },
     {

@@ -25,7 +25,8 @@
   "e249eef9dd2eb36a0e40564972b7e036e288a2b54cdb140e6b5ca90fe0dacedd": "2026-12-22",
   "7addd2809d7d7111e1100ecf1425722281227fec4f017369967942f2f80566a1": "2026-12-22",
   "9e37a7b32e98d19663a42a53917243e3430dfc6594b4d37dff57a46f0bf17760": "2026-12-22",
-  "756144de69ab91d031d26a5e2d8fef2652396cd6e361f8a9f358a928c7708967": "2026-12-22"
+  "756144de69ab91d031d26a5e2d8fef2652396cd6e361f8a9f358a928c7708967": "2026-12-22",
+  "88b2b7df1d3588b6b537859fcd2842241be39018cd0c62c4d67b37845b00ab64": "2026-12-23"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -348,9 +349,16 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-18T03:33:47+01:00",
    "sist_i_varsel": "2026-12-18T03:33:47+01:00",
-   "detaljer": null,
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "We are looking for a curious and motivated Student Assistant to join our BI, Reporting & Analytics team.",
+    "url": "https://www.jobindex.dk/vis-job/r14146740",
+    "kilde": "Jobindex"
+   },
    "sist_sjekket": "2026-12-18T18:17:06+01:00",
-   "oppslag": "ingen_karriereside"
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4501121199": {
    "kilde": "linkedin",
@@ -433,7 +441,7 @@
    "sted": "København, Midtjylland, Danmark",
    "by": "kobenhavn",
    "mottatt": "2026-12-18T18:16:59+01:00",
-   "sist_i_varsel": "2026-12-22T19:16:38+01:00",
+   "sist_i_varsel": "2026-12-23T04:16:11+01:00",
    "detaljer": {
     "frist": "2027-01-07",
     "lopende_frist": false,
@@ -536,10 +544,17 @@
    "sted": "København",
    "by": "kobenhavn",
    "mottatt": "2026-12-22T19:16:38+01:00",
-   "sist_i_varsel": "2026-12-22T19:16:38+01:00",
-   "detaljer": null,
+   "sist_i_varsel": "2026-12-23T04:16:11+01:00",
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Vil du være med til at præge udviklingen i Danmarks største kommune?",
+    "url": "https://www.jobindex.dk/vis-job/r14166504",
+    "kilde": "Jobindex"
+   },
    "sist_sjekket": "2026-12-22T19:16:45+01:00",
-   "oppslag": "ingen_karriereside"
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4504044153": {
    "kilde": "linkedin",
@@ -548,10 +563,17 @@
    "sted": "København",
    "by": "kobenhavn",
    "mottatt": "2026-12-22T19:16:38+01:00",
-   "sist_i_varsel": "2026-12-22T19:16:38+01:00",
-   "detaljer": null,
+   "sist_i_varsel": "2026-12-23T04:16:11+01:00",
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Vil du arbejde med økonomi, politik og budgetlægning i Danmarks største kommune?",
+    "url": "https://www.jobindex.dk/vis-job/r14166505",
+    "kilde": "Jobindex"
+   },
    "sist_sjekket": "2026-12-22T19:16:45+01:00",
-   "oppslag": "ingen_karriereside"
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4504599351": {
    "kilde": "linkedin",
@@ -560,10 +582,17 @@
    "sted": "København",
    "by": "kobenhavn",
    "mottatt": "2026-12-22T19:16:38+01:00",
-   "sist_i_varsel": "2026-12-22T19:16:38+01:00",
-   "detaljer": null,
+   "sist_i_varsel": "2026-12-23T04:16:11+01:00",
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Er du nysgerrig efter at vide, hvordan store virksomheder håndterer deres likviditet på tværs af lande og konti?",
+    "url": "https://www.jobindex.dk/vis-job/r14167567",
+    "kilde": "Jobindex"
+   },
    "sist_sjekket": "2026-12-22T19:16:45+01:00",
-   "oppslag": "ikke_funnet"
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4504029897": {
    "kilde": "linkedin",
@@ -572,7 +601,7 @@
    "sted": "København",
    "by": "kobenhavn",
    "mottatt": "2026-12-22T19:16:38+01:00",
-   "sist_i_varsel": "2026-12-22T19:16:38+01:00",
+   "sist_i_varsel": "2026-12-23T04:16:11+01:00",
    "detaljer": {
     "frist": null,
     "lopende_frist": false,
@@ -592,9 +621,16 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-22T19:16:38+01:00",
    "sist_i_varsel": "2026-12-22T19:16:38+01:00",
-   "detaljer": null,
+   "detaljer": {
+    "frist": "2027-01-18",
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Du får mulighed for at arbejde med digital kommunikation, der bliver set og brugt af rigtig mange mennesker. Du kan navigere i forskellige CMS og gøre vores digitale indhold lettere at finde og forstå. Du behøver ikke kunne det hele fra begyndelsen, men du skal være grundig, nysgerrig og have lyst til at lære.",
+    "url": "https://www.jobindex.dk/vis-job/h1727780",
+    "kilde": "Jobindex"
+   },
    "sist_sjekket": "2026-12-22T19:16:45+01:00",
-   "oppslag": "ikke_funnet"
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4504132085": {
    "kilde": "linkedin",
@@ -619,6 +655,25 @@
    "detaljer": null,
    "sist_sjekket": "2026-12-22T19:16:45+01:00",
    "oppslag": "ingen_karriereside"
+  },
+  "https://www.linkedin.com/jobs/view/4501241686": {
+   "kilde": "linkedin",
+   "tittel": "Bliv studentermedhjælper i Non-Financial Risk med fokus på AI og udvikling af fremtidens risikostyring",
+   "selskap": "Nykredit",
+   "sted": "København",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-23T04:16:11+01:00",
+   "sist_i_varsel": "2026-12-23T04:16:11+01:00",
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Bliv studentermedhjælper i Non-Financial Risk med fokus på AI og udvikling af fremtidens risikostyring\nVil du være med til at bringe AI ind i fremtidens risikostyring? Har du interesse for kunstig intelligens, data og digital udvikling? Og har du lyst til at være med til at udforske, hvordan nye teknologier kan gøre risikostyringen smartere, mere effektiv og værdiskabende? Så er det måske dig, vi leder efter.\nI Non-Financial Risk (NFR) har vi det overordnede ansvar for risikostyringen af Nykredits ikke-finansielle risici i anden linje. Vi er ansvarlige for at overvåge, udfordre og rapportere på ikke-finansielle risici, herunder bl.a. operationelle risici, conduct risici og datakvalitetsrisici. Vi arbejder løbende med at udvikle vores metoder, processer og værktøjer, og vi ser et stort potentiale i at anvende AI til at styrke vores risikostyring.\nDerfor søger vi en studentermedhjælper, der kan være med til at undersøge, udvikle og omsætte mulighederne inden for AI til konkrete løsninger i vores hverdag.\nDu bliver også en del af Nykredit-koncernen, hvor vi bl.a. lover muligheder og udvikling til dig, der vil og kan. Det vil du også opleve gennem vores unge/studenternetværk, Nykredit Youth. Her bliver du løbende inviteret til faglige oplæg med fx vores egne direktionsmedlemmer som oplægsholdere samt arrangementer, hvor du får mulighed for at netværke med andre unge fra hele koncernen.\nMotiveres du af at bruge AI i praksis og optimere processer?\nSå er du landet rigtigt. Som studentermedhjælper hos os, kan du se frem til at arbejde med at undersøge, hvordan AI kan styrke vores risikostyring. Du får ansvar for at udvikle og afprøve konkrete løsninger i tæt samarbejde med dine kolleger. Dine opgaver omfatter blandt andet:\nUnderstøtte identifikation af områder, hvor AI kan effektivisere eller forbedre vores eksisterende arbejdsgange og processer, herunder automatisering af manuelle processer og administrative opgaver.\nUdvikle og afprøve AI-baserede løsninger til understøttelse af risikovurderinger, analyser og rapportering.\nUndersøge mulighederne for at anvende AI til at skabe bedre indsigt i data om ikke-finansielle risici, hændelser og kontroller.\nHjælpe med øvrige opgaver i afdelingen efter behov.\nVi har ambitioner om at udnytte de muligheder, som AI og ny teknologi giver, og du får derfor mulighed for at være med til at forme, hvordan vi arbejder med AI i Nykredits risikostyring.\nArbejdstiden er cirka 15 timer om ugen, og vi tager naturligvis hensyn til dine forelæsninger og eksamensperioder.\nEr det dig, vi leder efter?\nVi forestiller os, at du har en interesse for AI og nye teknologier og motiveres af at omsætte idéer til løsninger, der kan bruges i praksis. Derudover lægger vi vægt på, at du:\ner i gang med en relevant uddannelse indenfor fx IT, data, teknologi, matematik eller økonomi,\nhar interesse for og praktisk erfaring med at anvende AI fx gennem studiet eller et studiejob,\nhar teknisk forståelse og gerne erfaring med programmering fx Python, SQL eller lignende,\ner analytisk og nysgerrig og kan se muligheder i data og nye teknologier,\nkan arbejde selvstændigt og tage ansvar for at drive opgaver fra idé til løsning,\ner god til at samarbejde og formidle tekniske muligheder på en måde, der giver mening for forretningen.\nDet er ikke et krav, at du har erfaring med risikostyring eller den finansielle sektor. Vi sørger for en grundig introduktion til vores arbejdsprocesser og til Nykredit-koncernen.\nDit nye team\nVi er et team på ni fuldtidsansatte medarbejdere og en studentermedhjælper placeret i København og Aalborg. Som vores nye studentermedhjælper får du arbejdssted i København. Vi prioriterer høj faglighed, stærkt sammenhold og en uformel omgangstone. Vi tror på, at de bedste resultater opstår gennem samarbejde, nysgerrighed og konstruktiv udfordring i teamet og i dialogen med forretningen. Vi er en afdeling, hvor humor, glimt i øjet og højt til loftet værdsættes.\nVi glæder os til at tage godt imod dig som vores nye kollega.",
+    "url": "https://www.nykredit.com/karriere/stillinger/stilling/?jobId=2026-5641",
+    "kilde": "Arbeidsgiverens nettside"
+   },
+   "sist_sjekket": "2026-12-23T04:16:19+01:00",
+   "oppslag": "funnet"
   }
  }
 }
