@@ -30,7 +30,10 @@
   "dedd00fcccf6d951109b88ef8cb2fc36bb85e3fc0dcdf30c9284b864d82ce457": "2026-12-23",
   "0c1fa71c56d331f8c245276d42cb59d5731dd930616b49aa0aa5d2cfa7228b60": "2026-12-23",
   "d1d8a28ebb5b069868f8d4b38d8ac0c476da0e3c56d65789eb0d76f736503e8b": "2026-12-23",
-  "efc026d7eb7b61539593801af8b8307ece06546441267a418f339eb560f6f9f1": "2026-12-23"
+  "efc026d7eb7b61539593801af8b8307ece06546441267a418f339eb560f6f9f1": "2026-12-23",
+  "787881fd6fd94ecb73741160851873848954e99e6ae3dd817d3f7bbfa0199d4f": "2026-12-24",
+  "f4df7dbe5ef36733c3a99c1073640edce5f23276cc26143b0a81a6fe52202726": "2026-12-24",
+  "8d64d218ac9b8546394a7e46e2adc05aac69c6634fcb6a0eaad2cf51ad48cab3": "2026-12-24"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -776,6 +779,78 @@
    "detaljer": null,
    "sist_sjekket": null,
    "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4505457041": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Working Student Financial Lines",
+   "sted": "Allianz Commercial",
+   "by": null,
+   "mottatt": "2026-12-24T18:56:10+01:00",
+   "sist_i_varsel": "2026-12-24T18:56:10+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4504901394": {
+   "kilde": "linkedin",
+   "tittel": "To studentermedhjælpere til Strategisk Indkøb og Mad – med interesse for fødevarer, dataanalyse og EU-projekter",
+   "selskap": "Københavns Kommune",
+   "sted": "København",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-24T18:56:10+01:00",
+   "sist_i_varsel": "2026-12-24T18:56:10+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "oppslag": "ingen_karriereside"
+  },
+  "https://www.linkedin.com/jobs/view/4504699619": {
+   "kilde": "linkedin",
+   "tittel": "Studentermedhjælper til Kontor for Partnerskaber og Internationalt Samarbejde i Økonomiforvaltningen, Københavns Kommune",
+   "selskap": "Københavns Kommune",
+   "sted": "København",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-24T18:56:10+01:00",
+   "sist_i_varsel": "2026-12-24T18:56:10+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "oppslag": "ingen_karriereside"
+  },
+  "https://www.linkedin.com/jobs/view/4494883006": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Student Assistant, Documentation Team",
+   "sted": "Copenhagen Offshore Partners",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-24T18:56:10+01:00",
+   "sist_i_varsel": "2026-12-24T18:56:10+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "oppslag": "ingen_karriereside"
+  },
+  "https://www.linkedin.com/jobs/view/4505454238": {
+   "kilde": "linkedin",
+   "tittel": "Vær med til at sikre Forsvarets indkøb – bliv studentermedhjælper i Forsvarsministeriets Materiel- og Indkøbsstyrelse",
+   "selskap": "Forsvaret",
+   "sted": "København og omegn",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-24T18:56:10+01:00",
+   "sist_i_varsel": "2026-12-24T18:56:10+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "oppslag": "ikke_funnet"
+  },
+  "https://www.linkedin.com/jobs/view/4504905330": {
+   "kilde": "linkedin",
+   "tittel": "Studentermedhjælper til Center for Børn og Unge",
+   "selskap": "Københavns Kommune",
+   "sted": "København",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-24T18:56:10+01:00",
+   "sist_i_varsel": "2026-12-24T18:56:10+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "oppslag": "ingen_karriereside"
   }
  }
 }
