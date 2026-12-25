@@ -1,5 +1,5 @@
 {
-  "generert": "2026-12-24T18:56:18+01:00",
+  "generert": "2026-12-25T04:00:48+01:00",
   "annonser": [
     {
       "tittel": "To studentermedhjælpere til Strategisk Indkøb og Mad – med interesse for fødevarer, dataanalyse og EU-projekter",
@@ -59,54 +59,6 @@
       "lopende_frist": false,
       "url": "https://www.linkedin.com/jobs/view/4504905330",
       "forst_sett": "2026-12-24T18:56:18+01:00",
-      "kort_beskrivelse": ""
-    },
-    {
-      "tittel": "Studentermedhjælper til Aktuariatet",
-      "selskap": "PensionDanmark",
-      "stillingstype": "Studiejobb",
-      "omrade": "Økonomi og regnskap",
-      "sted": "København",
-      "frist": null,
-      "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4504413981",
-      "forst_sett": "2026-12-23T19:13:24+01:00",
-      "kort_beskrivelse": "automatisere og bygge løsninger, der understøtter gode og effektive processer medvirke til at udvide modellandskabet og videreudvikle vores scenarieanalyser bidrage til budgettering og aktuarmæssige analyser undersøge data og problemstillinger grundigt og omsætte dem til brugbare forbedringer"
-    },
-    {
-      "tittel": "Studentermedhjælper til flysalg og analyse",
-      "selskap": "World Jet Trading ApS",
-      "stillingstype": "Studiejobb",
-      "omrade": "Analyse",
-      "sted": "København",
-      "frist": null,
-      "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4505179601",
-      "forst_sett": "2026-12-23T19:13:24+01:00",
-      "kort_beskrivelse": ""
-    },
-    {
-      "tittel": "Studentermedhjælper til Data & Analyse hos Gjensidige",
-      "selskap": "Gjensidige",
-      "stillingstype": "Studiejobb",
-      "omrade": "Analyse",
-      "sted": "København",
-      "frist": null,
-      "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4503184798",
-      "forst_sett": "2026-12-23T19:13:24+01:00",
-      "kort_beskrivelse": "Bygge og videreudvikle semantiske modeller i Microsoft Fabric, som vores rapporter til privatforretningen bygger på. Hente og levere data via API'er og SFTP, fx til og fra eksterne samarbejdspartnere."
-    },
-    {
-      "tittel": "Studentermedhjælper til Kontor for Sikker By og Udsatte Boligområder i Københavns Kommune",
-      "selskap": "Københavns Kommune",
-      "stillingstype": "Studiejobb",
-      "omrade": null,
-      "sted": "København",
-      "frist": null,
-      "lopende_frist": false,
-      "url": "https://www.linkedin.com/jobs/view/4504416381",
-      "forst_sett": "2026-12-23T19:13:24+01:00",
       "kort_beskrivelse": ""
     }
   ]

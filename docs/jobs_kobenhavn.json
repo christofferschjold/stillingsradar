@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-24T18:56:18+01:00",
+  "sist_oppdatert": "2026-12-25T04:00:48+01:00",
   "meta": {
     "alle_kilder_ok": false,
     "kilder": {
@@ -33,6 +33,30 @@
       "sjekk_frist": false
     },
     {
+      "id": "9810ee98b016",
+      "tittel": "Student Assistant, AI Adoption Center of Excellence",
+      "selskap": "Tryg",
+      "stillingstype": "Studiejobb",
+      "kategori": "deltid",
+      "omrade": "Bank og risiko",
+      "sted": "Ballerup, Midtjylland, Danmark",
+      "oppstart": null,
+      "frist": "2026-12-31",
+      "lopende_frist": false,
+      "kilde": "LinkedIn (e-postvarsel)",
+      "url": "https://www.linkedin.com/jobs/view/4499976155",
+      "forst_sett": "2026-12-18T00:58:30+01:00",
+      "publisert": "2026-12-18",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Fagområdet er ikke tydelig i tittelen"
+      ],
+      "relevans": 0,
+      "detaljer_url": "https://www.jobindex.dk/vis-job/h1724958",
+      "detaljer_kilde": "Jobindex",
+      "sjekk_frist": false
+    },
+    {
       "id": "5717ff133cc1",
       "tittel": "Revisorpraktikanter til januar 2028",
       "selskap": "Beierholm Godkendt Revisionspartnerselskab",
@@ -55,30 +79,6 @@
       "relevans": 6,
       "detaljer_url": null,
       "detaljer_kilde": null,
-      "sjekk_frist": false
-    },
-    {
-      "id": "9810ee98b016",
-      "tittel": "Student Assistant, AI Adoption Center of Excellence",
-      "selskap": "Tryg",
-      "stillingstype": "Studiejobb",
-      "kategori": "deltid",
-      "omrade": "Bank og risiko",
-      "sted": "Ballerup, Midtjylland, Danmark",
-      "oppstart": null,
-      "frist": "2026-12-31",
-      "lopende_frist": false,
-      "kilde": "LinkedIn (e-postvarsel)",
-      "url": "https://www.linkedin.com/jobs/view/4499976155",
-      "forst_sett": "2026-12-18T00:58:30+01:00",
-      "publisert": "2026-12-18",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Fagområdet er ikke tydelig i tittelen"
-      ],
-      "relevans": 0,
-      "detaljer_url": "https://www.jobindex.dk/vis-job/h1724958",
-      "detaljer_kilde": "Jobindex",
       "sjekk_frist": false
     },
     {
