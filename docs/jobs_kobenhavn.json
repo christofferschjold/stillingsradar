@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-25T04:00:48+01:00",
+  "sist_oppdatert": "2026-12-25T18:56:23+01:00",
   "meta": {
     "alle_kilder_ok": false,
     "kilder": {
@@ -516,6 +516,31 @@
       "sjekk_krav_forklaring": [],
       "relevans": 8,
       "detaljer_url": "https://pensiondanmark-career.talent-soft.com/job/job-studentermedhj-lper-til-aktuariatet_153.aspx",
+      "detaljer_kilde": "Arbeidsgiverens nettside",
+      "sjekk_frist": true
+    },
+    {
+      "id": "3a065cd73177",
+      "tittel": "Open Talent Pool - all DHI locations",
+      "selskap": "DHI",
+      "stillingstype": null,
+      "kategori": "deltid",
+      "omrade": "Bank og risiko",
+      "sted": "Hørsholm",
+      "oppstart": null,
+      "frist": null,
+      "lopende_frist": false,
+      "kilde": "LinkedIn (e-postvarsel)",
+      "url": "https://www.linkedin.com/jobs/view/4389099710",
+      "forst_sett": "2026-12-25T18:56:23+01:00",
+      "publisert": "2026-12-25",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Fagområdet er ikke tydelig i tittelen",
+        "Nevner krav om erfaring: «years of experience»"
+      ],
+      "relevans": 8,
+      "detaljer_url": "https://dhi.career.emply.com/ad/open-talent-pool-all-dhi-locations/a0ahn5/en",
       "detaljer_kilde": "Arbeidsgiverens nettside",
       "sjekk_frist": true
     },
