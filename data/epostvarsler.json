@@ -35,7 +35,9 @@
   "f4df7dbe5ef36733c3a99c1073640edce5f23276cc26143b0a81a6fe52202726": "2026-12-24",
   "8d64d218ac9b8546394a7e46e2adc05aac69c6634fcb6a0eaad2cf51ad48cab3": "2026-12-24",
   "728ee50a9d76c5afcfacc211681472cbadd2104d8e787047cfd9953bd1e8eb77": "2026-12-25",
-  "df7971a90a4b6a693af41cedc6326ea22834e29e27b919b66efa6b8b8fe4054b": "2026-12-25"
+  "df7971a90a4b6a693af41cedc6326ea22834e29e27b919b66efa6b8b8fe4054b": "2026-12-25",
+  "050f969470fa4274d04287fb55e86e08a4867e72a8d526dd92f88f8f37851075": "2026-12-26",
+  "2cdd7009d30508a7cb1273d273614397912087e5cd9e852b0b7f61b446862a24": "2026-12-26"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -884,6 +886,18 @@
    },
    "sist_sjekket": "2026-12-25T18:56:23+01:00",
    "oppslag": "funnet"
+  },
+  "https://www.linkedin.com/jobs/view/4497521315": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Student assistant - Business Ethics and Compliance",
+   "sted": "COWI",
+   "by": null,
+   "mottatt": "2026-12-26T17:58:58+01:00",
+   "sist_i_varsel": "2026-12-26T17:58:58+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
   }
  }
 }
