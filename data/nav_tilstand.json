@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/fbf708d4-3e5e-4fa7-8b8c-aa8857d2e805",
+ "neste_url": "/api/v1/feed/b035e75d-0ac1-4fe1-a7e1-47f7c8783b57",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -54,18 +54,6 @@
    "selskap": "Bane NOR SF",
    "kommune": "OSLO",
    "sist_endret": "2026-12-07T08:39:55.3394+01:00"
-  },
-  "5f851c04-d1e4-4ee3-911d-2c93db073b6c": {
-   "tittel": "Seniorrådgiver - kommunale planer/vikariat",
-   "selskap": "Akershus fylkeskommune",
-   "kommune": "OSLO",
-   "sist_endret": "2026-12-08T14:57:40.573404+01:00"
-  },
-  "3269981d-72a2-4154-bf61-0df850d6dc98": {
-   "tittel": "Rådgiver PKKM - Planavdelingen vikariat",
-   "selskap": "Akershus fylkeskommune",
-   "kommune": "OSLO",
-   "sist_endret": "2026-12-08T15:16:08.303043+01:00"
   },
   "839d9e05-2f49-408d-99f8-eb8fe4f3c0e5": {
    "tittel": " Jurist søkes til vikariat (førstekonsulent/rådgiver) ",
