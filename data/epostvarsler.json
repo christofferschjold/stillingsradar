@@ -805,9 +805,16 @@
    "by": "kobenhavn",
    "mottatt": "2026-12-24T18:56:10+01:00",
    "sist_i_varsel": "2026-12-24T18:56:10+01:00",
-   "detaljer": null,
+   "detaljer": {
+    "frist": null,
+    "lopende_frist": false,
+    "oppstart": null,
+    "tekst": "Er du i gang med en videregående uddannelse, og har du lyst til at arbejde med nogle af de dagsordener, der former fremtidens offentlige indkøb og måltider?",
+    "url": "https://www.jobindex.dk/vis-job/r14171063",
+    "kilde": "Jobindex"
+   },
    "sist_sjekket": "2026-12-24T18:56:18+01:00",
-   "oppslag": "ingen_karriereside"
+   "oppslag": "funnet"
   },
   "https://www.linkedin.com/jobs/view/4504699619": {
    "kilde": "linkedin",
