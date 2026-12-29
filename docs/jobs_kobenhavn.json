@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-28T22:42:08+01:00",
+  "sist_oppdatert": "2026-12-29T05:38:15+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -10,28 +10,6 @@
     }
   },
   "annonser": [
-    {
-      "id": "d91fa8fc95d0",
-      "tittel": "Studentermedhjælper til Business Controlling",
-      "selskap": "egernsund wienerberger A/S",
-      "stillingstype": "Studiejobb",
-      "kategori": "deltid",
-      "omrade": "Økonomi og regnskap",
-      "sted": "Frederiksberg C",
-      "oppstart": null,
-      "frist": "2026-12-28",
-      "lopende_frist": false,
-      "kilde": "Jobindex",
-      "url": "https://www.jobindex.dk/vis-job/h1720198",
-      "forst_sett": "2026-12-17T14:05:39+01:00",
-      "publisert": "2026-11-30",
-      "sjekk_krav": false,
-      "sjekk_krav_forklaring": [],
-      "relevans": 9,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
-      "sjekk_frist": false
-    },
     {
       "id": "9810ee98b016",
       "tittel": "Student Assistant, AI Adoption Center of Excellence",
