@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/37ad33da-91f3-477d-a5bb-d0a055b6e449",
+ "neste_url": "/api/v1/feed/a7cd6c63-cb9b-4bdb-811c-b9948355886b",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -114,6 +114,12 @@
    "selskap": "Unge funksjonshemmede",
    "kommune": "OSLO",
    "sist_endret": "2026-12-24T09:16:32.093147+01:00"
+  },
+  "cbb89cfe-06f8-4e1e-9764-26f5766721bf": {
+   "tittel": "Operational Lead / Investering og gjennomføring (Engasjement)",
+   "selskap": "Valhalla Capital As",
+   "kommune": "?",
+   "sist_endret": "2026-12-29T15:17:01.206088+01:00"
   }
  }
 }
