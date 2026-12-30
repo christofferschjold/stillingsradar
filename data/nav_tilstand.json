@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/95cea6ae-f749-4c2d-b54a-e0225125cc50",
+ "neste_url": "/api/v1/feed/76cf02b4-9014-4550-aa14-e1a5bdf11607",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -24,12 +24,6 @@
    "selskap": "Bane NOR SF",
    "kommune": "OSLO",
    "sist_endret": "2026-11-30T09:04:47.259874+01:00"
-  },
-  "a5177c27-0748-4ee7-8b30-26deaaa9bab2": {
-   "tittel": "Business Development Intern - Jan-Apr 2027",
-   "selskap": "Livity",
-   "kommune": "OSLO",
-   "sist_endret": "2026-12-01T10:50:20.353104+01:00"
   },
   "f885da75-6aef-435a-8522-7897acf83136": {
    "tittel": "Rådgiver/seniorrådgiver mobilitet og samfunn - Vikariat",
@@ -66,12 +60,6 @@
    "selskap": "Espira Gartnerløkka",
    "kommune": "OSLO",
    "sist_endret": "2026-12-09T08:43:45.900835+01:00"
-  },
-  "d676a60e-af7c-4194-9dc2-98f080b18ee1": {
-   "tittel": "Vil du støtte og utvikle fremtidens  oppsøkende tjenester i Oslo i tråd med forskning, praksis og unges egne erfaringer? ",
-   "selskap": "Uteseksjonen – ledelse og stab, Oslo kommune, Velferdsetaten",
-   "kommune": "OSLO",
-   "sist_endret": "2026-12-17T09:28:12.230796+01:00"
   },
   "f4fb2313-4de3-479a-bcd7-43de32bfaddc": {
    "tittel": "Vil du jobbe med analyse og få relevant erfaring som fint lar seg kombinere med studenttilværelsen?",

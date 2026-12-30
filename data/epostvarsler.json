@@ -38,7 +38,11 @@
   "df7971a90a4b6a693af41cedc6326ea22834e29e27b919b66efa6b8b8fe4054b": "2026-12-25",
   "050f969470fa4274d04287fb55e86e08a4867e72a8d526dd92f88f8f37851075": "2026-12-26",
   "2cdd7009d30508a7cb1273d273614397912087e5cd9e852b0b7f61b446862a24": "2026-12-26",
-  "9376bb25ecc2fff0e4dde0c7059f02164cfc4e067125b3a54acd53d52dc687ca": "2026-12-27"
+  "9376bb25ecc2fff0e4dde0c7059f02164cfc4e067125b3a54acd53d52dc687ca": "2026-12-27",
+  "7a4318afc5247a3bf9cd03a79731622b5c597bdf536aa84a81056f447679819a": "2026-12-31",
+  "687cafcfe54b0ec951cd692bb3d7d69f45b60f8b13e0dcf1a9c592e5d02cf2ab": "2026-12-31",
+  "b5dd402a8542791e3582baddff72929101069600d6c05bde61231d4fa7162952": "2026-12-31",
+  "6c97ae698993019e30e95e8914380f823a137c6b3e0e6ad05818e53a46e2ad58": "2026-12-31"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -708,7 +712,7 @@
    "mottatt": "2026-12-23T19:13:17+01:00",
    "sist_i_varsel": "2026-12-23T19:13:17+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-23T19:13:24+01:00",
+   "sist_sjekket": "2026-12-31T00:04:55+01:00",
    "oppslag": "ingen_karriereside"
   },
   "https://www.linkedin.com/jobs/view/4504413981": {
@@ -770,7 +774,7 @@
    "mottatt": "2026-12-23T19:13:17+01:00",
    "sist_i_varsel": "2026-12-23T19:13:17+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-23T19:13:24+01:00",
+   "sist_sjekket": "2026-12-31T00:04:55+01:00",
    "oppslag": "ingen_karriereside"
   },
   "https://www.linkedin.com/jobs/view/4503164892": {
@@ -915,6 +919,30 @@
    "by": null,
    "mottatt": "2026-12-27T18:30:30+01:00",
    "sist_i_varsel": "2026-12-27T18:30:30+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4505875499": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Bliv studentermedhjælper i Process Automation",
+   "sted": "Nykredit",
+   "by": null,
+   "mottatt": "2026-12-31T00:04:49+01:00",
+   "sist_i_varsel": "2026-12-31T00:04:49+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4499282707": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Student Assistant Global Procurement (Part-Time)",
+   "sted": "Siteimprove",
+   "by": null,
+   "mottatt": "2026-12-31T00:04:49+01:00",
+   "sist_i_varsel": "2026-12-31T00:04:49+01:00",
    "detaljer": null,
    "sist_sjekket": null,
    "oppslag": null
