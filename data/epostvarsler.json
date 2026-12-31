@@ -42,7 +42,13 @@
   "7a4318afc5247a3bf9cd03a79731622b5c597bdf536aa84a81056f447679819a": "2026-12-31",
   "687cafcfe54b0ec951cd692bb3d7d69f45b60f8b13e0dcf1a9c592e5d02cf2ab": "2026-12-31",
   "b5dd402a8542791e3582baddff72929101069600d6c05bde61231d4fa7162952": "2026-12-31",
-  "6c97ae698993019e30e95e8914380f823a137c6b3e0e6ad05818e53a46e2ad58": "2026-12-31"
+  "6c97ae698993019e30e95e8914380f823a137c6b3e0e6ad05818e53a46e2ad58": "2026-12-31",
+  "9bec5aedcba3fe5186da4bba9a1a35a0bb053056208f7429fcd5ee4cc6faa806": "2026-12-31",
+  "ebb67a6276d87d698ebe0459744902cc363051d561226efe2c596f6f2db9146a": "2026-12-31",
+  "3c42e6cffe78dd19787dd00ddaac55ae28378f9417e516157e9e861907b8dcb6": "2026-12-31",
+  "fe8e5a54523e53465e48bf85299ae81f7da6e67a7face3e7f9434e26d49e53c7": "2026-12-31",
+  "51cec3dcc6c34054b2e51d895eca44ee737cd2a1baf8436ab94ad3909510a4b1": "2026-12-31",
+  "5d8d511474204e81bb95371fd4d1f2c657a8e566b1f24cf26cb241e4ab0acfd6": "2026-12-31"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -617,7 +623,7 @@
    "sted": "København",
    "by": "kobenhavn",
    "mottatt": "2026-12-22T19:16:38+01:00",
-   "sist_i_varsel": "2026-12-23T04:16:11+01:00",
+   "sist_i_varsel": "2026-12-31T19:59:53+01:00",
    "detaljer": {
     "frist": null,
     "lopende_frist": false,
@@ -829,7 +835,7 @@
    "mottatt": "2026-12-24T18:56:10+01:00",
    "sist_i_varsel": "2026-12-24T18:56:10+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
    "oppslag": "ingen_karriereside"
   },
   "https://www.linkedin.com/jobs/view/4494883006": {
@@ -841,7 +847,7 @@
    "mottatt": "2026-12-24T18:56:10+01:00",
    "sist_i_varsel": "2026-12-24T18:56:10+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
    "oppslag": "ingen_karriereside"
   },
   "https://www.linkedin.com/jobs/view/4505454238": {
@@ -853,7 +859,7 @@
    "mottatt": "2026-12-24T18:56:10+01:00",
    "sist_i_varsel": "2026-12-24T18:56:10+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
    "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4504905330": {
@@ -865,7 +871,7 @@
    "mottatt": "2026-12-24T18:56:10+01:00",
    "sist_i_varsel": "2026-12-24T18:56:10+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-24T18:56:18+01:00",
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
    "oppslag": "ingen_karriereside"
   },
   "https://www.linkedin.com/jobs/view/4503870867": {
@@ -946,6 +952,66 @@
    "detaljer": null,
    "sist_sjekket": null,
    "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4506544329": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Business Analyst Intern, Consutling",
+   "sted": "Cognizant",
+   "by": null,
+   "mottatt": "2026-12-31T19:59:53+01:00",
+   "sist_i_varsel": "2026-12-31T19:59:53+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4499022169": {
+   "kilde": "linkedin",
+   "tittel": "Studentermedarbejder til PwC Corporate Finance’s Energy & Infrastructure-team",
+   "selskap": "PwC Danmark",
+   "sted": "København",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-31T19:59:53+01:00",
+   "sist_i_varsel": "2026-12-31T19:59:53+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
+   "oppslag": "ingen_karriereside"
+  },
+  "https://www.linkedin.com/jobs/view/4506523997": {
+   "kilde": "linkedin",
+   "tittel": "Studentermedhjælper til rapportering og controlling",
+   "selskap": "If Skadeforsikring",
+   "sted": "København kommune",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-31T19:59:53+01:00",
+   "sist_i_varsel": "2026-12-31T19:59:53+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
+   "oppslag": "ingen_karriereside"
+  },
+  "https://www.linkedin.com/jobs/view/4500258973": {
+   "kilde": "linkedin",
+   "tittel": "Student Assistant, Test Development, GN Hearing",
+   "selskap": "ReSound",
+   "sted": "Ballerup",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-31T19:59:53+01:00",
+   "sist_i_varsel": "2026-12-31T19:59:53+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
+   "oppslag": "ikke_funnet"
+  },
+  "https://www.linkedin.com/jobs/view/4500274164": {
+   "kilde": "linkedin",
+   "tittel": "Studiejob som rådgiverassistent i Roskilde",
+   "selskap": "Jyske Bank",
+   "sted": "Roskilde",
+   "by": "kobenhavn",
+   "mottatt": "2026-12-31T19:59:53+01:00",
+   "sist_i_varsel": "2026-12-31T19:59:53+01:00",
+   "detaljer": null,
+   "sist_sjekket": "2026-12-31T19:59:59+01:00",
+   "oppslag": "ingen_karriereside"
   }
  }
 }

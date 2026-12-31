@@ -1,5 +1,5 @@
 {
- "neste_url": "/api/v1/feed/20899227-d649-47a6-97c1-455779feb78f",
+ "neste_url": "/api/v1/feed/98e586df-ec66-4f96-9e6f-2142de4ee350",
  "kandidater": {
   "018b7b4b-b8c4-4bc5-bdb2-436dfc2fb5bb": {
    "tittel": "Summer Internship 2027",
@@ -106,8 +106,8 @@
   "cbb89cfe-06f8-4e1e-9764-26f5766721bf": {
    "tittel": "Operational Lead / Investering og gjennomføring (Engasjement)",
    "selskap": "Valhalla Capital As",
-   "kommune": "?",
-   "sist_endret": "2026-12-29T15:17:01.206088+01:00"
+   "kommune": "OSLO",
+   "sist_endret": "2026-12-31T11:49:34.537137+01:00"
   }
  }
 }

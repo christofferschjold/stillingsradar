@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-31T04:37:18+01:00",
+  "sist_oppdatert": "2026-12-31T19:59:31+01:00",
   "meta": {
     "alle_kilder_ok": true,
     "kilder": {
@@ -179,6 +179,31 @@
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
       "relevans": 3,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
+    },
+    {
+      "id": "fe9057225d9f",
+      "tittel": "Operational Lead / Investering og gjennomføring (Engasjement)",
+      "selskap": "Valhalla Capital As",
+      "stillingstype": "Engasjement",
+      "kategori": "deltid",
+      "omrade": "Finans og investering",
+      "sted": "Oslo",
+      "oppstart": "2027-01-31",
+      "frist": "2027-01-31",
+      "lopende_frist": false,
+      "kilde": "NAV / arbeidsplassen.no",
+      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/cbb89cfe-06f8-4e1e-9764-26f5766721bf",
+      "forst_sett": "2026-12-31T19:59:31+01:00",
+      "publisert": "2026-12-29",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Arbeidsperiode ikke oppgitt",
+        "Tittelen tyder på lederansvar: «lead»"
+      ],
+      "relevans": 17,
       "detaljer_url": null,
       "detaljer_kilde": null,
       "sjekk_frist": false
