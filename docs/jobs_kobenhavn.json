@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-31T19:59:59+01:00",
+  "sist_oppdatert": "2027-01-01T04:45:10+01:00",
   "meta": {
     "alle_kilder_ok": false,
     "kilder": {
@@ -10,30 +10,6 @@
     }
   },
   "annonser": [
-    {
-      "id": "9810ee98b016",
-      "tittel": "Student Assistant, AI Adoption Center of Excellence",
-      "selskap": "Tryg",
-      "stillingstype": "Studiejobb",
-      "kategori": "deltid",
-      "omrade": "Bank og risiko",
-      "sted": "Ballerup, Midtjylland, Danmark",
-      "oppstart": null,
-      "frist": "2026-12-31",
-      "lopende_frist": false,
-      "kilde": "LinkedIn (e-postvarsel)",
-      "url": "https://www.linkedin.com/jobs/view/4499976155",
-      "forst_sett": "2026-12-18T00:58:30+01:00",
-      "publisert": "2026-12-18",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Fagområdet er ikke tydelig i tittelen"
-      ],
-      "relevans": 0,
-      "detaljer_url": "https://www.jobindex.dk/vis-job/h1724958",
-      "detaljer_kilde": "Jobindex",
-      "sjekk_frist": false
-    },
     {
       "id": "7ba4255736f6",
       "tittel": "Studentermedhjælper til økonomistyring og rapportering i Miljøstyrelsens Digitaliseringskontor",
@@ -103,6 +79,30 @@
       "sjekk_frist": false
     },
     {
+      "id": "aa1ec218b3cc",
+      "tittel": "Bliv studentermedhjælper i Virksomhedsanalyse i Nordhavn",
+      "selskap": "Nykredit",
+      "stillingstype": "Studiejobb",
+      "kategori": "deltid",
+      "omrade": "Økonomi og regnskap",
+      "sted": "København, Midtjylland, Danmark",
+      "oppstart": null,
+      "frist": "2027-01-07",
+      "lopende_frist": false,
+      "kilde": "LinkedIn (e-postvarsel)",
+      "url": "https://www.linkedin.com/jobs/view/4501255232",
+      "forst_sett": "2026-12-18T18:17:06+01:00",
+      "publisert": "2026-12-18",
+      "sjekk_krav": true,
+      "sjekk_krav_forklaring": [
+        "Nevner utdanningskrav eller studieår: «kandidatuddannelse», «cand.merc»"
+      ],
+      "relevans": 14,
+      "detaljer_url": "https://www.nykredit.com/karriere/stillinger/stilling/?jobId=2026-5770",
+      "detaljer_kilde": "Arbeidsgiverens nettside",
+      "sjekk_frist": false
+    },
+    {
       "id": "5717ff133cc1",
       "tittel": "Revisorpraktikanter til januar 2028",
       "selskap": "Beierholm Godkendt Revisionspartnerselskab",
@@ -147,30 +147,6 @@
       "relevans": 3,
       "detaljer_url": null,
       "detaljer_kilde": null,
-      "sjekk_frist": false
-    },
-    {
-      "id": "aa1ec218b3cc",
-      "tittel": "Bliv studentermedhjælper i Virksomhedsanalyse i Nordhavn",
-      "selskap": "Nykredit",
-      "stillingstype": "Studiejobb",
-      "kategori": "deltid",
-      "omrade": "Økonomi og regnskap",
-      "sted": "København, Midtjylland, Danmark",
-      "oppstart": null,
-      "frist": "2027-01-07",
-      "lopende_frist": false,
-      "kilde": "LinkedIn (e-postvarsel)",
-      "url": "https://www.linkedin.com/jobs/view/4501255232",
-      "forst_sett": "2026-12-18T18:17:06+01:00",
-      "publisert": "2026-12-18",
-      "sjekk_krav": true,
-      "sjekk_krav_forklaring": [
-        "Nevner utdanningskrav eller studieår: «kandidatuddannelse», «cand.merc»"
-      ],
-      "relevans": 14,
-      "detaljer_url": "https://www.nykredit.com/karriere/stillinger/stilling/?jobId=2026-5770",
-      "detaljer_kilde": "Arbeidsgiverens nettside",
       "sjekk_frist": false
     },
     {
