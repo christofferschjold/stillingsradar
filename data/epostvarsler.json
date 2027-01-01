@@ -49,7 +49,12 @@
   "fe8e5a54523e53465e48bf85299ae81f7da6e67a7face3e7f9434e26d49e53c7": "2026-12-31",
   "51cec3dcc6c34054b2e51d895eca44ee737cd2a1baf8436ab94ad3909510a4b1": "2026-12-31",
   "5d8d511474204e81bb95371fd4d1f2c657a8e566b1f24cf26cb241e4ab0acfd6": "2026-12-31",
-  "4f4ff41e156052a009211f2734c929133f62b7fea22f236c38e2ea338b678887": "2027-01-01"
+  "4f4ff41e156052a009211f2734c929133f62b7fea22f236c38e2ea338b678887": "2027-01-01",
+  "db5d6768f92596c207993a4cb30f46eec4b124717ee7f2e2a49287c1e3d04f2d": "2027-01-01",
+  "681dcb3ad080144214df99fa331c487edefd6820eb8901d01e3b2d3c8b8ee757": "2027-01-01",
+  "f9624166d1e4ebeb65f52edd3f0220528aeebc7294b0f8fc820d0d8906f905da": "2027-01-01",
+  "aeea9629a2aa11e7f33edc545ba1123f005df1beb4371081b6c48f536663da94": "2027-01-01",
+  "ef5b2a5a7e7efeb7044aa80b4a18034f4882a62361f243117e4372f29b7357dd": "2027-01-01"
  },
  "stillinger": {
   "https://www.linkedin.com/jobs/view/4500985044": {
@@ -332,7 +337,7 @@
    "sist_i_varsel": "2026-12-18T01:06:33+01:00",
    "detaljer": null,
    "oppslag": "ingen_karriereside",
-   "sist_sjekket": "2026-12-25T18:56:23+01:00"
+   "sist_sjekket": "2027-01-01T20:01:21+01:00"
   },
   "https://www.linkedin.com/jobs/view/4500305754": {
    "kilde": "linkedin",
@@ -412,7 +417,7 @@
    "mottatt": "2026-12-18T18:16:59+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-25T18:56:23+01:00",
+   "sist_sjekket": "2027-01-01T20:01:21+01:00",
    "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4500301643": {
@@ -467,7 +472,7 @@
    "mottatt": "2026-12-18T18:16:59+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-25T18:56:23+01:00",
+   "sist_sjekket": "2027-01-01T20:01:21+01:00",
    "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4501142757": {
@@ -479,7 +484,7 @@
    "mottatt": "2026-12-18T18:16:59+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-25T18:56:23+01:00",
+   "sist_sjekket": "2027-01-01T20:01:21+01:00",
    "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4503214886": {
@@ -503,7 +508,7 @@
    "mottatt": "2026-12-18T18:16:59+01:00",
    "sist_i_varsel": "2026-12-18T18:16:59+01:00",
    "detaljer": null,
-   "sist_sjekket": "2026-12-25T18:56:23+01:00",
+   "sist_sjekket": "2027-01-01T20:01:21+01:00",
    "oppslag": "ikke_funnet"
   },
   "https://www.linkedin.com/jobs/view/4496030430": {
@@ -995,6 +1000,42 @@
    "detaljer": null,
    "sist_sjekket": "2026-12-31T19:59:59+01:00",
    "oppslag": "ingen_karriereside"
+  },
+  "https://www.linkedin.com/jobs/view/4498704834": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Student til tværgående styringsopgaver",
+   "sted": "Udviklings- og Forenklingsstyrelsen",
+   "by": null,
+   "mottatt": "2027-01-01T20:01:05+01:00",
+   "sist_i_varsel": "2027-01-01T20:01:05+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4499371189": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Studentermedhjælper søges til udvikling af AI-løsninger og intelligente konsulentværktøjer",
+   "sted": "Devoteam",
+   "by": null,
+   "mottatt": "2027-01-01T20:01:05+01:00",
+   "sist_i_varsel": "2027-01-01T20:01:05+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
+  },
+  "https://www.linkedin.com/jobs/view/4467985442": {
+   "kilde": "linkedin",
+   "tittel": "Hei, Christoffer,",
+   "selskap": "Student Assistant, Software Quality Assurance",
+   "sted": "Trackman",
+   "by": null,
+   "mottatt": "2027-01-01T20:01:05+01:00",
+   "sist_i_varsel": "2027-01-01T20:01:05+01:00",
+   "detaljer": null,
+   "sist_sjekket": null,
+   "oppslag": null
   }
  }
 }
