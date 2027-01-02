@@ -1,9 +1,9 @@
 {
-  "sist_oppdatert": "2027-01-02T04:18:46+01:00",
+  "sist_oppdatert": "2027-01-02T18:32:49+01:00",
   "meta": {
-    "alle_kilder_ok": false,
+    "alle_kilder_ok": true,
     "kilder": {
-      "Jobindex": "feil",
+      "Jobindex": "ok",
       "The Hub": "ok",
       "LinkedIn (e-postvarsel)": "ok",
       "FINN (e-postvarsel)": "ok"
@@ -452,6 +452,28 @@
       "sjekk_frist": false
     },
     {
+      "id": "964dceeac784",
+      "tittel": "Finansøkonomer til praktik i Danske Bank på Sjælland",
+      "selskap": "Danske Bank",
+      "stillingstype": "Praktik",
+      "kategori": "internship",
+      "omrade": "Finans og investering",
+      "sted": "København V",
+      "oppstart": null,
+      "frist": null,
+      "lopende_frist": false,
+      "kilde": "Jobindex",
+      "url": "https://www.jobindex.dk/vis-job/r14160356",
+      "forst_sett": "2026-12-18T03:34:36+01:00",
+      "publisert": "2026-12-17",
+      "sjekk_krav": false,
+      "sjekk_krav_forklaring": [],
+      "relevans": 8,
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
+    },
+    {
       "id": "1a142362ffee",
       "tittel": "Studentermedhjælpere til central økonomiafdeling i Kultur-, Fritids- og Borgerserviceforvaltningen",
       "selskap": "Københavns Kommune",
@@ -543,28 +565,6 @@
       "sjekk_frist": true
     },
     {
-      "id": "964dceeac784",
-      "tittel": "Finansøkonomer til praktik i Danske Bank på Sjælland",
-      "selskap": "Danske Bank",
-      "stillingstype": "Praktik",
-      "kategori": "internship",
-      "omrade": "Finans og investering",
-      "sted": "København V",
-      "oppstart": null,
-      "frist": null,
-      "lopende_frist": false,
-      "kilde": "Jobindex",
-      "url": "https://www.jobindex.dk/vis-job/r14160356",
-      "forst_sett": "2026-12-18T03:34:36+01:00",
-      "publisert": "2026-12-17",
-      "sjekk_krav": false,
-      "sjekk_krav_forklaring": [],
-      "relevans": 8,
-      "detaljer_url": null,
-      "detaljer_kilde": null,
-      "sjekk_frist": false
-    },
-    {
       "id": "455e5c039bb5",
       "tittel": "Apply for PwC's Mentorship Programme - Finance & Management Consulting",
       "selskap": "PwC Danmark",
@@ -597,16 +597,16 @@
       "oppstart": null,
       "frist": null,
       "lopende_frist": false,
-      "kilde": "LinkedIn (e-postvarsel)",
-      "url": "https://www.linkedin.com/jobs/view/4504044153",
+      "kilde": "Jobindex",
+      "url": "https://www.jobindex.dk/vis-job/r14166505",
       "forst_sett": "2026-12-22T04:50:32+01:00",
-      "publisert": "2026-12-22",
+      "publisert": "2026-12-21",
       "sjekk_krav": false,
       "sjekk_krav_forklaring": [],
       "relevans": 5,
-      "detaljer_url": "https://www.jobindex.dk/vis-job/r14166505",
-      "detaljer_kilde": "Jobindex",
-      "sjekk_frist": true
+      "detaljer_url": null,
+      "detaljer_kilde": null,
+      "sjekk_frist": false
     },
     {
       "id": "c7dc401d9630",
